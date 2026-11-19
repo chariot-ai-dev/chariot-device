@@ -26,7 +26,8 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 2 | J2 J3 | Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2) | generic 2x4 IDC | buy |
 | 1 | J4 | PCB screw terminal 6-way, 5.08 mm (2 x 3-way) | Phoenix MKDS 1,5 or generic | buy |
 | 2 | J6 J7 | JST-XH 4-pin header + housing + crimped leads | B4B-XH-A | buy |
-| 2 | J8 J9 | Female header 1 x 8, 2.54 mm (GY-521 plugs in) | generic | buy |
+| 1 | J8 | Female header 1 x 8, 2.54 mm (GY-521 plugs in) | generic | buy |
+| 1 | J9 | Female header 1 x 8, 2.54 mm (GY-LSM6DS3 plugs in; check its pin order against the silk screen first) | generic | buy |
 | 1 | JDC | DC barrel plug 5.5 x 2.1 mm with pigtail, centre positive | generic | buy |
 | 1 | K1 | DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open) | TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush | buy |
 | 11 | R1 R3 R4 R24 R26 R5 R25 R27 R7 R21 R23 | Resistor 10 k 1/4 W 1 % | generic | buy |
@@ -55,7 +56,8 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 1 | ETH | AI-64 gigabit Ethernet port (have) |  | have |
 | 1 | FAN1 | 60 mm case fan (ordered; voltage variant to confirm) |  | have |
 | 1 | GPS1 | u-blox GPS module (have) |  | have |
-| 2 | IMU1 IMU2 | GY-521 MPU-6050 breakout (have) |  | have |
+| 1 | IMU1 | GY-521 MPU-6050 breakout (have) |  | have |
+| 1 | IMU2 | GY-LSM6DS3 breakout, used in SPI mode (have) |  | have |
 | 2 | M1 M2 | BTS7960 43 A H-bridge module (have) |  | have |
 | 1 | MAG1 | Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have) |  | have |
 | 2 | MOT_L MOT_R | Gear motor with electromagnetic brake (have) |  | have |

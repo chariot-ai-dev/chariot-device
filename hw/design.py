@@ -283,8 +283,11 @@ _gy = [(1, "VCC"), (2, "GND"), (3, "SCL"), (4, "SDA"), (5, "XDA n.c."), (6, "XCL
        (7, "AD0"), (8, "INT")]
 part("J8", "Cape socket IMU 1, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
      where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
-part("J9", "Cape socket IMU 2, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
-     where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
+_ls = [(1, "VCC"), (2, "GND"), (3, "SCL = SPC"), (4, "SDA = SDI"), (5, "CS"), (6, "SDO / SA0"),
+       (7, "INT1"), (8, "INT2 n.c.")]
+part("J9", "Cape socket IMU 2, 1 x 8 female header (GY-LSM6DS3 pin order, SPI6)", _ls, kind="conn",
+     where="cape", desc="Female header 1 x 8, 2.54 mm (GY-LSM6DS3 plugs in; check its pin order "
+                        "against the silk screen first)", mpn="generic")
 part("J10", "Cape connector compass, 4-pin header (I2C)",
      [(1, "3V3"), (2, "GND"), (3, "SCL"), (4, "SDA")], kind="conn", where="cape",
      desc="Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board", mpn="generic")
@@ -292,8 +295,8 @@ part("J10", "Cape connector compass, 4-pin header (I2C)",
 # sensors and radio
 part("IMU1", "IMU 1: GY-521 MPU-6050, I2C 0x68", _gy, kind="imu", where="cape", buy=False,
      desc="GY-521 MPU-6050 breakout (have)")
-part("IMU2", "IMU 2: GY-521 MPU-6050, I2C 0x69", _gy, kind="imu", where="cape", buy=False,
-     desc="GY-521 MPU-6050 breakout (have)")
+part("IMU2", "IMU 2: GY-LSM6DS3 on SPI6 (driver later)", _ls, kind="imu", where="cape", buy=False,
+     desc="GY-LSM6DS3 breakout, used in SPI mode (have)")
 part("MAG1", "Compass: Adafruit LSM6DSOX + LIS3MDL (I2C 0x1C / 0x6A)",
      [("VIN", "VIN"), ("GND", "GND"), ("SCL", "SCL"), ("SDA", "SDA")], kind="uartmod",
      where="vehicle", buy=False, desc="Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have)")
@@ -531,20 +534,19 @@ W(D, "GND", "AI64.P9_34", "BB.GND", "BK", BRD, "ADC ground reference, lands next
 
 # ---- 5 sensors ---------------------------------------------------------------
 D = "b-sensors"
-for imu, j, irq, ad0 in (("IMU1", "J8", "IMU1_INT", "GND"), ("IMU2", "J9", "IMU2_INT", "3V3")):
-    W(D, "+3V3", "BB.3V3", f"{j}.1", "OG")
-    W(D, "GND", "BB.GND", f"{j}.2", "BK")
-    W(D, "I2C_SCL", ai("I2C_SCL"), f"{j}.3", "YE")
-    W(D, "I2C_SDA", ai("I2C_SDA"), f"{j}.4", "GN")
-    W(D, "GND" if ad0 == "GND" else "+3V3", f"BB.{ad0}", f"{j}.7", "BK" if ad0 == "GND" else "OG",
-      BRD, "AD0 low = address 0x68" if ad0 == "GND" else "AD0 high = address 0x69")
-    W(D, irq, ai(irq), f"{j}.8", "GY")
-    nets_ = ["+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None,
-             "GND" if ad0 == "GND" else "+3V3", irq]
+_i1 = ["+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None, "GND", "IMU1_INT"]
+_i2 = ["+3V3", "GND", "IMU2_SCK", "IMU2_MOSI", "IMU2_CS", "IMU2_MISO", "IMU2_INT", None]
+_src = {"+3V3": "BB.3V3", "GND": "BB.GND"}
+_colr = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN", "IMU2_SCK": "YE",
+         "IMU2_MOSI": "GN", "IMU2_MISO": "BU", "IMU2_CS": "VT"}
+for imu, j, nets_ in (("IMU1", "J8", _i1), ("IMU2", "J9", _i2)):
     for k in range(8):
-        if nets_[k]:
-            col_ = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN"}.get(nets_[k], "GY")
-            W(D, nets_[k], f"{j}.{k+1}", f"{imu}.{k+1}", col_, PLUG, to="7-sensors")
+        n_ = nets_[k]
+        if not n_:
+            continue
+        note_ = "AD0 low = address 0x68" if (imu == "IMU1" and k == 6) else ""
+        W(D, n_, _src.get(n_) or ai(n_), f"{j}.{k+1}", _colr.get(n_, "GY"), BRD, note_)
+        W(D, n_, f"{j}.{k+1}", f"{imu}.{k+1}", _colr.get(n_, "GY"), PLUG, to="7-sensors")
 W(D, "+3V3", "BB.3V3", "J10.1", "OG")
 W(D, "GND", "BB.GND", "J10.2", "BK")
 W(D, "I2C_SCL", ai("I2C_SCL"), "J10.3", "YE")

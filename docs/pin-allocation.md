@@ -2,7 +2,7 @@
 
 # AI-64 pin allocation
 
-Single source: `hw/pins.py`. Agreed with opus for the Zephyr DT on s-a8331e18 (2026-11-19) except the rows marked *proposed*.
+Single source: `hw/pins.py`. Agreed with opus for the Zephyr DT on s-a8331e18 (2026-11-19); rows marked *reserved* are wired but their driver comes later.
 
 Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Second ball' = the other SoC ball shorted to the same header pin on the AI-64: it must stay disabled (receiver off, no pull, no driver).
 
@@ -23,11 +23,15 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | IS_R_FWD | **P9_33** | K24 | MCU_ADC0_AIN4 (0) | WKUP 0x140 | AC28 (0xCC) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | right R_IS through divider |
 | IS_R_REV | **P9_36** | K27 | MCU_ADC0_AIN5 (0) | WKUP 0x144 | AH29 (0xE4) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | right L_IS through divider |
 | VBAT_SENSE | **P9_35** | K29 | MCU_ADC0_AIN6 (0) | WKUP 0x148 | AH27 (0xE0) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | battery voltage through 180 k : 10 k (29.2 V = 1.04 V at the header with the board's 20 k load) |
-| VMOT_SENSE | **P9_37** | K28 | MCU_ADC0_AIN2 (0) | WKUP 0x138 | AG28 (0xE8) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | proposed | motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V |
-| I2C_SCL | **P9_19** | W5 | I2C2_SCL (4) | 0x208 | AF29 (0x13C) | Zephyr R5F | od | 3.3 V | proposed | main_i2c2 (proposed to opus): open drain, pull-ups are on the sensor breakouts; Linux must release main_i2c2 |
-| I2C_SDA | **P9_20** | W6 | I2C2_SDA (4) | 0x20C | AE25 (0x138) | Zephyr R5F | od | 3.3 V | proposed | main_i2c2 (proposed to opus) |
+| VMOT_SENSE | **P9_37** | K28 | MCU_ADC0_AIN2 (0) | WKUP 0x138 | AG28 (0xE8) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V |
+| I2C_SCL | **P9_19** | W5 | I2C2_SCL (4) | 0x208 | AF29 (0x13C) | Zephyr R5F | od | 3.3 V | agreed | main_i2c2, 400 kHz: IMU 1 (MPU-6050, 0x68) + compass board (0x1C / 0x6A); open drain, pull-ups are on the breakouts; Linux keeps main_i2c2 disabled |
+| I2C_SDA | **P9_20** | W6 | I2C2_SDA (4) | 0x20C | AE25 (0x138) | Zephyr R5F | od | 3.3 V | agreed | main_i2c2 |
 | IMU1_INT | **P8_15** | AB29 | GPIO0_61 (7) | 0xF8 |  | Zephyr R5F | in | 3.3 V | agreed | INT of IMU 1 (MPU-6050 at 0x68), optional |
-| IMU2_INT | **P8_16** | AB28 | GPIO0_62 (7) | 0xFC |  | Zephyr R5F | in | 3.3 V | agreed | INT of IMU 2 (MPU-6050 at 0x69), optional |
+| IMU2_CS | **P9_17** | AC21 | SPI6_CS0 (4) | 0x74 | AA3 (0x1D0) | Zephyr R5F | out | 3.3 V | reserved |  |
+| IMU2_INT | **P8_16** | AB28 | GPIO0_62 (7) | 0xFC |  | Zephyr R5F | in | 3.3 V | reserved | INT1 of IMU 2 (SPI IMU on J9), optional |
+| IMU2_MISO | **P9_18** | AH22 | SPI6_D1 (4) | 0xA4 | Y2 (0x1E4) | Zephyr R5F | in | 3.3 V | reserved |  |
+| IMU2_MOSI | **P9_21** | AJ22 | SPI6_D0 (4) | 0xA0 | U28 (0x16C) | Zephyr R5F | out | 3.3 V | reserved |  |
+| IMU2_SCK | **P9_22** | AC22 | SPI6_CLK (4) | 0x9C | U29 (0x170) | Zephyr R5F | out | 3.3 V | reserved | ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on this net, never a pull-down or a driver at reset |
 | GPS_RX | **P9_14** | U27 | UART6_RXD (3) | 0x178 |  | Zephyr R5F | in | 3.3 V | fixed | AI-64 receives: wire to the GPS module's TX |
 | GPS_TX | **P9_16** | U24 | UART6_TXD (3) | 0x17C |  | Zephyr R5F | out | 3.3 V | fixed | AI-64 transmits: wire to the GPS module's RX |
 | ELRS_RX | **P8_28** | Y24 | UART8_RXD (14) | 0x124 |  | Zephyr R5F | in | 3.3 V | agreed | AI-64 receives: wire to the receiver's TX (MAVLink, 460800 baud) |
@@ -38,20 +42,19 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | Header | Ball | Why |
 |---|---|---|
 | P8_24 | AD20 | BOOTMODE0 strap (latched at PORz release) |
-| P9_22 | AC22 | BOOTMODE1 strap: used as SPI6_CLK only, never pull it |
 | P8_04 | AC29 | BOOTMODE2 strap |
 | P8_46 | Y25 | BOOTMODE3 strap |
 | P9_30 | V6 | BOOTMODE4 strap |
 | P9_29 | V5 | BOOTMODE5 strap |
 | P8_42 | AB27 | BOOTMODE6 strap |
 | P8_11 | AB24 | BOOTMODE7 strap (also PRG0_PRU0_GPO17): the 10 k pull-down a motor input needs would change the boot mode |
-| P9_17 / P9_18 / P9_21 / P9_22 / P9_23 | AC21 / AH22 / AJ22 / AC22 / AG20 | McSPI6 (CS0, D1, D0, CLK, CS1): reserved for a later SPI IMU, not wired on this board |
+| P9_23 | AG20 | SPI6_CS1: kept free for a third SPI device |
 | P9_24 / P9_26 | Y5 / Y1 | main_uart2: reserved by the TI firmware (pascal) |
 | P9_38 | L28+AG27 | analog input AIN3 (spare): never a 3.3 V digital signal (old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE) |
 
 ## Boot and reset behaviour
 
 * Every pin above is hi-Z (GPIO input, mode 7) from power-on until the Zephyr firmware muxes it (TDA4VM table 5-1: reset state OFF, mux mode 7 after reset). The 10 k pull-downs RN1 (U1 inputs) and RN2 (U1 outputs) and the dead-man U3 keep the BTS7960 inputs and brake gates LOW meanwhile: motors off, brakes applied.
-* No pin of this table is a BOOTMODE strap; none gets a pull resistor that could fight a strap. P9_22 (SPI6_CLK, BOOTMODE1) is not wired in this design.
+* No pin of this table is a BOOTMODE strap; none gets a pull resistor that could fight a strap. P9_22 (SPI6_CLK to the IMU 2 socket) is BOOTMODE1, pulled up on the AI-64: only an IMU input (and at most a pull-up) sits on it.
 * Analog pins P9_33, P9_35..P9_40: the AI-64 has 10 k series + 10 k to GND on each (ADC ball = header / 2) and a permanent 20 k load to GND; never drive them above 1.8 V from this design (see the sense dividers).
 * Linux must not claim: main_gpio2 (opus drives the pads through GPIO2), main_i2c2 (P9_19/20), tscadc0 (MCU_ADC0), ehrpwm0/4/5, main_uart6, main_uart8 (pascal's overlay).

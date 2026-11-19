@@ -43,21 +43,23 @@ connectors:
     notes: on the logic board
     show_pincount: false
   J9:
-    type: Cape socket IMU 2,<br/>1 x 8 female header<br/>(GY-521 pin order)
+    type: Cape socket IMU 2,<br/>1 x 8 female header<br/>(GY-LSM6DS3 pin<br/>order, SPI6)
     pins:
     - 1
     - 2
     - 3
     - 4
+    - 5
+    - 6
     - 7
-    - 8
     pinlabels:
     - VCC
     - GND
-    - SCL
-    - SDA
-    - AD0
-    - INT
+    - SCL = SPC
+    - SDA = SDI
+    - CS
+    - SDO / SA0
+    - INT1
     bgcolor: '#E0F5E0'
     notes: on the logic board
     show_pincount: false
@@ -94,21 +96,23 @@ connectors:
     - INT
     show_pincount: false
   IMU2:
-    type: 'IMU 2: GY-521<br/>MPU-6050, I2C 0x69'
+    type: 'IMU 2: GY-LSM6DS3<br/>on SPI6 (driver<br/>later)'
     pins:
     - 1
     - 2
     - 3
     - 4
+    - 5
+    - 6
     - 7
-    - 8
     pinlabels:
     - VCC
     - GND
-    - SCL
-    - SDA
-    - AD0
-    - INT
+    - SCL = SPC
+    - SDA = SDI
+    - CS
+    - SDO / SA0
+    - INT1
     show_pincount: false
   MAG1:
     type: 'Compass: Adafruit<br/>LSM6DSOX + LIS3MDL<br/>(I2C 0x1C / 0x6A)'
@@ -154,20 +158,22 @@ cables:
     type: plugged into the socket
   W2:
     category: bundle
-    wirecount: 6
+    wirecount: 7
     colors:
     - OG
     - BK
     - YE
     - GN
-    - OG
+    - VT
+    - BU
     - GY
     wirelabels:
     - +3V3
     - GND
-    - I2C_SCL
-    - I2C_SDA
-    - +3V3
+    - IMU2_SCK
+    - IMU2_MOSI
+    - IMU2_CS
+    - IMU2_MISO
     - IMU2_INT
     show_name: false
     show_wirecount: false
@@ -233,8 +239,9 @@ connections:
     - 2
     - 3
     - 4
+    - 5
+    - 6
     - 7
-    - 8
   - W2:
     - 1
     - 2
@@ -242,13 +249,15 @@ connections:
     - 4
     - 5
     - 6
+    - 7
   - IMU2:
     - 1
     - 2
     - 3
     - 4
+    - 5
+    - 6
     - 7
-    - 8
 - - J10:
     - 1
     - 2

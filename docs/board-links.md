@@ -184,20 +184,21 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 6 | AI64.P8_15 (IMU1_INT) | J8.8 (INT) | IMU1_INT | GY | on-board |  |
 | 7 | BB.3V3 (+3V3 rail) | J9.1 (VCC) | +3V3 | OG | on-board |  |
 | 8 | BB.GND (GND rail) | J9.2 (GND) | GND | BK | on-board |  |
-| 9 | AI64.P9_19 (I2C_SCL) | J9.3 (SCL) | I2C_SCL | YE | on-board |  |
-| 10 | AI64.P9_20 (I2C_SDA) | J9.4 (SDA) | I2C_SDA | GN | on-board |  |
-| 11 | BB.3V3 (+3V3 rail) | J9.7 (AD0) | +3V3 | OG | on-board | AD0 high = address 0x69 |
-| 12 | AI64.P8_16 (IMU2_INT) | J9.8 (INT) | IMU2_INT | GY | on-board |  |
-| 13 | BB.3V3 (+3V3 rail) | J10.1 (3V3) | +3V3 | OG | on-board |  |
-| 14 | BB.GND (GND rail) | J10.2 (GND) | GND | BK | on-board |  |
-| 15 | AI64.P9_19 (I2C_SCL) | J10.3 (SCL) | I2C_SCL | YE | on-board |  |
-| 16 | AI64.P9_20 (I2C_SDA) | J10.4 (SDA) | I2C_SDA | GN | on-board |  |
-| 17 | BB.5V (+5V rail (SYS_5V)) | J6.1 (5V) | +5V | RD | on-board |  |
-| 18 | BB.GND (GND rail) | J6.2 (GND) | GND | BK | on-board |  |
-| 19 | AI64.P9_16 (GPS_TX) | R31.1 | GPS_TX | YE | on-board |  |
-| 20 | R31.2 | J6.3 (to GPS RX) | GPS_RXD | YE | on-board |  |
-| 21 | J6.4 (from GPS TX) | R30.1 | GPS_TXD | GN | on-board |  |
-| 22 | R30.2 | AI64.P9_14 (GPS_RX) | GPS_RX | GN | on-board |  |
+| 9 | AI64.P9_22 (IMU2_SCK) | J9.3 (SCL = SPC) | IMU2_SCK | YE | on-board |  |
+| 10 | AI64.P9_21 (IMU2_MOSI) | J9.4 (SDA = SDI) | IMU2_MOSI | GN | on-board |  |
+| 11 | AI64.P9_17 (IMU2_CS) | J9.5 (CS) | IMU2_CS | VT | on-board |  |
+| 12 | AI64.P9_18 (IMU2_MISO) | J9.6 (SDO / SA0) | IMU2_MISO | BU | on-board |  |
+| 13 | AI64.P8_16 (IMU2_INT) | J9.7 (INT1) | IMU2_INT | GY | on-board |  |
+| 14 | BB.3V3 (+3V3 rail) | J10.1 (3V3) | +3V3 | OG | on-board |  |
+| 15 | BB.GND (GND rail) | J10.2 (GND) | GND | BK | on-board |  |
+| 16 | AI64.P9_19 (I2C_SCL) | J10.3 (SCL) | I2C_SCL | YE | on-board |  |
+| 17 | AI64.P9_20 (I2C_SDA) | J10.4 (SDA) | I2C_SDA | GN | on-board |  |
+| 18 | BB.5V (+5V rail (SYS_5V)) | J6.1 (5V) | +5V | RD | on-board |  |
+| 19 | BB.GND (GND rail) | J6.2 (GND) | GND | BK | on-board |  |
+| 20 | AI64.P9_16 (GPS_TX) | R31.1 | GPS_TX | YE | on-board |  |
+| 21 | R31.2 | J6.3 (to GPS RX) | GPS_RXD | YE | on-board |  |
+| 22 | J6.4 (from GPS TX) | R30.1 | GPS_TXD | GN | on-board |  |
+| 23 | R30.2 | AI64.P9_14 (GPS_RX) | GPS_RX | GN | on-board |  |
 
 ## ExpressLRS connector
 

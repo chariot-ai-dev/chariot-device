@@ -45,7 +45,7 @@ IMUs, GPS, ExpressLRS, four IP cameras. Subject s-8d45f1a0.
 2. Verify on the parts: IBT-2 IS resistor (1 k or 10 k) and input pull-downs, GY-521 pull-up value,
    QIF converter isolation, Ethernet switch input range, fan variant, brake coil current,
    the 20 k of the AI-64 analog pins, the proto cape's hole grid.
-3. opus to confirm: I2C on main_i2c2 (P9_19 / P9_20) and VMOT_SENSE on AIN2 (P9_37).
+3. Second IMU: the SPI6 socket J9 is wired; the Zephyr / ArduPilot driver for it comes later (opus).
 4. Linux overlay (pascal): release main_gpio2, main_i2c2, tscadc0, ehrpwm0/4/5, uart6, uart8;
    no pad pull-ups on the pins of the table.
 5. E-stop contactor and button are not bought yet: BOM gives the required ratings.

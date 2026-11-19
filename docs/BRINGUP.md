@@ -22,7 +22,7 @@ pack is 29.2 V. So, for every stage with motors:
 | 0.1 | Each IBT-2 unpowered: resistance R_IS to GND and L_IS to GND | 1 k or 10 k: write it down (sets the current scale, DESIGN.md section 4) |
 | 0.2 | Each IBT-2: RPWM, LPWM, R_EN, L_EN to GND | a pull-down (1 k to 30 k), not open |
 | 0.3 | AI-64 unpowered: P9_39, P9_40, P9_33, P9_36, P9_35 to GND | about 20 k each (the on-board 10 k + 10 k). If not 20 k: stop and tell pascal |
-| 0.4 | Each GY-521: SDA to VCC and SCL to VCC | 4.7 k (2.2 k: remove the pull-ups on one board) |
+| 0.4 | The GY-521: SDA to VCC and SCL to VCC; the GY-LSM6DS3: pin order on the silk screen against J9 | 4.7 k or 2.2 k (both fine with one board); pin order VCC GND SCL SDA CS SDO INT1 INT2 |
 | 0.5 | QIF 12 V converter: IN- to OUT- | 0 ohm = non-isolated |
 | 0.6 | Ethernet switch label: DC input range | must include 20 to 30 V, else feed it from X12 |
 | 0.7 | Logic board, nothing plugged in: +5V rail to GND, +3V3 rail to GND, VBRK (J4.1) to PGND (J4.2) | no short (> 1 k) |
@@ -56,7 +56,8 @@ pack is 29.2 V. So, for every stage with motors:
 | 2.3 | Boot again with everything connected | boot mode unchanged (no strap is touched) |
 | 2.4 | Zephyr self-test (opus): each GPIO and PWM pin toggled one at a time, DRV_ARM toggling | the right output, and only it, moves; 20 kHz PWM, 0 to 5 V at J2 / J3 |
 | 2.5 | Halt the R5F core (remoteproc stop) while PWM is at 50 % | all outputs 0 V within about 10 ms |
-| 2.6 | I2C scan | 0x68, 0x69, 0x1C, 0x6A; SDA / SCL idle 3.0 to 3.3 V |
+| 2.6 | I2C scan | 0x68, 0x1C, 0x6A; SDA / SCL idle 3.0 to 3.3 V |
+| 2.6b | IMU 2 (GY-LSM6DS3) plugged into J9: P9_22 to GND with the AI-64 off, then boot | not pulled low (> 4 k to GND); boots normally (BOOTMODE1) |
 | 2.7 | GPS and ELRS connected | NMEA / UBX on uart6, MAVLink at 460800 on uart8 |
 | 2.8 | ADC: read all five channels with the inputs open, then 1.0 V on each header pin | 0, then about 0.5 V at the ball (the board halves it) |
 

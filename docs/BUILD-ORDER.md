@@ -9,7 +9,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 | M1 | Each BTS7960 module: R_IS to GND, L_IS to GND | 1 k or 10 k: sets the current scale | |
 | M2 | Each BTS7960 module: RPWM, LPWM, R_EN, L_EN to GND | must be a pull-down, not open | |
 | M3 | AI-64 off: P9_33, P9_35, P9_36, P9_37, P9_39, P9_40 to GND | about 20 k expected; anything else: stop | |
-| M4 | Each GY-521: SDA to VCC, SCL to VCC | 4.7 k or 2.2 k (2.2 k: remove them on one board) | |
+| M4 | The GY-521: SDA to VCC, SCL to VCC; the GY-LSM6DS3: pin order on its silk screen | pull-up value; J9 expects VCC GND SCL SDA CS SDO INT1 INT2 | |
 | M5 | 12 V converter (QIF): IN- to OUT- | 0 ohm = common negative | |
 | M6 | Ethernet switch: DC input range on the label | must include 20 to 30 V, else it goes on 12 V | |
 | M7 | Fan: voltage and 3 or 4 wires | decides its supply and whether it can be PWM-controlled | |
@@ -20,7 +20,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 
 ## Stage A: breadboard, logic only (no 24 V anywhere)
 
-* Parts: U1 SN74AHCT541N, U3 CD74HCT123E, RN1, RN2, R1, R2, R3, C3, C5, C6, C7; jumper wires; GPS, ELRS receiver, the two GY-521 and the compass board.
+* Parts: U1 SN74AHCT541N, U3 CD74HCT123E, RN1, RN2, R1, R2, R3, C3, C5, C6, C7; jumper wires; GPS, ELRS receiver, one GY-521 (I2C), the compass board; one GY-LSM6DS3 on SPI6 once its driver exists.
 * Sheets: schematic pages 2 (controller), 5 (motor-drive), 8 (sensors-radio) of `out/kicad/wc-prototype.pdf`; build list = the sections "Level shifter, dead-man and driver connectors", "IMU sockets and GPS connector", "ExpressLRS connector" of `board-links.md` (the J connectors are simply the loose jumper ends).
 * Power: AI-64 on its usual supply; the breadboard takes 5 V from P9_7 / P9_8 and 3.3 V from P9_3 / P9_4.
 * Before power: BRINGUP 0.7 to 0.9. Then BRINGUP stage 1 (steps 1.1 to 1.6) and stage 2.

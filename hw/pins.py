@@ -32,7 +32,7 @@ class Pin:
     ball_off: str = ""     # second ball on the same header pin: keep disabled
     pad_off: int = -1
     domain: str = "MAIN"
-    status: str = "agreed"  # agreed = opus agreed on s-a8331e18; fixed = in the board files before; proposed = pending
+    status: str = "agreed"  # agreed = opus agreed on s-a8331e18; fixed = in the board files before; reserved = wired, driver later
 
     @property
     def num(self):
@@ -91,17 +91,29 @@ PINS = [
     Pin("VMOT_SENSE", "P9_37", "K28", "MCU_ADC0_AIN2", 0, 0x138, Z + " (MCU_ADC0)", "analog",
         "0..1.8 V", "adc", "motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): "
         "e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V",
-        ball_off="AG28", pad_off=0xE8, domain="WKUP", status="proposed"),
+        ball_off="AG28", pad_off=0xE8, domain="WKUP"),
     # ---- IMUs + compass: I2C (the user's stock is I2C: 2 x MPU-6050 + LIS3MDL board) ----
     Pin("I2C_SCL", "P9_19", "W5", "I2C2_SCL", 4, 0x208, Z, "od", "3.3 V", "imu",
-        "main_i2c2 (proposed to opus): open drain, pull-ups are on the sensor breakouts; "
-        "Linux must release main_i2c2", ball_off="AF29", pad_off=0x13C, status="proposed"),
+        "main_i2c2, 400 kHz: IMU 1 (MPU-6050, 0x68) + compass board (0x1C / 0x6A); open drain, "
+        "pull-ups are on the breakouts; Linux keeps main_i2c2 disabled", ball_off="AF29",
+        pad_off=0x13C),
     Pin("I2C_SDA", "P9_20", "W6", "I2C2_SDA", 4, 0x20C, Z, "od", "3.3 V", "imu",
-        "main_i2c2 (proposed to opus)", ball_off="AE25", pad_off=0x138, status="proposed"),
+        "main_i2c2", ball_off="AE25", pad_off=0x138),
     Pin("IMU1_INT", "P8_15", "AB29", "GPIO0_61", 7, 0xF8, Z, "in", "3.3 V", "imu",
         "INT of IMU 1 (MPU-6050 at 0x68), optional"),
+    # ---- second IMU: McSPI6, wired to socket J9, driver later (opus) ---------------
+    Pin("IMU2_SCK", "P9_22", "AC22", "SPI6_CLK", 4, 0x9C, Z, "out", "3.3 V", "imu",
+        "ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on "
+        "this net, never a pull-down or a driver at reset", ball_off="U29", pad_off=0x170,
+        status="reserved"),
+    Pin("IMU2_MOSI", "P9_21", "AJ22", "SPI6_D0", 4, 0xA0, Z, "out", "3.3 V", "imu", "",
+        ball_off="U28", pad_off=0x16C, status="reserved"),
+    Pin("IMU2_MISO", "P9_18", "AH22", "SPI6_D1", 4, 0xA4, Z, "in", "3.3 V", "imu", "",
+        ball_off="Y2", pad_off=0x1E4, status="reserved"),
+    Pin("IMU2_CS", "P9_17", "AC21", "SPI6_CS0", 4, 0x74, Z, "out", "3.3 V", "imu", "",
+        ball_off="AA3", pad_off=0x1D0, status="reserved"),
     Pin("IMU2_INT", "P8_16", "AB28", "GPIO0_62", 7, 0xFC, Z, "in", "3.3 V", "imu",
-        "INT of IMU 2 (MPU-6050 at 0x69), optional"),
+        "INT1 of IMU 2 (SPI IMU on J9), optional", status="reserved"),
     # ---- GPS: main_uart6 (fixed) ------------------------------------------------
     Pin("GPS_RX", "P9_14", "U27", "UART6_RXD", 3, 0x178, Z, "in", "3.3 V", "gps",
         "AI-64 receives: wire to the GPS module's TX", status="fixed"),
@@ -125,7 +137,6 @@ POWER_PINS = {
 # Header pins that must NOT be used for this design, and why.
 AVOID = [
     ("P8_24", "AD20", "BOOTMODE0 strap (latched at PORz release)"),
-    ("P9_22", "AC22", "BOOTMODE1 strap: used as SPI6_CLK only, never pull it"),
     ("P8_04", "AC29", "BOOTMODE2 strap"),
     ("P8_46", "Y25", "BOOTMODE3 strap"),
     ("P9_30", "V6", "BOOTMODE4 strap"),
@@ -133,8 +144,7 @@ AVOID = [
     ("P8_42", "AB27", "BOOTMODE6 strap"),
     ("P8_11", "AB24", "BOOTMODE7 strap (also PRG0_PRU0_GPO17): the 10 k pull-down "
                       "a motor input needs would change the boot mode"),
-    ("P9_17 / P9_18 / P9_21 / P9_22 / P9_23", "AC21 / AH22 / AJ22 / AC22 / AG20",
-     "McSPI6 (CS0, D1, D0, CLK, CS1): reserved for a later SPI IMU, not wired on this board"),
+    ("P9_23", "AG20", "SPI6_CS1: kept free for a third SPI device"),
     ("P9_24 / P9_26", "Y5 / Y1", "main_uart2: reserved by the TI firmware (pascal)"),
     ("P9_38", "L28+AG27", "analog input AIN3 (spare): never a 3.3 V digital signal "
                           "(old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE)"),

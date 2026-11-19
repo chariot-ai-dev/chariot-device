@@ -14,7 +14,7 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R25 | 10 k | 1: (13,15) = GATE_R, 2: (10,15) = VBRK |
 | R26 | 10 k | 1: (9,15) = BRK_L_C, 2: (6,15) = GATE_L |
 | R27 | 10 k | 1: (5,15) = BRK_R_C, 2: (2,15) = GATE_R |
-| J9 | Cape socket IMU 2, 1 x 8 female header (GY-521 pin order) | 1: (1,15) = +3V3, 2: (1,14) = GND, 3: (1,13) = I2C_SCL, 4: (1,12) = I2C_SDA, 5: (1,11) = n.c., 6: (1,10) = n.c., 7: (1,9) = +3V3, 8: (1,8) = IMU2_INT |
+| J9 | Cape socket IMU 2, 1 x 8 female header (GY-LSM6DS3 pin order, SPI6) | 1: (1,15) = +3V3, 2: (1,14) = GND, 3: (1,13) = IMU2_SCK, 4: (1,12) = IMU2_MOSI, 5: (1,11) = IMU2_CS, 6: (1,10) = IMU2_MISO, 7: (1,9) = IMU2_INT, 8: (1,8) = n.c. |
 | R10A | 820 R | 1: (21,14) = IS_L_FWD_RAW, 2: (18,14) = IS_L_FWD |
 | R10B | 220 R | 1: (17,14) = IS_L_FWD, 2: (14,14) = GND |
 | C10 | 2.2 uF | 1: (13,14) = IS_L_FWD, 2: (10,14) = GND |

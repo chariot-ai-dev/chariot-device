@@ -196,15 +196,19 @@ The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturate
 
 ## 6. Sensors and radio
 
-* I2C (main_i2c2, P9_19 SCL / P9_20 SDA: **proposed, opus to confirm**): IMU 1 = GY-521 at 0x68
-  (AD0 low), IMU 2 = GY-521 at 0x69 (AD0 to 3.3 V on J9), compass = Adafruit LSM6DSOX + LIS3MDL
-  (0x6A / 0x1C). All three powered from 3.3 V so no pull-up can reach 5 V.
-  Pull-ups: GY-521 4.7 k each (some clones 2.2 k: **VERIFY**, measure SDA to VCC), Adafruit 10 k.
-  With 4.7 k boards the bus has about 1.9 k (1.8 mA): fine. With 2.2 k boards remove the two
-  pull-up resistors of one GY-521 (limit: 967 R for 3 mA).
+* I2C (main_i2c2, P9_19 SCL / P9_20 SDA, 400 kHz, agreed with opus): IMU 1 = GY-521 MPU-6050
+  at 0x68 (AD0 low, socket J8) and the compass board Adafruit LSM6DSOX + LIS3MDL (0x6A / 0x1C,
+  connector J10). Only one IMU on this bus: two at 1 kHz would load it too much (opus).
+  Both powered from 3.3 V so no pull-up can reach 5 V. Pull-ups: GY-521 4.7 k (some clones
+  2.2 k: **VERIFY**), Adafruit 10 k: 3.2 k (or 1.8 k) in total, fine for 400 kHz.
+* IMU 2 = one of the GY-LSM6DS3 breakouts in SPI mode on McSPI6, socket J9 (wired now, the
+  driver comes later): SCL = clock (P9_22), SDA = MOSI (P9_21), SDO / SA0 = MISO (P9_18),
+  CS (P9_17), INT1 (P8_16). **VERIFY** the pin order printed on the breakout against J9.
+  P9_22 is also the BOOTMODE1 strap, pulled up on the AI-64: a pull-up on the breakout's SCL
+  pad agrees with it; never fit a pull-down there. Check 2.3 in BRINGUP (boot with it plugged).
 * Mount both IMUs rigidly on the cape (sockets J8 / J9), the cape near the chair's centre.
   Compass on a 20 to 30 cm lead, away from motors, battery cables and the contactor.
-* McSPI6 (P9_17, 18, 21, 22, 23) stays reserved and unwired.
+* P9_23 (SPI6_CS1) stays free.
 * GPS on main_uart6, ELRS on main_uart8. Series resistors: 2.2 k in the lines into the AI-64
   (R30, R32: at most 1.5 mA into the pin if the SoC is off while the module is powered), 470 R
   in the lines out of the AI-64 (R31, R33).
