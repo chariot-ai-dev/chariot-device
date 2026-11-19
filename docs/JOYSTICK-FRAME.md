@@ -1,4 +1,4 @@
-# Joystick frame spec v1 (FROZEN 2026-11-19)
+# Joystick frame spec v1 (FROZEN 2026-11-19; R5F_STATUS bits 4-5 added with opus the same day)
 
 Link: ESP32-C3 UART1 (GPIO7 TX, GPIO6 RX) <-> AI-64 main_uart1 owned by the R5F
 (P8_17 RX, P8_18 TX). 115200 baud, 8N1, no flow control. All multi-byte fields little-endian.
@@ -47,7 +47,7 @@ In FORWARD throttle >= 0, in BACK throttle <= 0 (and >= -300 by default), in PIV
 | Offset | Size | Field | Meaning |
 |---|---|---|---|
 | 0 | u8 | last_seq | seq of the last JOY_STATE the R5F accepted |
-| 1 | u8 | state | bit 0 JOYSTICK_ACTIVE (selected as the drive source), bit 1 ESTOP_OPEN, bit 2 HOLD, bit 3 OVERVOLT (bus > 27.4 V), bits 4-7 reserved 0 |
+| 1 | u8 | state | bit 0 JOYSTICK_ACTIVE (selected as the drive source), bit 1 ESTOP_OPEN, bit 2 HOLD, bit 3 OVERVOLT (bus > 27.4 V), bit 4 NEED_NEUTRAL (grip held, the R5F waits for 300 ms neutral before MANUAL), bit 5 REMOTE_STOP (a HOLD / DISARM / e-stop from ELRS, a GCS or Linux is latched: release, neutral, re-grip to drive again), bits 6-7 reserved 0 |
 | 2 | u8 | reserved | 0 |
 | 3 | u8 | reserved | 0 |
 
