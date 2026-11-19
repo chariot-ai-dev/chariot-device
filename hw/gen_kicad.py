@@ -43,7 +43,7 @@ SHEETS = [
     ("power", "Battery, fuses, e-stop contactor, always-on converters",
      ["BT1", "F1", "S0", "XP", "XN", "F2", "F3", "F6", "S1", "K1", "D1", "XM", "PS1", "PS2", "X12"]),
     ("motor-power", "Motor bus, BTS7960 drivers, motors, brake supply",
-     ["M1", "M2", "C1", "C2", "D2", "F4", "F7", "MOT_L", "MOT_R"]),
+     ["M1", "M2", "C1", "C2", "D2", "F4", "F7", "MOT_L", "MOT_R", "RJ1", "RJ2", "RJ3", "RJ4"]),
     ("motor-drive", "Logic board: level shifter U1, dead-man U3, driver connectors",
      ["U1", "RN1", "RN2", "U3", "R1", "R2", "C6", "C7", "R3", "C3", "C5", "J2", "R8", "J3", "R9"]),
     ("brakes-estop", "Logic board: brake drivers and e-stop sense",

@@ -16,7 +16,7 @@ qty,refs,description,example_mpn,status
 1,F6,Inline blade fuse holder + 1 A fuse (Ethernet switch),generic ATO,buy
 1,F7,"Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar",generic ATO,buy
 1,J10,"Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board",generic,buy
-2,J2 J3,"Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",generic 2x4 IDC,buy
+2,J2 J3,"Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal",generic,buy
 1,J4,"PCB screw terminal 6-way, 5.08 mm (2 x 3-way)","Phoenix MKDS 1,5 or generic",buy
 2,J6 J7,JST-XH 4-pin header + housing + crimped leads,B4B-XH-A,buy
 1,J8,"Female header 1 x 8, 2.54 mm (GY-521 plugs in)",generic,buy
@@ -58,6 +58,7 @@ qty,refs,description,example_mpn,status
 1,PS2,"DC-DC converter 12 V 3 A, QIF-0840-12-36W (have; non-isolated, common negative)",,have
 2,Q1 Q2,"P-MOSFET IRF9540N TO-220 (have: read the marking; IRF9530 / IRF9630 also fit, IRF9610 does not)",,have
 2,Q4 Q5,"NPN small-signal transistor TO-92, 2N3904 or 2N2222A (have: transistor kit)",,have
+4,RJ1 RJ2 RJ3 RJ4,"Gravitech RJ45-TERM breakout (have, 4 pcs): DRIVER LINK, NOT ETHERNET: carries 5 V and PWM, never patch it into the switch, a camera or the AI-64. Label both jacks.",,have
 1,RX1,ExpressLRS receiver (have),,have
 1,SW1,HORACO LG720S-4T1GT 5-port gigabit industrial switch (have),,have
 1,,"Red + black wire 6 mm2 (AWG 10), 2 m each: battery, main fuse, contactor",,buy
@@ -68,3 +69,4 @@ qty,refs,description,example_mpn,status
 3,,"DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4",,buy
 1,,"Heat-shrink assortment; cable ties; DIN rail 35 mm (switch, terminal blocks)",,buy
 5,,"Ethernet patch cable Cat5e, lengths to suit (4 cameras + AI-64)",,buy
+2,,"Cat5e patch cable for the two DRIVER LINKS (RJ1-RJ2, RJ3-RJ4), different colour from the Ethernet cables, labelled NOT ETHERNET at both plugs",,buy

@@ -76,10 +76,10 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 66 | AI64.P8_2 (GND) | BB.GND (GND rail) | GND | BK | on-board |  |
 | 67 | BB.5V (+5V rail (SYS_5V)) | J2.7 (VCC 5V) | +5V | RD | on-board |  |
 | 68 | BB.GND (GND rail) | R8.1 | GND | BK | on-board |  |
-| 69 | R8.2 | J2.8 (GND) | L_DRV_GND | BK | on-board | 10 R limits a fault current through the ribbon ground |
+| 69 | R8.2 | J2.8 (GND) | L_DRV_GND | BK | on-board | 10 R limits a fault current through the driver-link ground |
 | 70 | BB.5V (+5V rail (SYS_5V)) | J3.7 (VCC 5V) | +5V | RD | on-board |  |
 | 71 | BB.GND (GND rail) | R9.1 | GND | BK | on-board |  |
-| 72 | R9.2 | J3.8 (GND) | R_DRV_GND | BK | on-board | 10 R limits a fault current through the ribbon ground |
+| 72 | R9.2 | J3.8 (GND) | R_DRV_GND | BK | on-board | 10 R limits a fault current through the driver-link ground |
 
 ## Brake drivers and e-stop sense
 

@@ -20,7 +20,8 @@ AUX = "0.75 mm2"    # AWG 18: fused auxiliary branches (<= 3 A)
 LEAD = "0.25 mm2"   # AWG 24: signal leads to modules
 ETHC = "ethernet"   # camera pigtail / Cat5e patch cable, 100BASE-TX
 PLUG = "plug-in"    # module plugged straight into its socket
-RIB = "ribbon"      # AWG 28 flat cable, 8-way, IDC
+RIB = "ribbon"      # (no longer used)
+CAT = "cat5e"       # Cat5e patch cable between two RJ45-TERM boards: driver link, NOT Ethernet
 BRD = "on-board"    # cape: soldered wire link; breadboard: jumper wire
 JOIN = "joint"      # two part leads in the same solder joint / breadboard row
 
@@ -264,12 +265,23 @@ two("C21", "VMOT filter", "100 nF", kind="c", where="cape",
 # connectors on the logic board (pin order of J2 / J3 = pin order of the IBT-2 header)
 _drv = [(1, "RPWM"), (2, "LPWM"), (3, "R_EN"), (4, "L_EN"), (5, "R_IS"), (6, "L_IS"),
         (7, "VCC 5V"), (8, "GND")]
-part("J2", "Cape connector to the LEFT driver, 2 x 4 box header", _drv, kind="conn", where="cape",
-     desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
-     mpn="generic 2x4 IDC")
-part("J3", "Cape connector to the RIGHT driver, 2 x 4 box header", _drv, kind="conn", where="cape",
-     desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
-     mpn="generic 2x4 IDC")
+part("J2", "Cape header to the LEFT driver link, 1 x 8", _drv, kind="conn", where="cape",
+     desc="Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal",
+     mpn="generic")
+part("J3", "Cape header to the RIGHT driver link, 1 x 8", _drv, kind="conn", where="cape",
+     desc="Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal",
+     mpn="generic")
+# driver links: RJ45-TERM at both ends, standard Cat5e patch cable between. NOT ETHERNET.
+# T568B pin -> signal: pairs 1-2 RPWM/R_EN, 3-6 LPWM/L_EN, 4-5 VCC/GND, 7-8 R_IS/L_IS
+RJPIN = {1: 1, 2: 3, 3: 2, 4: 6, 5: 7, 6: 8, 7: 4, 8: 5}        # IBT-2 / J2 pin -> RJ45 pin
+_rjl = {1: "1 RPWM", 2: "2 R_EN", 3: "3 LPWM", 4: "4 VCC 5V", 5: "5 GND", 6: "6 L_EN",
+        7: "7 R_IS", 8: "8 L_IS"}
+for ref, end, side in (("RJ1", "cape end", "LEFT"), ("RJ2", "driver end", "LEFT"),
+                       ("RJ3", "cape end", "RIGHT"), ("RJ4", "driver end", "RIGHT")):
+    part(ref, f"RJ45-TERM, {side} driver link, {end}: NOT ETHERNET (5 V + PWM)",
+         [(RJPIN[k], _rjl[RJPIN[k]]) for k in range(1, 9)], kind="conn", where="power", buy=False,
+         desc="Gravitech RJ45-TERM breakout (have, 4 pcs): DRIVER LINK, NOT ETHERNET: carries 5 V "
+              "and PWM, never patch it into the switch, a camera or the AI-64. Label both jacks.")
 part("J4", "Cape screw terminal, 6-way, 5.08 mm (24 V side)",
      [(1, "VBRK"), (2, "PGND"), (3, "BRK_L+"), (4, "BRK_R+"), (5, "VBAT_SNS"), (6, "VMOT_SNS")],
      kind="conn", where="cape", desc="PCB screw terminal 6-way, 5.08 mm (2 x 3-way)",
@@ -452,16 +464,20 @@ W(D, "GND", "AI64.P8_2", "BB.GND", "BK")
 # driver logic supply + ribbon cables to the drivers
 W(D, "+5V", "BB.5V", "J2.7", "RD")
 W(D, "GND", "BB.GND", "R8.1", "BK")
-W(D, "L_DRV_GND", "R8.2", "J2.8", "BK", BRD, "10 R limits a fault current through the ribbon ground")
+W(D, "L_DRV_GND", "R8.2", "J2.8", "BK", BRD, "10 R limits a fault current through the driver-link ground")
 W(D, "+5V", "BB.5V", "J3.7", "RD")
 W(D, "GND", "BB.GND", "R9.1", "BK")
-W(D, "R_DRV_GND", "R9.2", "J3.8", "BK", BRD, "10 R limits a fault current through the ribbon ground")
-_rib = ["BN", "RD", "OG", "YE", "GN", "BU", "VT", "GY"]
+W(D, "R_DRV_GND", "R9.2", "J3.8", "BK", BRD, "10 R limits a fault current through the driver-link ground")
+_t568b = {1: "WHOG", 2: "OG", 3: "WHGN", 4: "BU", 5: "WHBU", 6: "GN", 7: "WHBN", 8: "BN"}
 _ribnet = {"J2": ["L_RPWM", "L_LPWM", "EN_LEFT", "EN_LEFT", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "L_DRV_GND"],
            "J3": ["R_RPWM", "R_LPWM", "EN_RIGHT", "EN_RIGHT", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "R_DRV_GND"]}
-for j, m in (("J2", "M1"), ("J3", "M2")):
-    for k in range(8):
-        W("5-motor-signals", _ribnet[j][k], f"{j}.{k+1}", f"{m}.{k+1}", _rib[k], RIB)
+for j, rc, rd, m in (("J2", "RJ1", "RJ2", "M1"), ("J3", "RJ3", "RJ4", "M2")):
+    for k in range(1, 9):
+        net, p, col = _ribnet[j][k - 1], RJPIN[k], _t568b[RJPIN[k]]
+        W("5a-link-cape-end", net, f"{j}.{k}", f"{rc}.{p}", col, LEAD)
+        W("patch-cable", net, f"{rc}.{p}", f"{rd}.{p}", col, CAT)      # straight cable: not drawn
+        W("5b-link-driver-end", net, f"{rd}.{p}", f"{m}.{k}", col, LEAD,
+          "female Dupont leads onto the IBT-2 header, max. 20 cm")
 
 # ---- 3 brakes + e-stop sense -------------------------------------------------
 D = "b-brakes-estop"
@@ -585,7 +601,8 @@ DIAGRAMS = {
     "3a-estop-loop": "3a  E-stop loop: button, contactor coil, brake supply",
     "3b-contactor": "3b  E-stop contactor: VBAT_F to VMOT",
     "4-motor-power": "4  Motor power: VMOT bus, BTS7960 drivers, motors",
-    "5-motor-signals": "5  Motor signals: logic board J2 / J3 to the BTS7960 headers",
+    "5a-link-cape-end": "5a  Driver links, cape end: J2 / J3 to RJ45-TERM RJ1 / RJ3 (NOT ETHERNET). RJ1-RJ2 and RJ3-RJ4: straight Cat5e patch cable",
+    "5b-link-driver-end": "5b  Driver links, driver end: RJ45-TERM RJ2 / RJ4 to the BTS7960 headers (NOT ETHERNET)",
     "6-brakes": "6  Brakes: 24 V brake supply, logic board J4, brake coils",
     "7-sensors": "7  Sensors: IMU sockets J8 / J9 and GPS connector J6",
     "8-radio": "8  Radio: ExpressLRS receiver on J7",

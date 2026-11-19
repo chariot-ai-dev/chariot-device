@@ -144,9 +144,12 @@ The IBT-2 module buffers RPWM, LPWM, R_EN, L_EN with a 74HC244 supplied from hea
   unpowered core stops the edges and all 8 outputs go hi-Z within about 10 ms.
 * With U1 hi-Z, RN2 (8 x 10 k) pulls RPWM, LPWM, R_EN, L_EN and both brake gates low: bridges
   disabled (BTS7960 INH low = sleep), brakes applied. The module's own input pull-downs
-  (**VERIFY**, bring-up 0.2) do the same if a ribbon wire breaks or the cable is unplugged.
-* The IBT-2 header is not keyed: mark pin 1 (RPWM) on both ends. A ribbon plugged in turned by
-  180 degrees connects U1 outputs to the module's VCC / GND pins.
+  (**VERIFY**, bring-up 0.2) do the same if a driver-link wire breaks or the cable is unplugged.
+* Driver links: J2 / J3 (1 x 8 header on the cape) -> RJ45-TERM -> straight Cat5e patch cable ->
+  RJ45-TERM -> 8 Dupont leads onto the IBT-2 header (sheets 5a / 5b). The RJ45 latch is keyed,
+  so the cable cannot be plugged in turned round; only the Dupont leads at the IBT-2 header need
+  care (pin 1 = RPWM, compare with the module's silk screen). These jacks are NOT ETHERNET:
+  label them; a patch into the switch or a camera would put 5 V and PWM on an Ethernet port.
 * Linux must leave the pad pull-ups of these pins off: a 20 k pull-up against the 10 k of RN1
   would put a U1 input at 1.1 V.
 * RN1 (8 x 10 k) holds the U1 inputs low while the AI-64 pins are hi-Z (reset, boot, before
@@ -220,9 +223,9 @@ One star point: the bus bar XN at the battery negative. Each BTS7960 B- has its 
 to XN. The logic board is bonded to XN by the J4.2 wire (brake return and e-stop sense LED).
 There are two more ground paths, and they are real:
 
-* the IBT-2 logic ground (header pin 8 = B- on the module) in each ribbon cable. R8 / R9
+* the IBT-2 logic ground (header pin 8 = B- on the module) in each driver-link cable. R8 / R9
   (10 R, fusible) sit in that wire on the logic board: the few mA of logic current drop 50 mV,
-  but a loose B- lug can no longer push motor current through the ribbon and the AI-64 (the
+  but a loose B- lug can no longer push motor current through the driver link and the AI-64 (the
   resistor limits it and burns open).
 * the AI-64 barrel jack through the non-isolated PS1 (the nets 0V_IN and 0V_12 in the netlist
   are the battery negative inside the converters). No load current is routed through it: the
@@ -253,22 +256,29 @@ fan pulls its PWM input up itself): not designed until the variant and a spare P
   1 m of X12. Recommendation: keep the separate 12 V leads (sheet 9). Revisit only if the
   cameras end up far from the electronics box.
 
-**B. Driver links (cape J2 / J3 to the BTS7960 header): recommended, and uses exactly the 4 boards.**
+**B. Driver links (cape J2 / J3 to the BTS7960 header): BUILT this way (sheets 5a / 5b).**
 
-The IBT-2 header has 8 pins and a Cat5e cable has 8 conductors. One RJ45-TERM at the cape end
-(screw terminals wired to J2 or J3) and one at the driver end (8 short leads with female
-Dupont contacts onto the IBT-2 header) per side = 4 boards, then any standard patch cable between.
+RJ1 / RJ3 at the cape end, RJ2 / RJ4 at the driver end, a straight Cat5e patch cable between.
+Marked NOT ETHERNET in the drawings and the BOM; use a cable of a different colour from the
+Ethernet cables and label both plugs.
 
-| Pair (T568B) | Pins | Signals | Why |
-|---|---|---|---|
-| orange | 1-2 | RPWM, R_EN | the right half-bridge's drive |
-| green | 3-6 | LPWM, L_EN | the left half-bridge's drive |
-| blue | 4-5 | VCC 5 V, GND | the supply pair, twisted together |
-| brown | 7-8 | R_IS, L_IS | the two current-sense lines, away from the PWM pairs |
+| Pair (T568B) | Pins | Signals |
+|---|---|---|
+| orange | 1-2 | RPWM, R_EN |
+| green | 3-6 | LPWM, L_EN |
+| blue | 4-5 | VCC 5 V, GND |
+| brown | 7-8 | R_IS, L_IS |
 
-What it buys over the 8-way ribbon: a keyed, latching connector (the unkeyed IDC could be
-plugged turned by 180 degrees, see section 3), twisted pairs instead of flat cable next to
-the motor leads, and any cable length off the shelf. The 20 kHz PWM edges sit in different
-pairs from the IS lines, which are filtered at about 350 Hz anyway. The 10 R in each ground
-lead (R8 / R9) stays on the cape. If wanted, the drawings (sheet 5, J2 / J3, BOM) change in
-one step; the board with the jack only gets its screw terminal or soldered leads.
+**Crosstalk from the PWM pairs into the IS pair.** Cat5e near-end crosstalk between pairs is at
+least 65 dB at 1 MHz and 35 dB at 100 MHz (TIA-568 limits), falling by about 15 dB per decade
+towards low frequencies.
+
+* 20 kHz fundamental: about 90 dB of isolation, so a 5 V PWM couples about 0.16 mV into an IS
+  line; the RC filter on the cape (820 R into 220 R parallel to 2.2 uF: 173 ohm x 2.2 uF =
+  0.38 ms, corner 420 Hz) attenuates 20 kHz by a further factor of about 48: **about 3 uV** at
+  the ADC pin.
+* Edges (few ns): worst case 35 dB gives spikes of about 90 mV for about 10 ns, i.e. 1 nV*s per
+  edge, alternating in sign. Through the 0.38 ms filter one edge leaves **about 2.6 uV**.
+* One ADC step is 0.88 mV at the header (1.8 V / 4096 at the ball, x 2 for the board's divider).
+  Both effects are below 1 % of one step: negligible. The larger ripple is the IS signal itself
+  (it is a pulse train at the PWM frequency), which the same filter reduces by about 34 dB.

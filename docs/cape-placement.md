@@ -41,11 +41,11 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R21 | 10 k | 1: (17,10) = VBAT_SENSE, 2: (14,10) = GND |
 | C20 | 100 nF | 1: (13,10) = VBAT_SENSE, 2: (10,10) = GND |
 | C4 | 100 nF | 1: (7,10) = ESTOP_SENSE, 2: (4,10) = GND |
-| J2 | Cape connector to the LEFT driver, 2 x 4 box header | 1: (28,9) = L_RPWM, 2: (28,8) = L_LPWM, 3: (27,9) = EN_LEFT, 4: (27,8) = EN_LEFT, 5: (26,9) = IS_L_FWD_RAW, 6: (26,8) = IS_L_REV_RAW, 7: (25,9) = +5V, 8: (25,8) = L_DRV_GND |
-| J3 | Cape connector to the RIGHT driver, 2 x 4 box header | 1: (23,9) = R_RPWM, 2: (23,8) = R_LPWM, 3: (22,9) = EN_RIGHT, 4: (22,8) = EN_RIGHT, 5: (21,9) = IS_R_FWD_RAW, 6: (21,8) = IS_R_REV_RAW, 7: (20,9) = +5V, 8: (20,8) = R_DRV_GND |
+| J2 | Cape header to the LEFT driver link, 1 x 8 | 1: (28,9) = L_RPWM, 2: (27,9) = L_LPWM, 3: (26,9) = EN_LEFT, 4: (25,9) = EN_LEFT, 5: (24,9) = IS_L_FWD_RAW, 6: (23,9) = IS_L_REV_RAW, 7: (22,9) = +5V, 8: (21,9) = L_DRV_GND |
 | R30 | 2.2 k | 1: (18,9) = GPS_TXD, 2: (15,9) = GPS_RX |
 | R22 | 180 k | 1: (14,9) = VMOT_SNS, 2: (11,9) = VMOT_SENSE |
 | R7 | 10 k | 1: (7,9) = ESTOP_SENSE, 2: (4,9) = +3V3 |
+| J3 | Cape header to the RIGHT driver link, 1 x 8 | 1: (28,8) = R_RPWM, 2: (27,8) = R_LPWM, 3: (26,8) = EN_RIGHT, 4: (25,8) = EN_RIGHT, 5: (24,8) = IS_R_FWD_RAW, 6: (23,8) = IS_R_REV_RAW, 7: (22,8) = +5V, 8: (21,8) = R_DRV_GND |
 | R31 | 470 R | 1: (18,8) = GPS_TX, 2: (15,8) = GPS_RXD |
 | R23 | 10 k | 1: (14,8) = VMOT_SENSE, 2: (11,8) = GND |
 | D5 | 1N4148 | A: (7,8) = GND, K: (4,8) = OPTO_A |

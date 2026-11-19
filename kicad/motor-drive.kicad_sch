@@ -207,7 +207,7 @@
     (property "Value" "J2" (at 0 13.03 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "J2_0_1"
       (rectangle (start -6.35 11.43) (end 6.35 -11.43) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "J2_1_1"
@@ -241,7 +241,7 @@
     (property "Value" "J3" (at 0 13.03 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "J3_0_1"
       (rectangle (start -6.35 11.43) (end 6.35 -11.43) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "J3_1_1"
@@ -561,10 +561,10 @@
   (global_label "GND" (shape passive) (at 135.89 119.38 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "454d9683-242f-5ef5-a17c-60af433081f0") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:J2") (at 129.54 143.51 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5d47cca4-d527-5825-987c-6330b0315167")
     (property "Reference" "J2" (at 129.54 128.48 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "Cape connector to the LEFT driver, 2 x 4 box header" (at 129.54 130.58 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Cape header to the LEFT driver link, 1 x 8" (at 129.54 130.58 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 129.54 143.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 129.54 143.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)" (at 129.54 143.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal" (at 129.54 143.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "22c1167c-6cfe-59f5-8867-8e37f77f289b"))
     (pin "2" (uuid "8aca8cc5-9306-5afe-970b-63339f0ea6fb"))
     (pin "3" (uuid "0d402e31-9f3f-5236-9248-bf8dfb09cbda"))
@@ -607,10 +607,10 @@
   (global_label "L_DRV_GND" (shape passive) (at 135.89 166.37 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6ee1cd86-1c1b-5bed-81ff-701f300826cd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:J3") (at 194.31 48.26 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7f6655c7-1f40-5c42-a03d-043039a7525d")
     (property "Reference" "J3" (at 194.31 33.23 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "Cape connector to the RIGHT driver, 2 x 4 box header" (at 194.31 35.33 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Cape header to the RIGHT driver link, 1 x 8" (at 194.31 35.33 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 194.31 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 194.31 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)" (at 194.31 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal" (at 194.31 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "00f42bae-2f0c-5ff9-b30e-6095bd71bf8a"))
     (pin "2" (uuid "b6ea5786-c6c3-59f9-b3db-c478ccea2f8d"))
     (pin "3" (uuid "ac68a01a-17ae-5eed-89d7-4cd1accd6f62"))

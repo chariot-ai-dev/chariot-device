@@ -12,7 +12,7 @@ IMUs, GPS, ExpressLRS, four IP cameras. Subject s-8d45f1a0.
 | You want | Open |
 |---|---|
 | Which AI-64 pin does what | `docs/pin-allocation.md` |
-| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery`, `2-supply`, `3a-estop-loop`, `3b-contactor`, `4-motor-power`, `5-motor-signals`, `6-brakes`, `7-sensors`, `8-radio`, `9-vision-network` (`.pdf` / `.png` / `.svg`, A4 landscape) |
+| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery`, `2-supply`, `3a-estop-loop`, `3b-contactor`, `4-motor-power`, `5a-link-cape-end`, `5b-link-driver-end`, `6-brakes`, `7-sensors`, `8-radio`, `9-vision-network` (`.pdf` / `.png` / `.svg`, A4 landscape) |
 | The logic board (breadboard for logic tests, soldered proto cape for the prototype) | `out/kicad/wc-prototype.pdf` (schematic), `docs/board-links.md` (every link, tick list), `out/cape/cape-placement.png` + `docs/cape-placement.md` (where each part sits) |
 | Parts to buy | `bom/bom.md` / `bom/bom.csv` |
 | Net by net | `docs/netlist.md` |

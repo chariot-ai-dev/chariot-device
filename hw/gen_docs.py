@@ -100,6 +100,7 @@ def bom():
         (3, "", "DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4", "", "buy"),
         (1, "", "Heat-shrink assortment; cable ties; DIN rail 35 mm (switch, terminal blocks)", "", "buy"),
         (5, "", "Ethernet patch cable Cat5e, lengths to suit (4 cameras + AI-64)", "", "buy"),
+        (2, "", "Cat5e patch cable for the two DRIVER LINKS (RJ1-RJ2, RJ3-RJ4), different colour from the Ethernet cables, labelled NOT ETHERNET at both plugs", "", "buy"),
     ]
     for e in extra:
         lines.append(list(e))

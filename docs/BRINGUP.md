@@ -28,6 +28,7 @@ pack is 29.2 V. So, for every stage with motors:
 | 0.7 | Logic board, nothing plugged in: +5V rail to GND, +3V3 rail to GND, VBRK (J4.1) to PGND (J4.2) | no short (> 1 k) |
 | 0.8 | Logic board: every link of docs/board-links.md ticked; polarity of C5, D3, D4, D5, D10 to D13 (band = K), Q1 / Q2 marking (IRF9540N / 9530 / 9630, not 9610) and pinout G-D-S, Q4 / Q5 pinout E-B-C, U1 / U3 / U2 pin 1 | correct |
 | 0.8b | J2.8 and J3.8 to the GND rail | 10 ohm each (R8, R9) |
+| 0.8c | Continuity J2 pin k to IBT-2 header pin k through RJ1, cable, RJ2 (and J3 / RJ3 / RJ4), k = 1..8 | 1 to 1 each, no short between neighbours |
 | 0.9 | Logic board: U1 pins 11 to 18 to GND | 10 k each (RN2); U1 pins 2 to 9 to GND: 10 k each (RN1) |
 | 0.10 | Power wiring: F1 within 20 cm of BAT+, all lugs crimped and tight, B- of both drivers to XN | pull test on every lug |
 | 0.11 | TVS D2 band to VMOT, bulk capacitors + to B+ | correct |
@@ -78,10 +79,10 @@ pack is 29.2 V. So, for every stage with motors:
 
 | # | Do | Expect |
 |---|---|---|
-| 4.1 | B+ / B- of both modules connected, ribbons plugged (pin 1 = RPWM corner: check against the silk screen), supply limit 2 A | quiescent current < 100 mA |
+| 4.1 | B+ / B- of both modules connected, driver links plugged (Dupont leads at the IBT-2: pin 1 = RPWM, check against the silk screen; patch cables NOT into the switch), supply limit 2 A | quiescent current < 100 mA |
 | 4.2 | EN high, PWM 20 % forward, then reverse, each side | M+ / M- average about 20 % of VMOT with the right sign |
 | 4.2b | FIRST LOAD: the small gear motor on M+ / M- of one driver, bench supply 12 V limited to 1 A, duty 0 to 50 % both ways, then the other driver | turns both ways, speed follows the duty; the IS reading rises with load (hold the shaft lightly); stop DRV_ARM: motor stops |
-| 4.3 | Unplug a ribbon with the bridge enabled | that bridge switches off |
+| 4.3 | Unplug a driver-link patch cable with the bridge enabled | that bridge switches off |
 
 ## 5. Motors on stands (wheels off the ground), supply limited
 

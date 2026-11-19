@@ -41,7 +41,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 
 ## Stage D: drivers, then motors
 
-* Sheets: `out/wiring/4-motor-power`, `5-motor-signals`.
+* Sheets: `out/wiring/4-motor-power`, `5a-link-cape-end`, `5b-link-driver-end` (RJ45-TERM driver links: NOT ETHERNET, label them).
 * BRINGUP stage 4 (drivers, no motors; then the small gear motor as the first load, step 4.2b), stage 5 (motors on stands, 5 A limit), stage 6 (battery, on the ground, current limit raised in steps).
 
 ## Still to buy or decide

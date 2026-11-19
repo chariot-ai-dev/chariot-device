@@ -34,7 +34,8 @@ RANK_DIA = {
                          "SW1": 2, "ETH": 1, "FAN1": 1, "F2": 3, "F6": 3, "XN": 3},
     "4-motor-power": {"BUS": 0, "XM": 0, "XN": 0, "D2": 1, "M1": 1, "M2": 1, "C1": 2, "C2": 2,
                       "MOT_L": 2, "MOT_R": 2},
-    "5-motor-signals": {"J2": 0, "J3": 0, "M1": 1, "M2": 1},
+    "5a-link-cape-end": {"J2": 0, "J3": 0, "RJ1": 1, "RJ3": 1},
+    "5b-link-driver-end": {"RJ2": 0, "RJ4": 0, "M1": 1, "M2": 1},
     "6-brakes": {"J4": 0, "MOT_L": 1, "MOT_R": 1, "F7": 1, "F4": 1, "XN": 2, "XM": 2},
     "7-sensors": {"J8": 0, "J9": 0, "J6": 0, "J10": 0},
     "8-radio": {"J7": 0},
@@ -45,7 +46,7 @@ GAUGE_NOTE = {
     d.LEAD: ("0.25 mm2", "AWG 24"),
 }
 KIND_LABEL = {d.PLUG: "plugged into the socket",
-              d.ETHC: "Ethernet 100BASE-TX", d.RIB: "8-way ribbon cable, IDC", d.BRD: "on the logic board: wire link / jumper",
+              d.ETHC: "Ethernet 100BASE-TX", d.RIB: "8-way ribbon cable, IDC", d.CAT: "Cat5e patch cable, straight: DRIVER LINK, NOT ETHERNET", d.BRD: "on the logic board: wire link / jumper",
               d.JOIN: "joined directly (no wire)"}
 
 
@@ -168,6 +169,8 @@ def build(dia):
             cab["notes"] = GAUGE_NOTE[gauge][1]
         else:
             cab["type"] = KIND_LABEL[gauge]
+        if gauge == d.CAT:
+            cab["gauge"] = "AWG 24"
         if gauge == d.RIB:
             cab["category"] = None
             del cab["category"]
