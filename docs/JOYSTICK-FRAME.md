@@ -18,6 +18,8 @@ R5F motor layer (opus). A change to anything here bumps the version byte in the 
 
 Receiver: hunt for A5 5A, read TYPE and LEN (LEN > 32: resync), read payload + CRC, drop the
 frame on a CRC error and resync from the byte after the A5. Unknown TYPE with a good CRC: ignore.
+Keep the bytes that follow a good frame (they may already hold the next one); a false start
+with a plausible LEN then delays a real frame by at most one frame period.
 Check value: CRC over the ASCII bytes "123456789" = 0x29B1.
 
 ## TYPE 0x01 JOY_STATE: ESP32 -> R5F, every 10 ms (100 Hz), LEN = 14
@@ -27,7 +29,7 @@ Check value: CRC over the ASCII bytes "123456789" = 0x29B1.
 | 0 | u8 | seq | +1 per frame, wraps 255 -> 0 |
 | 1 | u8 | flags | bit 0 GRIP (ESP32 sees the grip enable closed), bit 1 ARMED (zero valid, calibrated, no fault), bit 2 FAULT, bit 3 CALIBRATED, bit 4 ZEROING, bit 5 MODE_REJECTED (a button press was refused, held 1 s), bit 6 OVERLOAD (force beyond the clamp), bit 7 reserved 0 |
 | 2 | u8 | mode | 0 FORWARD, 1 BACK, 2 PIVOT |
-| 3 | u8 | fault | 0 none, 1 SAT_A, 2 SAT_B, 3 STALE_A, 4 STALE_B, 5 NOISE_A, 6 NOISE_B, 7 ZERO_RANGE, 8 NO_CAL, 9 BOOT (not armed yet) ; the first fault since the last re-arm |
+| 3 | u8 | fault | 0 none, 1 SAT_A, 2 SAT_B, 3 STALE_A, 4 STALE_B, 5 NOISE_A, 6 NOISE_B (implausible signal: jumps no hand can make, or a frozen value), 7 ZERO_RANGE, 8 NO_CAL, 9 BOOT (not armed yet) ; the first fault since the last re-arm |
 | 4 | i16 | fx | forward force, 0.01 N, + = pushed forward (diagnostic) |
 | 6 | i16 | fy | sideways force, 0.01 N, + = pushed right (diagnostic) |
 | 8 | i16 | throttle | -1000 .. +1000, deadband, shaping and mode already applied |
