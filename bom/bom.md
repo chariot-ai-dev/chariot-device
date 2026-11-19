@@ -6,11 +6,10 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 
 | Qty | Refs | Part | Example part number | Status |
 |---|---|---|---|---|
-| 1 | BB | BeagleBone proto cape (2 x 46 stacking headers, 2.54 mm grid) for the soldered build; solderless breadboard 830 points + jumper kit for the logic tests | BeagleBone Proto Cape (e.g. Adafruit 572) + MB-102 | buy |
+| 1 | BB | BeagleBone proto cape (2 x 46 stacking headers, 2.54 mm grid) for the soldered build (the breadboards for the logic tests are on hand) | BeagleBone Proto Cape (e.g. Adafruit 572) | buy |
 | 2 | C1 C2 | Electrolytic capacitor 2200 uF 63 V low-ESR | Panasonic FR / EEU-FR1J222 | buy |
 | 4 | C10 C11 C12 C13 | Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch | generic X7R | buy |
 | 5 | C3 C7 C4 C20 C21 | Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch | generic X7R | buy |
-| 1 | C5 | Electrolytic capacitor 100 uF 16 V | generic | buy |
 | 1 | C6 | Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U) | generic MKT | buy |
 | 1 | D1 | Diode 1N4007 across the contactor coil | 1N4007 | buy |
 | 8 | D10 D11 D12 D13 | Signal diode (two in series per channel) | 1N4148 | buy |
@@ -30,14 +29,13 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 2 | J8 J9 | Female header 1 x 8, 2.54 mm (GY-521 plugs in) | generic | buy |
 | 1 | JDC | DC barrel plug 5.5 x 2.1 mm with pigtail, centre positive | generic | buy |
 | 1 | K1 | DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open) | TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush | buy |
-| 2 | Q1 Q2 | N-MOSFET 55 V logic level (RDS(on) specified at 4-5 V), TO-220 | Infineon IRLZ44NPBF | buy |
-| 5 | R1 R3 R7 R21 R23 | Resistor 10 k 1/4 W 1 % | generic | buy |
+| 11 | R1 R3 R4 R24 R26 R5 R25 R27 R7 R21 R23 | Resistor 10 k 1/4 W 1 % | generic | buy |
 | 4 | R10A R11A R12A R13A | Resistor 820 R 1/4 W 1 % | generic | buy |
 | 4 | R10B R11B R12B R13B | Resistor 220 R 1/4 W 1 % | generic | buy |
 | 1 | R2 | Resistor 100 k 1/4 W 1 % | generic | buy |
 | 2 | R20 R22 | Resistor 180 k 1/4 W 1 % | generic | buy |
 | 2 | R30 R32 | Resistor 2.2 k 1/4 W | generic | buy |
-| 4 | R4 R5 R31 R33 | Resistor 470 R 1/4 W | generic | buy |
+| 2 | R31 R33 | Resistor 470 R 1/4 W | generic | buy |
 | 1 | R6 | Resistor 10 k 1/2 W | generic | buy |
 | 2 | R8 R9 | Resistor 10 R 1/2 W flameproof (fusible) | generic metal film, fusible | buy |
 | 2 | RN1 RN2 | Resistor network 8 x 10 k bussed, SIP-9 | Bourns 4609X-101-103LF | buy |
@@ -47,12 +45,12 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 1 | U2 | Optocoupler PC817 (CTR >= 50 %), DIP-4 | Sharp PC817X / LTV-817 | buy |
 | 1 | U3 | Dual retriggerable monostable, TTL inputs, 5 V, DIP-16 (+ DIP-16 socket) | TI CD74HCT123E | buy |
 | 1 | X12 | Two terminal strips 6-way (+12 V and 0 V), Wago 221 or screw strip | generic | buy |
-| 1 | XB | Terminal block 4-way (Wago 221 or screw strip) | Wago 221-415 or similar | buy |
 | 1 | XM | Power distribution block / stud, 5 ways, 40 A | generic | buy |
-| 1 | XN | Ground bus bar, 10 ways, 40 A | generic | buy |
+| 1 | XN | Ground bus bar, 12 ways, 40 A | generic | buy |
 | 1 | XP | Power distribution block / stud, 4 ways, 40 A | generic | buy |
 | 1 | AI64 | BeagleBone AI-64 (have) |  | have |
 | 1 | BT1 | LiFePO4 8S battery with BMS (have) |  | have |
+| 1 | C5 | Electrolytic capacitor 1000 uF 16 V (have: 5 V / 12 V rails only, never on 24 V) |  | have |
 | 4 | CAM1 CAM2 CAM3 CAM4 | 5 MP IP camera module SigmaStar SSC377D + IMX335, CS fisheye lens, 12 V (have) |  | have |
 | 1 | ETH | AI-64 gigabit Ethernet port (have) |  | have |
 | 1 | FAN1 | 60 mm case fan (ordered; voltage variant to confirm) |  | have |
@@ -63,6 +61,8 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 2 | MOT_L MOT_R | Gear motor with electromagnetic brake (have) |  | have |
 | 1 | PS1 | DC-DC converter 5 V 10 A, Daygreen B10-1224-05 (have; non-isolated, common negative) |  | have |
 | 1 | PS2 | DC-DC converter 12 V 3 A, QIF-0840-12-36W (have; non-isolated, common negative) |  | have |
+| 2 | Q1 Q2 | P-MOSFET IRF9540N TO-220 (have: read the marking; IRF9530 / IRF9630 also fit, IRF9610 does not) |  | have |
+| 2 | Q4 Q5 | NPN small-signal transistor TO-92, 2N3904 or 2N2222A (have: transistor kit) |  | have |
 | 1 | RX1 | ExpressLRS receiver (have) |  | have |
 | 1 | SW1 | HORACO LG720S-4T1GT 5-port gigabit industrial switch (have) |  | have |
 | 1 |  | Red + black wire 6 mm2 (AWG 10), 2 m each: battery, main fuse, contactor |  | buy |

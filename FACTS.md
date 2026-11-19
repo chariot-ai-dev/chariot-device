@@ -19,3 +19,13 @@ Zephyr-owned peripherals (pins from the Zephyr ai64 branch / ArduPilot board fil
 Conflicts known: many header pins carry two SoC balls (a/b): the unused one must be disabled; UART4 pins are also PRU0 GPO14/15; never use PRG0_PRU0 GPO6 (board 3v3 enable);
 eQEP not used (no encoders). Reference overlay with a full AI-64 header pin map: github.com/kevinacahalan/BeagleBoneAI64_Heterogeneous_App_Example custom_overlays/.
 Software branches: perotheia/zephyr ai64, perotheia/ardupilot ai64 (hwdef/beaglebone_ai64). Allocation doc (pascal): (private artifact link removed at migration)
+
+## Parts on hand (the user's photos, 2026-11-19)
+- DC-DC QIF-0840-12-36W (8-40 V in, 12 V 3 A); DC-DC Daygreen B10-1224-05 (10-30 V in, 5 V 10 A, non-isolated).
+- 2 x BTS7960 IBT-2 modules (74HC244 buffer on board).
+- IMUs: GY-521 MPU-6050 (several), GY-LSM6DS3 (several), Grove IMU 9DOF v2.2, Adafruit LSM6DSOX + LIS3MDL.
+- 4 x IP camera module SSC377D + IMX335, 12 V, RJ45; Ethernet switch HORACO LG720S-4T1GT; 60 mm fan (variant unknown).
+- Transistor kit TO-92, 20 each: A1015, BC327-25, BC337-25, C1815, S8050, S8550, 2N2222A, 2N2907A, 2N3904, 2N3906.
+- P-MOSFET TO-220 x 10, bag 'IRF9540N' (family label 9540 / 9630 / 9610 / 9530: read the marking): used as brake switches Q1 / Q2.
+- TIP42C PNP TO-220 x 10 (not used). Electrolytic 1000 uF 16 V x 8 (5 V / 12 V rails only): C5.
+- One small DC gear motor: first bench load. Breadboards: one 830-point, at least one small.

@@ -193,7 +193,7 @@
     (property "Value" "C5" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Electrolytic capacitor 100 uF 16 V" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Electrolytic capacitor 1000 uF 16 V (have: 5 V / 12 V rails only, never on 24 V)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C5_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C5_1_1"
@@ -547,10 +547,10 @@
   (global_label "GND" (shape passive) (at 135.89 105.41 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5e876aa6-412c-5c85-83ef-d9a74f931aeb") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:C5") (at 127 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f92728c4-d6bd-5590-8fbf-cb2acffecba8")
     (property "Reference" "C5" (at 127 114.51 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "100 uF 16 V: 5 V rail reservoir" (at 127 116.61 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1000 uF 16 V: 5 V rail reservoir" (at 127 116.61 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 127 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 127 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Electrolytic capacitor 100 uF 16 V" (at 127 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Electrolytic capacitor 1000 uF 16 V (have: 5 V / 12 V rails only, never on 24 V)" (at 127 119.38 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "+" (uuid "adba9035-1659-57dc-9428-f42c4403a240"))
     (pin "-" (uuid "bca1fae4-594f-54fd-a8d4-c57d84e477e2"))
     (instances (project "wc-prototype" (path "/e4800488-e585-5498-9db7-1455f6d06136/a50c918b-382f-5bd7-8eec-c46a552c9a68" (reference "C5") (unit 1))))

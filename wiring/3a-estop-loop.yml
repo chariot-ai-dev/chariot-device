@@ -24,13 +24,14 @@ connectors:
     subtype: 5 A
     bgcolor: '#FFF8DC'
     show_pincount: false
-  XB:
-    type: VBRK terminal<br/>(brake supply:<br/>e-stop loop, after<br/>F4)
+  J4:
+    type: Cape screw<br/>terminal, 6-way,<br/>5.08 mm (24 V side)
     pins:
     - 1
     pinlabels:
     - VBRK
-    bgcolor: '#EEEEEE'
+    bgcolor: '#E0F5E0'
+    notes: on the logic board
     show_pincount: false
   XN:
     type: 'GND bus bar: the<br/>single star point'
@@ -194,7 +195,7 @@ connections:
     - 1
   - K1:
     - A1
-- - XB:
+- - J4:
     - 1
   - W7:
     - 1

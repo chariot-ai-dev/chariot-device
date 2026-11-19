@@ -96,10 +96,36 @@ rated for 36 V or more.
   and a TVS absorbs pulses, not continuous power. Prototype rules: charge to 28.0 V at most,
   limit deceleration in firmware, watch VMOT_SENSE and stop driving above 27.4 V. Proper fix
   for the real chair: a brake chopper (MOSFET + about 2 ohm 100 W resistor switched at 30.5 V).
-* D1 1N4007 across the K1 coil; D3 / D4 UF4007 across each brake coil (cathode to VBRK).
-  The plain diode makes a brake engage about 50 to 100 ms late. Faster option for later: an
-  18 V zener in series with each flyback diode (drain then peaks at 48 V, IRLZ44N is 55 V).
-* Gate resistors R4 / R5 470 R keep the U1 output current under its 25 mA limit.
+* D1 1N4007 across the K1 coil; D3 / D4 UF4007 from each switched brake + to ground (cathode
+  to the switched +). The plain diode makes a brake engage about 50 to 100 ms late.
+
+### Brake switches: built from parts on hand
+
+Each brake is switched on the HIGH side by a P-MOSFET IRF9540N (Q1 / Q2: -100 V, 0.12 ohm, so
+about 40 mW at 0.6 A) driven by a 2N3904 (Q4 / Q5):
+
+```
+VBRK --+----------- S  Q1 IRF9540N  D ---- J4.3 ---- brake + ... brake - ---- XN (bus bar)
+       |            G                  |
+     [10 k R24]-----+                [D3 UF4007, cathode up]
+                    |                  |
+                 [10 k R26]           GND
+                    |
+U1 Y7 --[10 k R4]-- B  Q4 2N3904  C
+                       E -- GND
+```
+
+* U1 output high: Q4 conducts, the gate sits at half of VBRK (R24 = R26), so VGS is -12 V at
+  24 V and -14.6 V at 29.2 V (limit +-20 V): fully on. U1 hi-Z or low: R24 holds the gate at
+  the source: off, brake applied. No logic-level N-MOSFET has to be bought.
+* The brake current no longer passes through the logic board's ground: brake - goes straight
+  to the bus bar XN.
+* Read the marking on the TO-220 parts: the bag label lists a family. IRF9540N, IRF9530 and
+  IRF9630 are all fine here; an IRF9610 (3 ohm) would get hot: do not use it.
+* The TIP42C (PNP) would also work as the high-side switch but needs about 25 mA of base
+  current through a 1 k 1 W resistor: not used.
+* Other parts on hand: the 1000 uF 16 V capacitors serve as C5 on the 5 V rail (16 V parts:
+  never on the 24 V bus); the small gear motor is the first load in bring-up stage 4.
 
 ## 3. Logic levels to the BTS7960 modules
 
@@ -195,8 +221,8 @@ There are two more ground paths, and they are real:
   but a loose B- lug can no longer push motor current through the ribbon and the AI-64 (the
   resistor limits it and burns open).
 * the AI-64 barrel jack through the non-isolated PS1 (the nets 0V_IN and 0V_12 in the netlist
-  are the battery negative inside the converters). Part of the brake current (about 1 A in
-  total) returns this way: harmless, but it is why J4.2 gets its own 0.75 mm2 wire to XN.
+  are the battery negative inside the converters). No load current is routed through it: the
+  brakes return directly to XN, and J4.2 only carries the opto LED and flyback currents.
   An isolated 24 V to 5 V converter would remove this path (option for the real chair).
 
 Current-sense consequence: the IS voltage is referred to the module's B-, the ADC to the logic

@@ -15,6 +15,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 | M7 | Fan: voltage and 3 or 4 wires | decides its supply and whether it can be PWM-controlled | |
 | M8 | Each brake coil: resistance | gives the brake current (24 V / R), sizes F4 | |
 | M9 | Proto cape: holes between the headers (columns x rows) | the placement sketch assumes 30 x 15 | |
+| M9b | Marking on the P-MOSFETs from the "IRF9540N" bag | IRF9540N / 9530 / 9630 are fine, IRF9610 is not | |
 | M10 | Pin-1 marks of P8 and P9 on the AI-64 against `out/cape/cape-placement.png` | orientation check before soldering | |
 
 ## Stage A: breadboard, logic only (no 24 V anywhere)
@@ -41,7 +42,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 ## Stage D: drivers, then motors
 
 * Sheets: `out/wiring/4-motor-power`, `5-motor-signals`.
-* BRINGUP stage 4 (drivers, no motors), stage 5 (motors on stands, 5 A limit), stage 6 (battery, on the ground, current limit raised in steps).
+* BRINGUP stage 4 (drivers, no motors; then the small gear motor as the first load, step 4.2b), stage 5 (motors on stands, 5 A limit), stage 6 (battery, on the ground, current limit raised in steps).
 
 ## Still to buy or decide
 

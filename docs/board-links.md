@@ -85,32 +85,42 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 
 | # | From | To | Net | Colour | How | Note |
 |---|---|---|---|---|---|---|
-| 1 | J4.2 (PGND) | BB.GND (GND rail) | GND | BK | on-board | the one bond between power ground and logic ground on the cape |
+| 1 | J4.2 (PGND) | BB.GND (GND rail) | GND | BK | on-board | the bond between power ground and logic ground on the cape |
 | 2 | U1.12 (Y7) | R4.1 | BRK_L_5V | VT | on-board |  |
-| 3 | R4.2 | Q1.G | GATE_L | VT | joint |  |
-| 4 | Q1.S | J4.2 (PGND) | GND | BK | on-board | short, thick link to the PGND terminal |
-| 5 | Q1.D | J4.3 (BRK_L-) | BRK_L_SW | BN | on-board |  |
-| 6 | Q1.D | D3.A | BRK_L_SW | BN | joint |  |
-| 7 | D3.K | J4.1 (VBRK) | VBRK | PK | on-board | band (cathode) to VBRK |
-| 8 | U1.11 (Y8) | R5.1 | BRK_R_5V | GY | on-board |  |
-| 9 | R5.2 | Q2.G | GATE_R | GY | joint |  |
-| 10 | Q2.S | J4.2 (PGND) | GND | BK | on-board | short, thick link to the PGND terminal |
-| 11 | Q2.D | J4.4 (BRK_R-) | BRK_R_SW | BN | on-board |  |
-| 12 | Q2.D | D4.A | BRK_R_SW | BN | joint |  |
-| 13 | D4.K | J4.1 (VBRK) | VBRK | PK | on-board | band (cathode) to VBRK |
-| 14 | J4.1 (VBRK) | R6.1 | VBRK | PK | on-board |  |
-| 15 | R6.2 | U2.1 (A) | OPTO_A | PK | joint |  |
-| 16 | U2.1 (A) | D5.K | OPTO_A | PK | joint | band (cathode) to U2 pin 1 |
-| 17 | U2.2 (K) | D5.A | GND | BK | joint |  |
-| 18 | U2.2 (K) | J4.2 (PGND) | GND | BK | on-board |  |
-| 19 | U2.3 (E) | BB.GND (GND rail) | GND | BK | on-board |  |
-| 20 | U2.4 (C) | AI64.P8_12 (ESTOP_SENSE) | ESTOP_SENSE | WH | on-board |  |
-| 21 | U2.4 (C) | R7.1 | ESTOP_SENSE | WH | joint |  |
-| 22 | R7.2 | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
-| 23 | U2.4 (C) | C4.1 | ESTOP_SENSE | WH | joint |  |
-| 24 | C4.2 | BB.GND (GND rail) | GND | BK | on-board |  |
-| 25 | AI64.P9_3 (3V3) | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
-| 26 | AI64.P9_4 (3V3) | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
+| 3 | R4.2 | Q4.B | BRK_L_B | VT | joint |  |
+| 4 | Q4.E | BB.GND (GND rail) | GND | BK | on-board |  |
+| 5 | Q4.C | R26.1 | BRK_L_C | WH | joint |  |
+| 6 | R26.2 | Q1.G | GATE_L | WH | joint |  |
+| 7 | Q1.G | R24.1 | GATE_L | WH | joint |  |
+| 8 | R24.2 | Q1.S | VBRK | PK | joint |  |
+| 9 | Q1.S | J4.1 (VBRK) | VBRK | PK | on-board | source to VBRK |
+| 10 | Q1.D | J4.3 (BRK_L+) | BRK_L_SW | BN | on-board | switched +24 V to the brake |
+| 11 | J4.3 (BRK_L+) | D3.K | BRK_L_SW | BN | joint | band (cathode) to the switched + |
+| 12 | D3.A | J4.2 (PGND) | GND | BK | on-board |  |
+| 13 | U1.11 (Y8) | R5.1 | BRK_R_5V | GY | on-board |  |
+| 14 | R5.2 | Q5.B | BRK_R_B | GY | joint |  |
+| 15 | Q5.E | BB.GND (GND rail) | GND | BK | on-board |  |
+| 16 | Q5.C | R27.1 | BRK_R_C | WH | joint |  |
+| 17 | R27.2 | Q2.G | GATE_R | WH | joint |  |
+| 18 | Q2.G | R25.1 | GATE_R | WH | joint |  |
+| 19 | R25.2 | Q2.S | VBRK | PK | joint |  |
+| 20 | Q2.S | J4.1 (VBRK) | VBRK | PK | on-board | source to VBRK |
+| 21 | Q2.D | J4.4 (BRK_R+) | BRK_R_SW | BN | on-board | switched +24 V to the brake |
+| 22 | J4.4 (BRK_R+) | D4.K | BRK_R_SW | BN | joint | band (cathode) to the switched + |
+| 23 | D4.A | J4.2 (PGND) | GND | BK | on-board |  |
+| 24 | J4.1 (VBRK) | R6.1 | VBRK | PK | on-board |  |
+| 25 | R6.2 | U2.1 (A) | OPTO_A | PK | joint |  |
+| 26 | U2.1 (A) | D5.K | OPTO_A | PK | joint | band (cathode) to U2 pin 1 |
+| 27 | U2.2 (K) | D5.A | GND | BK | joint |  |
+| 28 | U2.2 (K) | J4.2 (PGND) | GND | BK | on-board |  |
+| 29 | U2.3 (E) | BB.GND (GND rail) | GND | BK | on-board |  |
+| 30 | U2.4 (C) | AI64.P8_12 (ESTOP_SENSE) | ESTOP_SENSE | WH | on-board |  |
+| 31 | U2.4 (C) | R7.1 | ESTOP_SENSE | WH | joint |  |
+| 32 | R7.2 | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
+| 33 | U2.4 (C) | C4.1 | ESTOP_SENSE | WH | joint |  |
+| 34 | C4.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 35 | AI64.P9_3 (3V3) | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
+| 36 | AI64.P9_4 (3V3) | BB.3V3 (+3V3 rail) | +3V3 | OG | on-board |  |
 
 ## Current and battery voltage sense
 

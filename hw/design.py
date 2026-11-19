@@ -84,8 +84,8 @@ part("XP", "VBAT_F distribution (after fuse + switch)",
      [(1, "VBAT_F"), (2, "VBAT_F"), (3, "VBAT_F"), (4, "VBAT_F")], kind="bus", where="power",
      desc="Power distribution block / stud, 4 ways, 40 A", mpn="generic")
 part("XN", "GND bus bar: the single star point",
-     [(i, "GND") for i in range(1, 11)], kind="bus", where="power",
-     desc="Ground bus bar, 10 ways, 40 A", mpn="generic")
+     [(i, "GND") for i in range(1, 13)], kind="bus", where="power",
+     desc="Ground bus bar, 12 ways, 40 A", mpn="generic")
 part("XM", "VMOT distribution (after e-stop contactor)",
      [(1, "VMOT"), (2, "VMOT"), (3, "VMOT"), (4, "VMOT"), (5, "VMOT")], kind="bus",
      where="power", desc="Power distribution block / stud, 5 ways, 40 A", mpn="generic")
@@ -162,8 +162,8 @@ part("BB", "Supply rails of the logic board",
      [("5V", "+5V rail (SYS_5V)"), ("3V3", "+3V3 rail"), ("GND", "GND rail")],
      kind="rails", where="cape",
      desc="BeagleBone proto cape (2 x 46 stacking headers, 2.54 mm grid) for the soldered "
-          "build; solderless breadboard 830 points + jumper kit for the logic tests",
-     mpn="BeagleBone Proto Cape (e.g. Adafruit 572) + MB-102")
+          "build (the breadboards for the logic tests are on hand)",
+     mpn="BeagleBone Proto Cape (e.g. Adafruit 572)")
 
 # level shifter 3.3 V -> 5 V, 8 channels, with output enable
 part("U1", "SN74AHCT541N octal buffer, DIP-20 (level shifter)",
@@ -181,8 +181,8 @@ part("RN2", "8 x 10 k bussed network, SIP-9 (output pull-downs)",
      where="cape", desc="Resistor network 8 x 10 k bussed, SIP-9", mpn="Bourns 4609X-101-103LF")
 two("C3", "U1 decoupling", "100 nF", kind="c", where="cape",
     desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
-two("C5", "5 V rail reservoir", "100 uF 16 V", a="+", b="-", kind="cpol", where="cape",
-    desc="Electrolytic capacitor 100 uF 16 V", mpn="generic")
+two("C5", "5 V rail reservoir", "1000 uF 16 V", a="+", b="-", kind="cpol", where="cape", buy=False,
+    desc="Electrolytic capacitor 1000 uF 16 V (have: 5 V / 12 V rails only, never on 24 V)")
 # dead-man: retriggerable monostable, outputs enabled only while DRV_ARM toggles
 part("U3", "CD74HCT123E dual retriggerable monostable, DIP-16 (dead-man)",
      [(1, "1A#"), (2, "1B"), (3, "1CLR#"), (4, "1Q#"), (5, "2Q"), (6, "2Cext"),
@@ -199,19 +199,24 @@ two("C7", "U3 decoupling", "100 nF", kind="c", where="cape",
     desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
 two("R3", "OE# pull-up to 5 V", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
 
-# brake drivers
-for q, r, d, side in (("Q1", "R4", "D3", "left"), ("Q2", "R5", "D4", "right")):
-    part(q, f"IRLZ44N logic-level N-MOSFET, TO-220 ({side} brake)",
-         [("G", "G"), ("D", "D"), ("S", "S")], kind="nmos", value="IRLZ44N", where="cape",
-         desc="N-MOSFET 55 V logic level (RDS(on) specified at 4-5 V), TO-220",
-         mpn="Infineon IRLZ44NPBF")
-    two(r, "Gate resistor", "470 R", kind="r", where="cape", desc="Resistor 470 R 1/4 W", mpn="generic")
+# brake drivers: HIGH-side P-MOSFET switch built from the parts the user has
+# (IRF9540N + 2N3904).  U1 output high -> NPN on -> gate 12 V below VBRK -> brake released.
+for q, qn, r, rgs, rg, d, side in (("Q1", "Q4", "R4", "R24", "R26", "D3", "left"),
+                                   ("Q2", "Q5", "R5", "R25", "R27", "D4", "right")):
+    part(q, f"IRF9540N P-MOSFET, TO-220 ({side} brake, high side)",
+         [("G", "G"), ("D", "D"), ("S", "S")], kind="pmos", value="IRF9540N", where="cape", buy=False,
+         desc="P-MOSFET IRF9540N TO-220 (have: read the marking; IRF9530 / IRF9630 also fit, "
+              "IRF9610 does not)")
+    part(qn, f"2N3904 NPN ({side} brake gate driver)", [("E", "E"), ("B", "B"), ("C", "C")],
+         kind="npn", value="2N3904", where="cape", buy=False,
+         desc="NPN small-signal transistor TO-92, 2N3904 or 2N2222A (have: transistor kit)")
+    two(r, "Base resistor", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+    two(rgs, "Gate-source resistor (holds the MOSFET off)", "10 k", kind="r", where="cape",
+        desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+    two(rg, "Gate divider resistor (VGS = half of VBRK)", "10 k", kind="r", where="cape",
+        desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
     two(d, f"Flyback diode, {side} brake", "UF4007", a="A", b="K", kind="diode", where="cape",
         desc="Ultrafast diode 1 A 1000 V", mpn="UF4007")
-part("XB", "VBRK terminal (brake supply: e-stop loop, after F4)",
-     [(1, "VBRK"), (2, "VBRK"), (3, "VBRK"), (4, "VBRK")],
-     kind="bus", where="power", desc="Terminal block 4-way (Wago 221 or screw strip)",
-     mpn="Wago 221-415 or similar")
 
 # e-stop sense
 part("U2", "PC817 optocoupler, DIP-4 (e-stop sense)",
@@ -266,7 +271,7 @@ part("J3", "Cape connector to the RIGHT driver, 2 x 4 box header", _drv, kind="c
      desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
      mpn="generic 2x4 IDC")
 part("J4", "Cape screw terminal, 6-way, 5.08 mm (24 V side)",
-     [(1, "VBRK"), (2, "PGND"), (3, "BRK_L-"), (4, "BRK_R-"), (5, "VBAT_SNS"), (6, "VMOT_SNS")],
+     [(1, "VBRK"), (2, "PGND"), (3, "BRK_L+"), (4, "BRK_R+"), (5, "VBAT_SNS"), (6, "VMOT_SNS")],
      kind="conn", where="cape", desc="PCB screw terminal 6-way, 5.08 mm (2 x 3-way)",
      mpn="Phoenix MKDS 1,5 or generic")
 _uart = [(1, "5V"), (2, "GND"), (3, "TX>"), (4, "<RX")]
@@ -458,22 +463,27 @@ for j, m in (("J2", "M1"), ("J3", "M2")):
 # ---- 3 brakes + e-stop sense -------------------------------------------------
 D = "b-brakes-estop"
 W("3a-estop-loop", "K1_COIL", "K1.A1", "F4.1", "YE", AUX, "brake supply taken after the e-stop button: S1 cuts it directly")
-W("3a-estop-loop", "VBRK", "F4.2", "XB.1", "PK", AUX)
-W("6-brakes", "VBRK", "XB.2", "J4.1", "PK", AUX)
-W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "brake current returns here, not through the AI-64")
-W(D, "GND", "J4.2", "BB.GND", "BK", BRD, "the one bond between power ground and logic ground on the cape")
-for q, r, d, mot, net5, n, xb, jp in (("Q1", "R4", "D3", "MOT_L", "BRK_L_5V", "L", 3, 3),
-                                      ("Q2", "R5", "D4", "MOT_R", "BRK_R_5V", "R", 4, 4)):
+W("3a-estop-loop", "VBRK", "F4.2", "J4.1", "PK", AUX)
+W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "ground bond of the logic board; carries no brake current")
+W(D, "GND", "J4.2", "BB.GND", "BK", BRD, "the bond between power ground and logic ground on the cape")
+for q, qn, r, rgs, rg, d, mot, net5, n, jp, xn in (
+        ("Q1", "Q4", "R4", "R24", "R26", "D3", "MOT_L", "BRK_L_5V", "L", 3, 11),
+        ("Q2", "Q5", "R5", "R25", "R27", "D4", "MOT_R", "BRK_R_5V", "R", 4, 12)):
     u1pin = 12 if n == "L" else 11
     col = "VT" if n == "L" else "GY"
     W(D, net5, f"U1.{u1pin}", f"{r}.1", col)
-    W(D, f"GATE_{n}", f"{r}.2", f"{q}.G", col, JOIN)
-    W(D, "GND", f"{q}.S", "J4.2", "BK", BRD, "short, thick link to the PGND terminal")
-    W(D, f"BRK_{n}_SW", f"{q}.D", f"J4.{jp}", "BN")
-    W(D, f"BRK_{n}_SW", f"{q}.D", f"{d}.A", "BN", JOIN)
-    W(D, "VBRK", f"{d}.K", "J4.1", "PK", BRD, "band (cathode) to VBRK")
-    W("6-brakes", "VBRK", f"XB.{xb}", f"{mot}.B+", "PK", AUX)
-    W("6-brakes", f"BRK_{n}_SW", f"J4.{jp}", f"{mot}.B-", "BN", AUX)
+    W(D, f"BRK_{n}_B", f"{r}.2", f"{qn}.B", col, JOIN)
+    W(D, "GND", f"{qn}.E", "BB.GND", "BK")
+    W(D, f"BRK_{n}_C", f"{qn}.C", f"{rg}.1", "WH", JOIN)
+    W(D, f"GATE_{n}", f"{rg}.2", f"{q}.G", "WH", JOIN)
+    W(D, f"GATE_{n}", f"{q}.G", f"{rgs}.1", "WH", JOIN)
+    W(D, "VBRK", f"{rgs}.2", f"{q}.S", "PK", JOIN)
+    W(D, "VBRK", f"{q}.S", "J4.1", "PK", BRD, "source to VBRK")
+    W(D, f"BRK_{n}_SW", f"{q}.D", f"J4.{jp}", "BN", BRD, "switched +24 V to the brake")
+    W(D, f"BRK_{n}_SW", f"J4.{jp}", f"{d}.K", "BN", JOIN, "band (cathode) to the switched +")
+    W(D, "GND", f"{d}.A", "J4.2", "BK")
+    W("6-brakes", f"BRK_{n}_SW", f"J4.{jp}", f"{mot}.B+", "BN", AUX)
+    W("6-brakes", "GND", f"{mot}.B-", f"XN.{xn}", "BK", AUX, "brake current returns straight to the bus bar")
 # e-stop sense
 W(D, "VBRK", "J4.1", "R6.1", "PK")
 W(D, "OPTO_A", "R6.2", "U2.1", "PK", JOIN)

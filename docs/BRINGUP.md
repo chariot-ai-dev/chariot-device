@@ -26,7 +26,7 @@ pack is 29.2 V. So, for every stage with motors:
 | 0.5 | QIF 12 V converter: IN- to OUT- | 0 ohm = non-isolated |
 | 0.6 | Ethernet switch label: DC input range | must include 20 to 30 V, else feed it from X12 |
 | 0.7 | Logic board, nothing plugged in: +5V rail to GND, +3V3 rail to GND, VBRK (J4.1) to PGND (J4.2) | no short (> 1 k) |
-| 0.8 | Logic board: every link of docs/board-links.md ticked; polarity of C5, D3, D4, D5, D10 to D13 (band = K), Q1 / Q2 pinout G-D-S, U1 / U3 / U2 pin 1 | correct |
+| 0.8 | Logic board: every link of docs/board-links.md ticked; polarity of C5, D3, D4, D5, D10 to D13 (band = K), Q1 / Q2 marking (IRF9540N / 9530 / 9630, not 9610) and pinout G-D-S, Q4 / Q5 pinout E-B-C, U1 / U3 / U2 pin 1 | correct |
 | 0.8b | J2.8 and J3.8 to the GND rail | 10 ohm each (R8, R9) |
 | 0.9 | Logic board: U1 pins 11 to 18 to GND | 10 k each (RN2); U1 pins 2 to 9 to GND: 10 k each (RN1) |
 | 0.10 | Power wiring: F1 within 20 cm of BAT+, all lugs crimped and tight, B- of both drivers to XN | pull test on every lug |
@@ -39,9 +39,10 @@ pack is 29.2 V. So, for every stage with motors:
 | 1.1 | 5.0 V, limit 100 mA, into the +5V rail | current < 20 mA |
 | 1.2 | Measure U1 pin 1 / 19 (OE#) | about 5 V: outputs disabled |
 | 1.3 | All 8 outputs (J2.1 to 4, J3.1 to 4, R4.1, R5.1) | 0 V |
+| 1.3b | 24 V (limit 50 mA) on J4.1 against J4.2, a 1 k resistor from J4.3 to J4.2, then J4.4 to J4.2 | 0 V across the 1 k (brake switch off); gate of Q1 / Q2 = 24 V |
 | 1.4 | Feed a 1 kHz 0 / 3.3 V square wave into DRV_ARM (P8_14 position) | OE# goes low and stays low |
 | 1.5 | Stop the square wave (leave it high, then low) | OE# back to 5 V after about 10 ms, both times |
-| 1.6 | With the square wave on, put 3.3 V on each U1 input in turn | the matching output goes to 5 V, the others stay 0 V |
+| 1.6 | With the square wave on, put 3.3 V on each U1 input in turn | the matching output goes to 5 V, the others stay 0 V; with the set-up of 1.3b the BRAKE inputs put 24 V on J4.3 / J4.4 (gate at 12 V) |
 | 1.7 | 24 V, limit 50 mA, between J4.1 (+) and J4.2: measure ESTOP_SENSE with 3.3 V on the +3V3 rail | low with 24 V, high without |
 | 1.8 | 5 V through 1 k into J2.5, J2.6, J3.5, J3.6 in turn; then 24 V through 3.3 k (7 mA) | header node about 0.54 V; then 1.2 to 1.4 V (clamp). Never above 1.5 V |
 | 1.9 | 29 V on J4.5, then on J4.6 | VBAT_SENSE, then VMOT_SENSE node: 1.5 V without the AI-64 |
@@ -78,6 +79,7 @@ pack is 29.2 V. So, for every stage with motors:
 |---|---|---|
 | 4.1 | B+ / B- of both modules connected, ribbons plugged (pin 1 = RPWM corner: check against the silk screen), supply limit 2 A | quiescent current < 100 mA |
 | 4.2 | EN high, PWM 20 % forward, then reverse, each side | M+ / M- average about 20 % of VMOT with the right sign |
+| 4.2b | FIRST LOAD: the small gear motor on M+ / M- of one driver, bench supply 12 V limited to 1 A, duty 0 to 50 % both ways, then the other driver | turns both ways, speed follows the duty; the IS reading rises with load (hold the shaft lightly); stop DRV_ARM: motor stops |
 | 4.3 | Unplug a ribbon with the bridge enabled | that bridge switches off |
 
 ## 5. Motors on stands (wheels off the ground), supply limited
