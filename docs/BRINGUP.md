@@ -4,6 +4,17 @@ Work top to bottom; do not skip a stage. Tools: multimeter, bench supply with cu
 (0 to 30 V, 3 A or more), oscilloscope or logic analyser, clamp meter for stage 6.
 Record every measured value in the right-hand column of a printed copy.
 
+## Read first: the 27 V rule
+
+The BTS7960 drivers work up to 27.5 V and lock out between 27.6 and 30 V. A full 8S LiFePO4
+pack is 29.2 V. So, for every stage with motors:
+
+* charge to 28.0 V at most and let the pack rest: **do not drive above 27.0 V pack voltage**;
+* the firmware enables the bridges only below 27.0 V (VBAT_SENSE and VMOT_SENSE) and ramps down
+  when the bus passes 27.4 V;
+* decelerate gently: braking pushes energy back into the bus and nothing but the battery absorbs it;
+* S0 (battery disconnect) off for charging and for any wiring work.
+
 ## 0. Before any power: checks with the multimeter
 
 | # | Check | Expect |
@@ -52,7 +63,8 @@ Record every measured value in the right-hand column of a printed copy.
 
 | # | Do | Expect |
 |---|---|---|
-| 3.1 | Bench supply 24 V, limit 3 A, in place of the battery | converters start: 5 V and 12 V present; cameras and switch up |
+| 3.0 | S0 off | everything dead, also the AI-64 |
+| 3.1 | Bench supply 24 V, limit 3 A, in place of the battery, S0 on | converters start: 5 V and 12 V present; cameras and switch up |
 | 3.2 | E-stop released | K1 closes, VMOT = 24 V, VBRK = 24 V, ESTOP_SENSE low, VMOT_SENSE = VBAT_SENSE |
 | 3.3 | Press the e-stop | K1 opens, VBRK = 0 V at once, ESTOP_SENSE high, VMOT_SENSE decays to 0, AI-64 keeps running |
 | 3.4 | BRAKE_L, then BRAKE_R high (DRV_ARM toggling) | the brake clicks free; brake current per coil: write it down (expect 0.3 to 0.7 A) |
@@ -82,7 +94,7 @@ Record every measured value in the right-hand column of a printed copy.
 
 | # | Do | Expect |
 |---|---|---|
-| 6.1 | Battery voltage below 27.4 V (rest it after charging) | else the BTS7960 over-voltage lock-out may stop the bridges |
+| 6.1 | Battery voltage below 27.0 V (charged to 28.0 V at most, rested) | else the BTS7960 over-voltage lock-out may stop the bridges |
 | 6.2 | Firmware current limit 10 A per motor; chair on blocks, then on the ground at walking pace | no fuse, heatsinks < 60 C after 5 minutes |
 | 6.3 | Gentle deceleration from full prototype speed; watch VMOT_SENSE | bus stays below 27.5 V |
 | 6.4 | Raise the limit in steps to 15 A continuous / 22 A peak | F1 40 A holds; wiring stays cool |

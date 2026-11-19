@@ -77,7 +77,10 @@ part("BT1", "Battery LiFePO4 8S, 25.6 V", [("+", "BAT+"), ("-", "BAT-")], kind="
 two("F1", "Main fuse", "40 A", kind="fuse", where="power",
     desc="Fuse 40 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+",
     mpn="Littelfuse MIDI 40 A 0498040")
-part("XP", "VBAT_F distribution (after main fuse)",
+part("S0", "Battery disconnect switch, >= 60 A DC", [(1, "IN"), (2, "OUT")], kind="switch_nc",
+     where="power", desc="Battery isolator switch, >= 60 A continuous at 32 V DC (switches everything off)",
+     mpn="generic battery isolator, removable key")
+part("XP", "VBAT_F distribution (after fuse + switch)",
      [(1, "VBAT_F"), (2, "VBAT_F"), (3, "VBAT_F"), (4, "VBAT_F")], kind="bus", where="power",
      desc="Power distribution block / stud, 4 ways, 40 A", mpn="generic")
 part("XN", "GND bus bar: the single star point",
@@ -88,12 +91,12 @@ part("XM", "VMOT distribution (after e-stop contactor)",
      where="power", desc="Power distribution block / stud, 5 ways, 40 A", mpn="generic")
 two("F2", "Always-on fuse", "5 A", kind="fuse", where="power",
     desc="Inline blade fuse holder + 5 A fuse (always-on branch: both converters)", mpn="generic ATO")
-two("F3", "E-stop loop fuse", "3 A", kind="fuse", where="power",
-    desc="Inline blade fuse holder + 3 A fuse (e-stop loop: contactor coil + brakes)", mpn="generic ATO")
+two("F3", "E-stop loop fuse", "5 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 5 A fuse (e-stop loop: contactor coil inrush + brakes)", mpn="generic ATO")
 two("F7", "VMOT sense fuse", "1 A", kind="fuse", where="power",
     desc="Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar", mpn="generic ATO")
-two("F4", "Brake fuse", "2 A", kind="fuse", where="power",
-    desc="Inline blade fuse holder + 2 A fuse (brake coils, e-stop sense), fed from the e-stop loop", mpn="generic ATO")
+two("F4", "Brake fuse", "3 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 3 A fuse (brake coils, e-stop sense), fed from the e-stop loop", mpn="generic ATO")
 part("PS1", "DC-DC 24 V to 5 V 10 A (Daygreen B10-1224-05)",
      [("IN+", "+IN"), ("IN-", "-IN"), ("OUT+", "+OUT 5 V"), ("OUT-", "-OUT")], kind="dcdc",
      where="power", buy=False,
@@ -122,8 +125,9 @@ part("FAN1", "Fan 60 x 60 x 25 mm (12 V variant assumed)", [("+", "+12 V"), ("-"
 part("ETH", "AI-64 Ethernet port (RJ45)", [("RJ45", "RJ45")], kind="conn1", buy=False,
      where="board", desc="AI-64 gigabit Ethernet port (have)")
 part("S1", "E-stop mushroom button, NC contact", [(1, "NC"), (2, "NC")], kind="switch_nc",
-     where="vehicle", desc="Emergency-stop mushroom button, latching, 1 NC contact",
-     mpn="generic 22 mm, 1NC")
+     where="vehicle", desc="Emergency-stop mushroom button, latching, 1 NC contact rated DC-13 >= 3 A at 24 V DC "
+          "(it switches the contactor coil and both brake coils: inductive DC)",
+     mpn="22 mm e-stop with a DC-13 3 A contact block, e.g. Schneider XB4 + ZBE-102")
 part("K1", "E-stop contactor 24 V coil, >= 50 A DC",
      [("A1", "COIL+"), ("A2", "COIL-"), ("1", "IN"), ("2", "OUT")], kind="contactor",
      where="power",
@@ -131,8 +135,8 @@ part("K1", "E-stop contactor 24 V coil, >= 50 A DC",
      mpn="TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush")
 two("D1", "Coil flyback diode", "1N4007", a="A", b="K", kind="diode", where="power",
     desc="Diode 1N4007 across the contactor coil", mpn="1N4007")
-two("D2", "TVS on the motor bus", "5KP28A", a="A", b="K", kind="tvs", where="power",
-    desc="TVS diode 5 kW unidirectional, 28 V stand-off, axial", mpn="Littelfuse 5KP28A")
+two("D2", "TVS on the motor bus", "5KP30A", a="A", b="K", kind="tvs", where="power",
+    desc="TVS diode 5 kW unidirectional, 30 V stand-off, axial", mpn="Littelfuse 5KP30A")
 two("C1", "Bulk capacitor at left driver", "2200 uF 63 V", a="+", b="-", kind="cpol",
     where="power", desc="Electrolytic capacitor 2200 uF 63 V low-ESR", mpn="Panasonic FR / EEU-FR1J222")
 two("C2", "Bulk capacitor at right driver", "2200 uF 63 V", a="+", b="-", kind="cpol",
@@ -327,7 +331,8 @@ def ai(signal):
 # ---- off-board power wiring ---------------------------------------------------
 D = "1-battery"
 W(D, "VBAT", "BT1.+", "F1.1", "RD", TRUNK, "fuse within 20 cm of the battery")
-W(D, "VBAT_F", "F1.2", "XP.1", "RD", TRUNK)
+W(D, "VBAT_SW", "F1.2", "S0.1", "RD", TRUNK)
+W(D, "VBAT_F", "S0.2", "XP.1", "RD", TRUNK, "off = whole chair dead, also the always-on branch")
 W(D, "GND", "BT1.-", "XN.1", "BK", TRUNK)
 
 D = "2-supply"      # always on: stays powered when the e-stop opens
@@ -353,9 +358,10 @@ W(D, "+12V", "X12.+6", "FAN1.+", "YE", AUX)
 W(D, "0V_12", "X12.-6", "FAN1.-", "BK", AUX)
 W(D, "ETH_UPLINK", "SW1.P5", "ETH.RJ45", "BU", ETHC)
 
-D = "3-estop"
+D = "3b-contactor"
 W(D, "VBAT_F", "XP.2", "K1.1", "RD", TRUNK)
 W(D, "VMOT", "K1.2", "XM.1", "OG", TRUNK)
+D = "3a-estop-loop"
 W(D, "VBAT_F", "XP.4", "F3.1", "RD", AUX, "fuse holder at the bus bar, lead under 10 cm")
 W(D, "ESTOP_LOOP", "F3.2", "S1.1", "YE", AUX)
 W(D, "K1_COIL", "S1.2", "K1.A1", "YE", AUX)
@@ -384,10 +390,10 @@ D = "b-motor-drive"
 _ch = [  # U1 in, U1 out, signal, 5 V net, destination(s), colour
     (2, 18, "PWM_L_FWD", "L_RPWM", ["J2.1"], "YE"),
     (3, 17, "PWM_L_REV", "L_LPWM", ["J2.2"], "GN"),
-    (4, 16, "EN_L", "L_EN", ["J2.3", "J2.4"], "BU"),
+    (4, 16, "EN_L", "EN_LEFT", ["J2.3", "J2.4"], "BU"),
     (5, 15, "PWM_R_FWD", "R_RPWM", ["J3.1"], "YE"),
     (6, 14, "PWM_R_REV", "R_LPWM", ["J3.2"], "GN"),
-    (7, 13, "EN_R", "R_EN", ["J3.3", "J3.4"], "BU"),
+    (7, 13, "EN_R", "EN_RIGHT", ["J3.3", "J3.4"], "BU"),
     (8, 12, "BRAKE_L", "BRK_L_5V", [], "VT"),
     (9, 11, "BRAKE_R", "BRK_R_5V", [], "GY"),
 ]
@@ -443,16 +449,16 @@ W(D, "+5V", "BB.5V", "J3.7", "RD")
 W(D, "GND", "BB.GND", "R9.1", "BK")
 W(D, "R_DRV_GND", "R9.2", "J3.8", "BK", BRD, "10 R limits a fault current through the ribbon ground")
 _rib = ["BN", "RD", "OG", "YE", "GN", "BU", "VT", "GY"]
-_ribnet = {"J2": ["L_RPWM", "L_LPWM", "L_EN", "L_EN", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "L_DRV_GND"],
-           "J3": ["R_RPWM", "R_LPWM", "R_EN", "R_EN", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "R_DRV_GND"]}
+_ribnet = {"J2": ["L_RPWM", "L_LPWM", "EN_LEFT", "EN_LEFT", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "L_DRV_GND"],
+           "J3": ["R_RPWM", "R_LPWM", "EN_RIGHT", "EN_RIGHT", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "R_DRV_GND"]}
 for j, m in (("J2", "M1"), ("J3", "M2")):
     for k in range(8):
         W("5-motor-signals", _ribnet[j][k], f"{j}.{k+1}", f"{m}.{k+1}", _rib[k], RIB)
 
 # ---- 3 brakes + e-stop sense -------------------------------------------------
 D = "b-brakes-estop"
-W("6-brakes", "K1_COIL", "K1.A1", "F4.1", "YE", AUX, "brake supply taken after the e-stop button: S1 cuts it directly")
-W("6-brakes", "VBRK", "F4.2", "XB.1", "PK", AUX)
+W("3a-estop-loop", "K1_COIL", "K1.A1", "F4.1", "YE", AUX, "brake supply taken after the e-stop button: S1 cuts it directly")
+W("3a-estop-loop", "VBRK", "F4.2", "XB.1", "PK", AUX)
 W("6-brakes", "VBRK", "XB.2", "J4.1", "PK", AUX)
 W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "brake current returns here, not through the AI-64")
 W(D, "GND", "J4.2", "BB.GND", "BK", BRD, "the one bond between power ground and logic ground on the cape")
@@ -562,9 +568,10 @@ W(D, "ELRS_TXD", "J7.4", "RX1.TX", "GN", LEAD, to="8-radio")
 
 # off-board wiring diagrams (WireViz)
 DIAGRAMS = {
-    "1-battery": "1  Battery, main fuse and the two bus bars",
+    "1-battery": "1  Battery, main fuse, disconnect switch and the two bus bars",
     "2-supply": "2  Always-on supply: 5 V and 12 V converters, AI-64 power, battery sense",
-    "3-estop": "3  E-stop loop and contactor: VBAT_F to VMOT",
+    "3a-estop-loop": "3a  E-stop loop: button, contactor coil, brake supply",
+    "3b-contactor": "3b  E-stop contactor: VBAT_F to VMOT",
     "4-motor-power": "4  Motor power: VMOT bus, BTS7960 drivers, motors",
     "5-motor-signals": "5  Motor signals: logic board J2 / J3 to the BTS7960 headers",
     "6-brakes": "6  Brakes: 24 V brake supply, logic board J4, brake coils",

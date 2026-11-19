@@ -41,7 +41,7 @@ SHEETS = [
     ("controller", "AI-64 headers P8 / P9: every pin used by this design",
      ["AI64", "JDC", "ETH"]),
     ("power", "Battery, fuses, e-stop contactor, always-on converters",
-     ["BT1", "F1", "XP", "XN", "F2", "F3", "F6", "S1", "K1", "D1", "XM", "PS1", "PS2", "X12"]),
+     ["BT1", "F1", "S0", "XP", "XN", "F2", "F3", "F6", "S1", "K1", "D1", "XM", "PS1", "PS2", "X12"]),
     ("motor-power", "Motor bus, BTS7960 drivers, motors, brake supply",
      ["M1", "M2", "C1", "C2", "D2", "F4", "F7", "XB", "MOT_L", "MOT_R"]),
     ("motor-drive", "Logic board: level shifter U1, dead-man U3, driver connectors",
@@ -156,8 +156,8 @@ def value_text(p):
     if p.kind == "ai64":
         return "BeagleBone AI-64"
     if p.kind in TWO_PIN:
-        return short(f"{p.value}: {p.name}", 44)
-    return p.value or short(p.name)
+        return short(f"{p.value}: {p.name}", 60)
+    return p.value or short(p.name, 64)
 
 
 def short(name, n=34):
@@ -172,6 +172,9 @@ def place(parts, syms):
         s = syms[ref]
         lw = LABEL_W if s.left else 4.0
         rw = LABEL_W if s.right else 4.0
+        tw = len(value_text(d.PARTS[ref])) * 1.02 + 2      # the value text is centred on the symbol
+        lw = max(lw, tw / 2 - s.w / 2 - s.plen)
+        rw = max(rw, tw / 2 - s.w / 2 - s.plen)
         w = lw + s.w + 2 * s.plen + rw
         h = s.h + 11.0
         if y + h > ymax and y > y0:

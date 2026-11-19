@@ -7,13 +7,13 @@ qty,refs,description,example_mpn,status
 1,C6,"Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U)",generic MKT,buy
 1,D1,Diode 1N4007 across the contactor coil,1N4007,buy
 8,D10 D11 D12 D13,Signal diode (two in series per channel),1N4148,buy
-1,D2,"TVS diode 5 kW unidirectional, 28 V stand-off, axial",Littelfuse 5KP28A,buy
+1,D2,"TVS diode 5 kW unidirectional, 30 V stand-off, axial",Littelfuse 5KP30A,buy
 2,D3 D4,Ultrafast diode 1 A 1000 V,UF4007,buy
 1,D5,Signal diode,1N4148,buy
 1,F1,"Fuse 40 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+",Littelfuse MIDI 40 A 0498040,buy
 1,F2,Inline blade fuse holder + 5 A fuse (always-on branch: both converters),generic ATO,buy
-1,F3,Inline blade fuse holder + 3 A fuse (e-stop loop: contactor coil + brakes),generic ATO,buy
-1,F4,"Inline blade fuse holder + 2 A fuse (brake coils, e-stop sense), fed from the e-stop loop",generic ATO,buy
+1,F3,Inline blade fuse holder + 5 A fuse (e-stop loop: contactor coil inrush + brakes),generic ATO,buy
+1,F4,"Inline blade fuse holder + 3 A fuse (brake coils, e-stop sense), fed from the e-stop loop",generic ATO,buy
 1,F6,Inline blade fuse holder + 1 A fuse (Ethernet switch),generic ATO,buy
 1,F7,"Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar",generic ATO,buy
 1,J10,"Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board",generic,buy
@@ -34,7 +34,8 @@ qty,refs,description,example_mpn,status
 1,R6,Resistor 10 k 1/2 W,generic,buy
 2,R8 R9,Resistor 10 R 1/2 W flameproof (fusible),"generic metal film, fusible",buy
 2,RN1 RN2,"Resistor network 8 x 10 k bussed, SIP-9",Bourns 4609X-101-103LF,buy
-1,S1,"Emergency-stop mushroom button, latching, 1 NC contact","generic 22 mm, 1NC",buy
+1,S0,"Battery isolator switch, >= 60 A continuous at 32 V DC (switches everything off)","generic battery isolator, removable key",buy
+1,S1,"Emergency-stop mushroom button, latching, 1 NC contact rated DC-13 >= 3 A at 24 V DC (it switches the contactor coil and both brake coils: inductive DC)","22 mm e-stop with a DC-13 3 A contact block, e.g. Schneider XB4 + ZBE-102",buy
 1,U1,"Octal buffer / line driver, TTL inputs, 5 V, DIP-20 (+ DIP-20 socket)",TI SN74AHCT541N,buy
 1,U2,"Optocoupler PC817 (CTR >= 50 %), DIP-4",Sharp PC817X / LTV-817,buy
 1,U3,"Dual retriggerable monostable, TTL inputs, 5 V, DIP-16 (+ DIP-16 socket)",TI CD74HCT123E,buy

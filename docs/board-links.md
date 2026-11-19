@@ -18,9 +18,9 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 8 | U1.17 (Y2) | J2.2 (LPWM) | L_LPWM | GN | on-board |  |
 | 9 | AI64.P8_07 (EN_L) | U1.4 (A3) | EN_L | BU | on-board |  |
 | 10 | U1.4 (A3) | RN1.4 (R3) | EN_L | BU | joint | RN1 pins 2-9 beside U1 pins 2-9 |
-| 11 | U1.16 (Y3) | RN2.4 (R3) | L_EN | BU | joint | RN2 pins 2-9 beside U1 pins 11-18 |
-| 12 | U1.16 (Y3) | J2.3 (R_EN) | L_EN | BU | on-board |  |
-| 13 | J2.3 (R_EN) | J2.4 (L_EN) | L_EN | BU | joint | R_EN and L_EN bridged at the connector |
+| 11 | U1.16 (Y3) | RN2.4 (R3) | EN_LEFT | BU | joint | RN2 pins 2-9 beside U1 pins 11-18 |
+| 12 | U1.16 (Y3) | J2.3 (R_EN) | EN_LEFT | BU | on-board |  |
+| 13 | J2.3 (R_EN) | J2.4 (L_EN) | EN_LEFT | BU | joint | R_EN and L_EN bridged at the connector |
 | 14 | AI64.P9_25 (PWM_R_FWD) | U1.5 (A4) | PWM_R_FWD | YE | on-board |  |
 | 15 | U1.5 (A4) | RN1.5 (R4) | PWM_R_FWD | YE | joint | RN1 pins 2-9 beside U1 pins 2-9 |
 | 16 | U1.15 (Y4) | RN2.5 (R4) | R_RPWM | YE | joint | RN2 pins 2-9 beside U1 pins 11-18 |
@@ -31,9 +31,9 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 21 | U1.14 (Y5) | J3.2 (LPWM) | R_LPWM | GN | on-board |  |
 | 22 | AI64.P8_08 (EN_R) | U1.7 (A6) | EN_R | BU | on-board |  |
 | 23 | U1.7 (A6) | RN1.7 (R6) | EN_R | BU | joint | RN1 pins 2-9 beside U1 pins 2-9 |
-| 24 | U1.13 (Y6) | RN2.7 (R6) | R_EN | BU | joint | RN2 pins 2-9 beside U1 pins 11-18 |
-| 25 | U1.13 (Y6) | J3.3 (R_EN) | R_EN | BU | on-board |  |
-| 26 | J3.3 (R_EN) | J3.4 (L_EN) | R_EN | BU | joint | R_EN and L_EN bridged at the connector |
+| 24 | U1.13 (Y6) | RN2.7 (R6) | EN_RIGHT | BU | joint | RN2 pins 2-9 beside U1 pins 11-18 |
+| 25 | U1.13 (Y6) | J3.3 (R_EN) | EN_RIGHT | BU | on-board |  |
+| 26 | J3.3 (R_EN) | J3.4 (L_EN) | EN_RIGHT | BU | joint | R_EN and L_EN bridged at the connector |
 | 27 | AI64.P8_09 (BRAKE_L) | U1.8 (A7) | BRAKE_L | VT | on-board |  |
 | 28 | U1.8 (A7) | RN1.8 (R7) | BRAKE_L | VT | joint | RN1 pins 2-9 beside U1 pins 2-9 |
 | 29 | U1.12 (Y7) | RN2.8 (R7) | BRK_L_5V | VT | joint | RN2 pins 2-9 beside U1 pins 11-18 |

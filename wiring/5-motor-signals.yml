@@ -9,7 +9,7 @@ options:
   color_mode: SHORT
 connectors:
   J2:
-    type: Cape connector to the<br/>LEFT driver, 2 x 4 box<br/>header
+    type: Cape connector to<br/>the LEFT driver, 2<br/>x 4 box header
     pins:
     - 1
     - 2
@@ -32,7 +32,7 @@ connectors:
     notes: on the logic board
     show_pincount: false
   J3:
-    type: Cape connector to the<br/>RIGHT driver, 2 x 4<br/>box header
+    type: Cape connector to<br/>the RIGHT driver, 2<br/>x 4 box header
     pins:
     - 1
     - 2
@@ -76,7 +76,7 @@ connectors:
     - GND
     show_pincount: false
   M2:
-    type: BTS7960 module RIGHT<br/>(IBT-2)
+    type: BTS7960 module<br/>RIGHT (IBT-2)
     pins:
     - 1
     - 2
@@ -111,8 +111,8 @@ cables:
     wirelabels:
     - L_RPWM
     - L_LPWM
-    - L_EN
-    - L_EN
+    - EN_LEFT
+    - EN_LEFT
     - IS_L_FWD_RAW
     - IS_L_REV_RAW
     - +5V
@@ -135,8 +135,8 @@ cables:
     wirelabels:
     - R_RPWM
     - R_LPWM
-    - R_EN
-    - R_EN
+    - EN_RIGHT
+    - EN_RIGHT
     - IS_R_FWD_RAW
     - IS_R_REV_RAW
     - +5V

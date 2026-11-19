@@ -24,7 +24,9 @@
 | ELRS_TX | AI64.P8_29, R33.1 |
 | ELRS_TXD | J7.4, R32.1, RX1.TX |
 | EN_L | AI64.P8_07, RN1.4, U1.4 |
+| EN_LEFT | J2.3, J2.4, M1.3, M1.4, RN2.4, U1.16 |
 | EN_R | AI64.P8_08, RN1.7, U1.7 |
+| EN_RIGHT | J3.3, J3.4, M2.3, M2.4, RN2.7, U1.13 |
 | ESTOP_LOOP | F3.2, S1.1 |
 | ESTOP_SENSE | AI64.P8_12, C4.1, R7.1, U2.4 |
 | ETH_CAM1 | CAM1.ETH, SW1.P1 |
@@ -53,7 +55,6 @@
 | IS_R_REV_RAW | J3.6, M2.6, R13A.1 |
 | K1_COIL | D1.K, F4.1, K1.A1, S1.2 |
 | L_DRV_GND | J2.8, M1.8, R8.2 |
-| L_EN | J2.3, J2.4, M1.3, M1.4, RN2.4, U1.16 |
 | L_LPWM | J2.2, M1.2, RN2.3, U1.17 |
 | L_RPWM | J2.1, M1.1, RN2.2, U1.18 |
 | MOT_L_N | M1.M-, MOT_L.M- |
@@ -67,12 +68,12 @@
 | PWM_R_FWD | AI64.P9_25, RN1.5, U1.5 |
 | PWM_R_REV | AI64.P8_37, RN1.6, U1.6 |
 | R_DRV_GND | J3.8, M2.8, R9.2 |
-| R_EN | J3.3, J3.4, M2.3, M2.4, RN2.7, U1.13 |
 | R_LPWM | J3.2, M2.2, RN2.6, U1.14 |
 | R_RPWM | J3.1, M2.1, RN2.5, U1.15 |
 | VBAT | BT1.+, F1.1 |
-| VBAT_F | F1.2, F2.1, F3.1, K1.1, XP.1, XP.2, XP.3, XP.4 |
+| VBAT_F | F2.1, F3.1, K1.1, S0.2, XP.1, XP.2, XP.3, XP.4 |
 | VBAT_SENSE | AI64.P9_35, C20.1, R20.2, R21.1 |
+| VBAT_SW | F1.2, S0.1 |
 | VBRK | D3.K, D4.K, F4.2, J4.1, MOT_L.B+, MOT_R.B+, R6.1, XB.1, XB.2, XB.3, XB.4 |
 | VLOGIC | F2.2, F6.1, J4.5, PS1.IN+, PS2.IN+, R20.1 |
 | VMOT | C1.+, C2.+, D2.K, F7.1, K1.2, M1.B+, M2.B+, XM.1, XM.2, XM.3, XM.4, XM.5 |

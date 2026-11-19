@@ -24,7 +24,7 @@ connectors:
     notes: on the logic board
     show_pincount: false
   J8:
-    type: Cape socket IMU 1, 1 x<br/>8 female header<br/>(GY-521 pin order)
+    type: Cape socket IMU 1,<br/>1 x 8 female header<br/>(GY-521 pin order)
     pins:
     - 1
     - 2
@@ -43,7 +43,7 @@ connectors:
     notes: on the logic board
     show_pincount: false
   J9:
-    type: Cape socket IMU 2, 1 x<br/>8 female header<br/>(GY-521 pin order)
+    type: Cape socket IMU 2,<br/>1 x 8 female header<br/>(GY-521 pin order)
     pins:
     - 1
     - 2
@@ -62,7 +62,7 @@ connectors:
     notes: on the logic board
     show_pincount: false
   J10:
-    type: Cape connector<br/>compass, 4-pin header<br/>(I2C)
+    type: Cape connector<br/>compass, 4-pin<br/>header (I2C)
     pins:
     - 1
     - 2

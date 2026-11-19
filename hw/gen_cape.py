@@ -3,8 +3,11 @@
 and docs/cape-placement.md.
 
 ASSUMED board: a BeagleBone proto cape with a 30 x 15 grid of 2.54 mm holes between
-the P9 header (top edge in the drawing) and the P8 header (bottom edge); header
-position n/n+1 sits above grid column 3 + (n+1)//2.  Check your cape: shift the
+the headers.  TOP VIEW with pin 1 of both headers at the LEFT: P8 is the upper
+header, P9 the lower one, and in BOTH headers the odd pins are the lower row
+(the headers are translated copies, not mirror images: BeagleBoard cape mechanical
+drawing "cape-dimension", and the AI-64 P8 / P9 pinout figures).  Header position
+n/n+1 sits at grid column 3 + (n+1)//2.  Check your cape: shift the
 block if its grid differs.  Every hole is used by one part only (checked here).
 """
 import pathlib
@@ -18,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out" / "cape"
 COLS, ROWS = 30, 15
 P = 22.0            # px per 2.54 mm
-X0, Y0 = 150.0, 360.0
+X0, Y0 = 170.0, 380.0
 
 # ref: (col, row, orientation, holes per pin step, [pin order])  h = along a row, v = down a column
 TWO = lambda c, r, o="h": (c, r, o, 3)
@@ -51,7 +54,12 @@ COLOUR = {"conn": "#cfeccf", "ahct541": "#333", "hct123": "#333", "opto": "#333"
 
 
 def holes(ref):
-    """-> [(pin id, col, row)]"""
+    """-> [(pin id, col, row)]: PLACE is written for the board turned by 180 degrees
+    (P9 edge up); the real top view has P8 up, so every hole is rotated here."""
+    return [(p, COLS + 1 - c, ROWS + 1 - r) for p, c, r in _holes(ref)]
+
+
+def _holes(ref):
     c, r, o, step = PLACE[ref]
     pins = [pid for pid, _ in d.PARTS[ref].pins]
     n = len(pins)
@@ -86,7 +94,7 @@ def main():
                 assert 1 <= c <= COLS and 1 <= r <= ROWS, f"{ref} off the board"
                 assert (c, r) not in used, f"{ref} collides with {used[(c, r)]} at {c},{r}"
                 used[(c, r)] = ref
-    W, H = X0 + COLS * P + 150, Y0 + ROWS * P + 290
+    W, H = X0 + COLS * P + 150, Y0 + ROWS * P + 330
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" '
          f'viewBox="0 0 {W:.0f} {H:.0f}" font-family="DejaVu Sans, sans-serif">',
          f'<rect width="100%" height="100%" fill="white"/>',
@@ -102,18 +110,19 @@ def main():
     by_hdr = {f"{p.hdr}_{p.num}": p.signal for p in PINS}
     by_hdr.update({"P9_1": "GND", "P9_2": "GND", "P8_1": "GND", "P8_2": "GND", "P9_3": "3V3",
                    "P9_4": "3V3", "P9_7": "SYS_5V", "P9_8": "SYS_5V", "P9_34": "GND"})
-    for hdr, ybase, sign in (("P9", Y0 - 2.6 * P, -1), ("P8", Y0 + (ROWS + 0.6) * P, 1)):
-        s.append(f'<text x="{X0 - 100}" y="{ybase + P*0.9}" font-size="20" font-weight="bold">{hdr}</text>')
+    for hdr, ybase, sign in (("P8", Y0 - 2.6 * P, -1), ("P9", Y0 + (ROWS + 0.6) * P, 1)):
+        s.append(f'<text x="{X0 - 118}" y="{ybase + P*0.9}" font-size="22" font-weight="bold">{hdr}</text>')
+        s.append(f'<text x="{xy(4, 1)[0] - 22}" y="{ybase + P + 5}" font-size="12" font-weight="bold" '
+                 f'text-anchor="end" fill="#c00">pin 1</text>')
+        s.append(f'<text x="{xy(4, 1)[0] - 22}" y="{ybase + 5}" font-size="12" text-anchor="end" '
+                 f'fill="#555">pin 2</text>')
         for n in range(1, 47):
             col = 3 + (n + 1) // 2
-            # odd pins on the outer row for P9 (top) / inner row for P8: drawn odd = row nearer the board edge
-            outer = (n % 2 == 1)
             x = xy(col, 1)[0]
-            y = ybase + (0 if (outer == (sign < 0)) else P)
-            name = f"{hdr}_{n}"
-            sig = by_hdr.get(name)
+            y = ybase + (P if n % 2 == 1 else 0)      # odd pins = lower row, both headers
+            sig = by_hdr.get(f"{hdr}_{n}")
             s.append(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" fill="{"#ffb347" if sig else "#ddd"}" '
-                     f'stroke="#555"/>')
+                     f'stroke="{"#c00" if n == 1 else "#555"}" stroke-width="{3 if n == 1 else 1}"/>')
         # one label per header column (two pins)
         for col in range(1, 24):
             n1, n2 = 2 * col - 1, 2 * col
@@ -125,8 +134,13 @@ def main():
             else:
                 txt = f"{n1} {s1}" if s1 else f"{n2} {s2}"
             lx = xy(col + 3, 1)[0]
-            ly, rot = (ybase - 14, -55) if sign < 0 else (ybase + P + 20, 55)
-            s.append(f'<text x="{lx}" y="{ly}" font-size="11" transform="rotate({rot} {lx} {ly})">{txt}</text>')
+            lx = lx + 4
+            if sign < 0:
+                ly, anchor = ybase - 14, "start"
+            else:
+                ly, anchor = ybase + P + 14, "end"
+            s.append(f'<text x="{lx}" y="{ly}" font-size="11.5" text-anchor="{anchor}" '
+                     f'transform="rotate(-90 {lx} {ly})">{txt}</text>')
     # grid
     for c in range(1, COLS + 1):
         x, _ = xy(c, 1)
@@ -154,15 +168,30 @@ def main():
             s.append(f'<circle cx="{x}" cy="{y}" r="3.4" fill="{"black" if i == 0 else "white"}" stroke="#222"/>')
         cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
         vertical = (max(ys) - min(ys)) > (max(xs) - min(xs))
-        small = (max(xs) - min(xs)) < 3 * P and not vertical
-        tx, ty = (cx, cy + 4)
-        if PLACE[ref][2] == "h" and len(hs) > 2 or kind in ("r", "c", "cpol", "diode", "diode2"):
-            ty = cy + 4
-        rot = f' transform="rotate(-90 {tx} {ty})"' if vertical else ""
-        s.append(f'<text x="{tx}" y="{ty}" font-size="11.5" font-weight="bold" text-anchor="middle" '
-                 f'fill="{"white" if dark else "black"}" paint-order="stroke" stroke="{fill}" stroke-width="5"{rot}>{ref}</text>')
-    notes = ["IMU 1 (GY-521) plugs into J8 and overhangs the left edge; IMU 2 plugs into J9 and overhangs the right edge.",
-             "J4 = 6-way 5.08 mm screw terminal (24 V side): wires leave over the P8 edge. Q1 / Q2 stand upright (TO-220).",
+        tight = PLACE[ref][3] == 1 and PLACE[ref][2] in ("h", "v")
+        tx, ty, anchor, rot = cx, cy + 4, "middle", ""
+        if tight and not vertical:
+            cols_ = [h[1] for h in hs]
+            r_ = hs[0][2]
+            right = [(max(cols_) + i, r_) for i in (1, 2)]
+            left = [(min(cols_) - i, r_) for i in (1, 2)]
+            if all(q not in used and q[0] <= COLS for q in right):
+                tx, anchor = max(xs) + 13, "start"
+                used.update({q: ref + " label" for q in right})
+            elif all(q not in used and q[0] >= 1 for q in left):
+                tx, anchor = min(xs) - 13, "end"
+                used.update({q: ref + " label" for q in left})
+        elif vertical:
+            if tight:
+                tx = cx + (-16 if hs[0][1] == 1 else 16) if hs[0][1] in (1, COLS) else cx
+                ty = cy
+            rot = f' transform="rotate(-90 {tx} {ty})"'
+        inside = anchor == "middle" and not (vertical and tight and hs[0][1] in (1, COLS))
+        s.append(f'<text x="{tx}" y="{ty}" font-size="11.5" font-weight="bold" text-anchor="{anchor}" '
+                 f'fill="{"white" if dark and inside else "black"}" paint-order="stroke" '
+                 f'stroke="{fill if inside else "#f4f8f1"}" stroke-width="5"{rot}>{ref}</text>')
+    notes = ["View from above onto the cape plugged on the AI-64; pin 1 of P8 and of P9 at the left (red). IMU 1 plugs into J8, IMU 2 into J9 (overhang).",
+             "J4 = 6-way 5.08 mm screw terminal (24 V side): wires leave over the P8 (upper) edge. Q1 / Q2 stand upright (TO-220).",
              "Orange header pins are used; every other header pin stays unconnected."]
     for i, t in enumerate(notes):
         s.append(f'<text x="{X0-110}" y="{H-70+i*20}" font-size="13">{t}</text>')
@@ -173,7 +202,13 @@ def main():
     # table
     nets_of = {m: n for n, ms in d.nets().items() for m in ms}
     md = ["<!-- GENERATED by hw/gen_cape.py: do not edit -->", "# Proto cape placement\n",
-          "Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P9 header). "
+          "Top view, pin 1 of both headers at the left: P8 is the upper header, P9 the lower one, and "
+          "the odd pins are the lower row of BOTH headers (translated copies, not mirrored). Source: "
+          "BeagleBoard docs, AI-64 expansion chapter, figure cape-dimension (both pin-1 marks at the "
+          "same end and in the same row) and the P8 / P9 pinout figures (pin 1 at the same end, odd "
+          "pins in the same column). Before soldering, compare with the pin-1 marks on the AI-64 "
+          "and on the cape itself.\n\n"
+          "Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). "
           "See `out/cape/cape-placement.png`. Assumed grid: adapt to the cape you buy.\n",
           "| Part | Value | Pin: hole (col,row) = net |", "|---|---|---|"]
     for ref in sorted(PLACE, key=lambda r: (PLACE[r][1], PLACE[r][0])):

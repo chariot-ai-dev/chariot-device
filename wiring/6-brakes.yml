@@ -9,7 +9,7 @@ options:
   color_mode: SHORT
 connectors:
   J4:
-    type: Cape screw terminal,<br/>6-way, 5.08 mm (24 V<br/>side)
+    type: Cape screw<br/>terminal, 6-way,<br/>5.08 mm (24 V side)
     pins:
     - 1
     - 2
@@ -42,14 +42,12 @@ connectors:
     bgcolor: '#FFF8DC'
     show_pincount: false
   XB:
-    type: 'VBRK terminal (brake<br/>supply: e-stop loop,<br/>after F4)'
+    type: VBRK terminal<br/>(brake supply:<br/>e-stop loop, after<br/>F4)
     pins:
-    - 1
     - 2
     - 3
     - 4
     pinlabels:
-    - VBRK
     - VBRK
     - VBRK
     - VBRK
@@ -63,16 +61,8 @@ connectors:
     - VMOT
     bgcolor: '#EEEEEE'
     show_pincount: false
-  F4:
-    type: Brake fuse
-    pins:
-    - 1
-    - 2
-    subtype: 2 A
-    bgcolor: '#FFF8DC'
-    show_pincount: false
   MOT_L:
-    type: Left motor 24 V 250 W<br/>+ brake
+    type: Left motor 24 V 250<br/>W + brake
     pins:
     - 1
     - 2
@@ -81,7 +71,7 @@ connectors:
     - BRAKE-
     show_pincount: false
   MOT_R:
-    type: Right motor 24 V 250 W<br/>+ brake
+    type: Right motor 24 V<br/>250 W + brake
     pins:
     - 1
     - 2
@@ -89,26 +79,8 @@ connectors:
     - BRAKE+
     - BRAKE-
     show_pincount: false
-  K1:
-    type: E-stop contactor 24 V<br/>coil, ≥ 50 A DC
-    pins:
-    - A1
-    pinlabels:
-    - COIL+
-    show_pincount: false
 cables:
   W1:
-    category: bundle
-    wirecount: 1
-    colors:
-    - YE
-    wirelabels:
-    - K1_COIL
-    show_name: false
-    show_wirecount: false
-    gauge: 0.75 mm2
-    notes: 'AWG 18; brake supply taken<br/>after the e-stop button: S1<br/>cuts it directly'
-  W2:
     category: bundle
     wirecount: 1
     colors:
@@ -119,6 +91,17 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18
+  W2:
+    category: bundle
+    wirecount: 1
+    colors:
+    - BK
+    wirelabels:
+    - GND
+    show_name: false
+    show_wirecount: false
+    gauge: 0.75 mm2
+    notes: AWG 18; brake current returns<br/>here, not through the AI-64
   W3:
     category: bundle
     wirecount: 1
@@ -134,13 +117,13 @@ cables:
     category: bundle
     wirecount: 1
     colors:
-    - BK
+    - BN
     wirelabels:
-    - GND
+    - BRK_L_SW
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
-    notes: AWG 18; brake current returns<br/>here, not through the AI-64
+    notes: AWG 18
   W5:
     category: bundle
     wirecount: 1
@@ -158,34 +141,12 @@ cables:
     colors:
     - BN
     wirelabels:
-    - BRK_L_SW
-    show_name: false
-    show_wirecount: false
-    gauge: 0.75 mm2
-    notes: AWG 18
-  W7:
-    category: bundle
-    wirecount: 1
-    colors:
-    - PK
-    wirelabels:
-    - VBRK
-    show_name: false
-    show_wirecount: false
-    gauge: 0.75 mm2
-    notes: AWG 18
-  W8:
-    category: bundle
-    wirecount: 1
-    colors:
-    - BN
-    wirelabels:
     - BRK_R_SW
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18
-  W9:
+  W7:
     category: bundle
     wirecount: 1
     colors:
@@ -196,7 +157,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; fuse at the bus bar
-  W10:
+  W8:
     category: bundle
     wirecount: 1
     colors:
@@ -208,63 +169,51 @@ cables:
     gauge: 0.75 mm2
     notes: AWG 18
 connections:
-- - F4:
-    - 1
-  - W1:
-    - 1
-  - K1:
-    - A1
-- - XB:
-    - 1
-  - W2:
-    - 1
-  - F4:
-    - 2
 - - J4:
     - 1
-  - W3:
+  - W1:
     - 1
   - XB:
     - 2
 - - J4:
     - 2
-  - W4:
+  - W2:
     - 1
   - XN:
     - 7
 - - XB:
     - 3
-  - W5:
+  - W3:
     - 1
   - MOT_L:
     - 1
 - - J4:
     - 3
-  - W6:
+  - W4:
     - 1
   - MOT_L:
     - 2
 - - XB:
     - 4
-  - W7:
+  - W5:
     - 1
   - MOT_R:
     - 1
 - - J4:
     - 4
-  - W8:
+  - W6:
     - 1
   - MOT_R:
     - 2
 - - F7:
     - 1
-  - W9:
+  - W7:
     - 1
   - XM:
     - 5
 - - J4:
     - 6
-  - W10:
+  - W8:
     - 1
   - F7:
     - 2

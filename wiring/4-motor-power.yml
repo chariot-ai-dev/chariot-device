@@ -8,36 +8,30 @@ options:
   mini_bom_mode: false
   color_mode: SHORT
 connectors:
-  XN:
-    type: 'GND bus bar: the<br/>single star point'
+  BUS:
+    type: Bus bars XM (VMOT)<br/>and XN (GND)
     pins:
+    - 1
     - 2
     - 3
     - 4
+    - 5
+    - 6
     pinlabels:
-    - GND
-    - GND
-    - GND
-    bgcolor: '#EEEEEE'
-    show_pincount: false
-  XM:
-    type: VMOT distribution<br/>(after e-stop<br/>contactor)
-    pins:
-    - 2
-    - 3
-    - 4
-    pinlabels:
-    - VMOT
-    - VMOT
-    - VMOT
+    - XM.2 VMOT
+    - XN.2 GND
+    - XM.3 VMOT
+    - XN.3 GND
+    - XN.4 GND
+    - XM.4 VMOT
     bgcolor: '#EEEEEE'
     show_pincount: false
   D2:
-    type: TVS on the motor bus
+    type: TVS on the motor<br/>bus
     pins:
     - A
     - K
-    subtype: 5KP28A
+    subtype: 5KP30A
     bgcolor: '#FFF8DC'
     show_pincount: false
   M1:
@@ -54,7 +48,7 @@ connectors:
     - M-
     show_pincount: false
   M2:
-    type: BTS7960 module RIGHT<br/>(IBT-2)
+    type: BTS7960 module<br/>RIGHT (IBT-2)
     pins:
     - 1
     - 2
@@ -67,7 +61,7 @@ connectors:
     - M-
     show_pincount: false
   C1:
-    type: Bulk capacitor at left<br/>driver
+    type: Bulk capacitor at<br/>left driver
     pins:
     - 1
     - 2
@@ -89,7 +83,7 @@ connectors:
     bgcolor: '#FFF8DC'
     show_pincount: false
   MOT_L:
-    type: Left motor 24 V 250 W<br/>+ brake
+    type: Left motor 24 V 250<br/>W + brake
     pins:
     - 1
     - 2
@@ -98,7 +92,7 @@ connectors:
     - MOTOR-
     show_pincount: false
   MOT_R:
-    type: Right motor 24 V 250 W<br/>+ brake
+    type: Right motor 24 V<br/>250 W + brake
     pins:
     - 1
     - 2
@@ -109,97 +103,70 @@ connectors:
 cables:
   W1:
     category: bundle
-    wirecount: 1
+    wirecount: 2
     colors:
     - OG
+    - BK
     wirelabels:
     - VMOT
+    - GND
     show_name: false
     show_wirecount: false
     gauge: 4 mm2
     notes: AWG 12
   W2:
     category: bundle
-    wirecount: 1
+    wirecount: 2
     colors:
     - OG
+    - BK
     wirelabels:
     - VMOT
+    - GND
     show_name: false
     show_wirecount: false
     gauge: 4 mm2
     notes: AWG 12
   W3:
     category: bundle
-    wirecount: 1
-    colors:
-    - BK
-    wirelabels:
-    - GND
-    show_name: false
-    show_wirecount: false
-    gauge: 4 mm2
-    notes: AWG 12
-  W4:
-    category: bundle
-    wirecount: 1
-    colors:
-    - BK
-    wirelabels:
-    - GND
-    show_name: false
-    show_wirecount: false
-    gauge: 4 mm2
-    notes: AWG 12
-  W5:
-    category: bundle
-    wirecount: 1
+    wirecount: 2
     colors:
     - OG
+    - BK
     wirelabels:
     - VMOT
+    - GND
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; TVS on the bus bars,<br/>leads under 5 cm, band<br/>(cathode) to VMOT
+  W4:
+    category: bundle
+    wirecount: 2
+    colors:
+    - OG
+    - BK
+    wirelabels:
+    - VMOT
+    - GND
+    show_name: false
+    show_wirecount: false
+    type: joined directly (no wire)
+    notes: capacitor in the driver's B+ /<br/>B- screw terminals
+  W5:
+    category: bundle
+    wirecount: 2
+    colors:
+    - OG
+    - BK
+    wirelabels:
+    - VMOT
+    - GND
+    show_name: false
+    show_wirecount: false
+    type: joined directly (no wire)
+    notes: capacitor in the driver's B+ /<br/>B- screw terminals
   W6:
-    category: bundle
-    wirecount: 1
-    colors:
-    - BK
-    wirelabels:
-    - GND
-    show_name: false
-    show_wirecount: false
-    gauge: 0.75 mm2
-    notes: AWG 18
-  W7:
-    category: bundle
-    wirecount: 2
-    colors:
-    - OG
-    - BK
-    wirelabels:
-    - VMOT
-    - GND
-    show_name: false
-    show_wirecount: false
-    type: joined directly (no wire)
-    notes: capacitor in the driver's B+ /<br/>B- screw terminals
-  W8:
-    category: bundle
-    wirecount: 2
-    colors:
-    - OG
-    - BK
-    wirelabels:
-    - VMOT
-    - GND
-    show_name: false
-    show_wirecount: false
-    type: joined directly (no wire)
-    notes: capacitor in the driver's B+ /<br/>B- screw terminals
-  W9:
     category: bundle
     wirecount: 2
     colors:
@@ -212,7 +179,7 @@ cables:
     show_wirecount: false
     gauge: 4 mm2
     notes: AWG 12
-  W10:
+  W7:
     category: bundle
     wirecount: 2
     colors:
@@ -226,46 +193,37 @@ cables:
     gauge: 4 mm2
     notes: AWG 12
 connections:
-- - XM:
+- - BUS:
+    - 1
     - 2
   - W1:
     - 1
+    - 2
   - M1:
     - 1
-- - XM:
+    - 2
+- - BUS:
     - 3
+    - 4
   - W2:
     - 1
+    - 2
   - M2:
     - 1
-- - XN:
     - 2
+- - BUS:
+    - 6
+    - 5
   - W3:
     - 1
-  - M1:
     - 2
-- - XN:
-    - 3
-  - W4:
-    - 1
-  - M2:
-    - 2
-- - XM:
-    - 4
-  - W5:
-    - 1
   - D2:
     - K
-- - XN:
-    - 4
-  - W6:
-    - 1
-  - D2:
     - A
 - - M1:
     - 1
     - 2
-  - W7:
+  - W4:
     - 1
     - 2
   - C1:
@@ -274,7 +232,7 @@ connections:
 - - M2:
     - 1
     - 2
-  - W8:
+  - W5:
     - 1
     - 2
   - C2:
@@ -283,7 +241,7 @@ connections:
 - - M1:
     - 3
     - 4
-  - W9:
+  - W6:
     - 1
     - 2
   - MOT_L:
@@ -292,7 +250,7 @@ connections:
 - - M2:
     - 3
     - 4
-  - W10:
+  - W7:
     - 1
     - 2
   - MOT_R:

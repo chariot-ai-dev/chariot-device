@@ -25,16 +25,17 @@ RANK_KIND = {"ai64": 0, "rails": 1, "conn": 2, "battery": 0, "fuse": 1, "bus": 2
              "uartmod": 4, "imu": 4}
 # per-diagram overrides (part -> column) where the default reads badly
 RANK_DIA = {
-    "1-battery": {"BT1": 0, "F1": 1, "XP": 2, "XN": 2},
+    "1-battery": {"BT1": 0, "F1": 1, "S0": 2, "XP": 3, "XN": 1},
     "2-supply": {"XP": 0, "XN": 0, "F2": 1, "PS1": 2, "PS2": 2, "JDC": 3,
                  "X12": 3, "J4": 3},
-    "3-estop": {"XP": 0, "F3": 1, "S1": 2, "K1": 3, "D1": 4, "XM": 4, "XN": 4},
+    "3a-estop-loop": {"XP": 0, "F3": 1, "XB": 1, "S1": 2, "XN": 2, "D1": 2, "F4": 2, "K1": 3},
+    "3b-contactor": {"XP": 0, "K1": 1, "XM": 2},
     "9-vision-network": {"X12": 0, "CAM1": 1, "CAM2": 1, "CAM3": 1, "CAM4": 1,
                          "SW1": 2, "ETH": 1, "FAN1": 1, "F2": 3, "F6": 3, "XN": 3},
-    "4-motor-power": {"XM": 0, "XN": 0, "D2": 1, "M1": 1, "M2": 1, "C1": 2, "C2": 2,
+    "4-motor-power": {"BUS": 0, "XM": 0, "XN": 0, "D2": 1, "M1": 1, "M2": 1, "C1": 2, "C2": 2,
                       "MOT_L": 2, "MOT_R": 2},
     "5-motor-signals": {"J2": 0, "J3": 0, "M1": 1, "M2": 1},
-    "6-brakes": {"J4": 0, "XB": 1, "XN": 1, "F7": 1, "F4": 2, "MOT_L": 2, "MOT_R": 2, "XM": 2, "K1": 3},
+    "6-brakes": {"J4": 0, "XB": 1, "XN": 1, "F7": 1, "MOT_L": 2, "MOT_R": 2, "XM": 2},
     "7-sensors": {"J8": 0, "J9": 0, "J6": 0, "J10": 0},
     "8-radio": {"J7": 0},
 }
@@ -56,6 +57,8 @@ PINMAP = {}
 def rank(dia, ref):
     if ref in RANK_DIA.get(dia, {}):
         return RANK_DIA[dia][ref]
+    if ref not in d.PARTS:
+        return RANK_DIA.get(dia, {}).get(ref.split("_")[0], 0)
     p = d.PARTS[ref]
     if p.kind in RANK_KIND:
         return RANK_KIND[p.kind]
@@ -67,12 +70,29 @@ def pin_text(ref, pid):
     return p.pin_label(pid)
 
 
+# per diagram: show several bus bars as one node so that a +/- pair leaves side by side
+MERGE = {"4-motor-power": {"XM": "BUS", "XN": "BUS"}}
+MERGE_NAME = {"BUS": "Bus bars XM (VMOT) and XN (GND)"}
+NODESEP = {}
+# per diagram: draw a distribution terminal once per load, next to it (no long fan-out)
+SPLIT = {"9-vision-network": {"X12"}}
+
+
 def build(dia):
     wires = [w for w in d.WIRES if w.dia == dia]
+    merge = MERGE.get(dia, {})
     used = collections.OrderedDict()          # ref -> ordered pin ids
     oriented = []
     for w in wires:
         (ar, ap), (br, bp) = w.a.split(".", 1), w.b.split(".", 1)
+        if ar in SPLIT.get(dia, ()):
+            ar = f"{ar}_{br}"
+        elif br in SPLIT.get(dia, ()):
+            br = f"{br}_{ar}"
+        if ar in merge:
+            ar, ap = merge[ar], f"{ar}.{ap}"
+        if br in merge:
+            br, bp = merge[br], f"{br}.{bp}"
         if rank(dia, ar) > rank(dia, br):
             ar, ap, br, bp = br, bp, ar, ap
         oriented.append((w, ar, ap, br, bp))
@@ -80,11 +100,30 @@ def build(dia):
         used.setdefault(br, []).append(bp)
 
     connectors = collections.OrderedDict()
-    for ref in sorted(used, key=lambda r: (rank(dia, r), list(d.PARTS).index(r))):
-        p = d.PARTS[ref]
-        pids = [pid for pid, _ in p.pins if pid in used[ref]]
+    for ref in sorted(used, key=lambda r: (rank(dia, r), list(d.PARTS).index(r) if r in d.PARTS else
+                                                  list(d.PARTS).index(r.split("_", 1)[1]) if "_" in r and r.split("_", 1)[1] in d.PARTS else -1)):
+        if ref in MERGE_NAME:
+            partner = {}
+            for w, ar, ap, br, bp in oriented:
+                for me, mp, o, op in ((ar, ap, br, bp), (br, bp, ar, ap)):
+                    if me == ref:
+                        opins = [x for x, _ in d.PARTS[o].pins] if o in d.PARTS else []
+                        partner[mp] = (list(used).index(o), opins.index(op) if op in opins else 0)
+            pids = sorted(dict.fromkeys(used[ref]), key=lambda x: partner[x])
+            PINMAP[(dia, ref)] = {x: i + 1 for i, x in enumerate(pids)}
+            connectors[ref] = {"type": wrap(MERGE_NAME[ref]), "pins": list(range(1, len(pids) + 1)),
+                               "pinlabels": [f"{x} {d.PARTS[x.split('.')[0]].pin_label(x.split('.')[1])}"
+                                             for x in pids],
+                               "bgcolor": "#EEEEEE", "show_pincount": False}
+            continue
+        base = ref.split("_")[0] if ref not in d.PARTS else ref
+        p = d.PARTS[base]
+        pids = [pid for pid, _ in p.pins if pid in used[ref] or p.kind == "fuse"]
         c = {"type": wrap(p.name), "pins": [_pin(x) for x in pids],
-             "pinlabels": [pin_text(ref, x) for x in pids]}
+             "pinlabels": [pin_text(base, x) for x in pids]}
+        if base != ref:
+            c["type"] = wrap(f"{base}: terminals {' / '.join(pids)}")
+            c["pinlabels"] = [f"{x} {pin_text(base, x)}" for x in pids]
         if (all(str(a) == str(b) for a, b in zip(c["pins"], c["pinlabels"]))
                 and all(SAFE.fullmatch(str(x)) for x in pids)):
             del c["pinlabels"]
@@ -152,7 +191,7 @@ def build(dia):
     return doc
 
 
-def wrap(text, width=22):
+def wrap(text, width=19):
     """Break long titles: WireViz passes <br/> through to graphviz."""
     import textwrap
     return "<br/>".join(textwrap.wrap(text, width, break_long_words=False))
@@ -188,7 +227,7 @@ def main():
         subprocess.run([str(ROOT / ".venv/bin/wireviz"), "-f", "gt", "-o", str(OUT), str(yml)],
                        check=True, stdout=subprocess.DEVNULL)
         gv = OUT / f"{dia}.gv"
-        txt = gv.read_text().replace("ranksep=2", "ranksep=0.55").replace("nodesep=0.33", "nodesep=0.3")
+        txt = gv.read_text().replace("ranksep=2", "ranksep=0.3").replace("nodesep=0.33", f"nodesep={NODESEP.get(dia, 0.3)}")
         # the wire rows repeat "REF:pin:label" at both ends: the wire already lands on that pin
         txt = re.sub(r"\n    <td>[^<\n]*:[^<\n]*</td>", "\n    <td></td>", txt)
         gv.write_text(txt)
@@ -198,9 +237,9 @@ def main():
         for t in OUT.glob(f"{dia}*.tsv"):
             t.unlink()   # the BOM comes from hw/gen_docs.py
         w, h = map(float, re.search(r'width="([\d.]+)pt" height="([\d.]+)pt"', svg.read_text()).groups())
-        scale = min(1.0, 0.95 * 842 / w, 0.95 * 595 / h)
+        scale = min(1.0, 0.966 * 842 / w, 0.95 * 595 / h)
         font = 14 * scale
-        flag = "" if font >= 6.0 else "   <-- TOO SMALL on A4"
+        flag = "" if font >= 8.0 else "   <-- UNDER 8 pt on A4"
         print(f"{dia:18s} {w:5.0f} x {h:4.0f} pt  -> printed font {font:4.1f} pt{flag}")
         a4(svg, OUT / f"{dia}.png", OUT / f"{dia}.pdf")
 
@@ -208,7 +247,7 @@ def main():
 def a4(svg, png, pdf, dpi=200):
     """Fit the SVG on a white A4 landscape page (PNG at `dpi`, and PDF)."""
     W, H = round(11.693 * dpi), round(8.268 * dpi)
-    m = round(0.3 * dpi)
+    m = round(0.2 * dpi)
     tmp = png.with_suffix(".tmp.png")
     subprocess.run(["rsvg-convert", "-b", "white", "-w", str(W - 2 * m), "-h", str(H - 2 * m),
                     "-a", "-o", str(tmp), str(svg)], check=True)

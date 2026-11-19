@@ -9,7 +9,7 @@ options:
   color_mode: SHORT
 connectors:
   XP:
-    type: VBAT_F distribution<br/>(after main fuse)
+    type: VBAT_F distribution<br/>(after fuse +<br/>switch)
     pins:
     - 3
     pinlabels:
@@ -35,7 +35,7 @@ connectors:
     bgcolor: '#FFF8DC'
     show_pincount: false
   PS1:
-    type: DC-DC 24 V to 5 V 10 A<br/>(Daygreen B10-1224-05)
+    type: DC-DC 24 V to 5 V<br/>10 A (Daygreen<br/>B10-1224-05)
     pins:
     - 1
     - 2
@@ -48,7 +48,7 @@ connectors:
     - -OUT
     show_pincount: false
   PS2:
-    type: DC-DC 8-40 V to 12 V 3<br/>A (QIF-0840-12-36W)
+    type: DC-DC 8-40 V to 12<br/>V 3 A<br/>(QIF-0840-12-36W)
     pins:
     - 1
     - 2
@@ -61,7 +61,7 @@ connectors:
     - -OUT black
     show_pincount: false
   JDC:
-    type: AI-64 barrel jack 5 V<br/>(5.5 / 2.1 mm, centre<br/>+)
+    type: AI-64 barrel jack 5<br/>V (5.5 / 2.1 mm,<br/>centre +)
     pins:
     - 1
     - 2
@@ -70,7 +70,7 @@ connectors:
     - GND
     show_pincount: false
   X12:
-    type: 12 V distribution<br/>terminal pair (+12 V<br/>row, 0 V row)
+    type: 12 V distribution<br/>terminal pair (+12<br/>V row, 0 V row)
     pins:
     - 1
     - 2
@@ -80,7 +80,7 @@ connectors:
     bgcolor: '#EEEEEE'
     show_pincount: false
   J4:
-    type: Cape screw terminal,<br/>6-way, 5.08 mm (24 V<br/>side)
+    type: Cape screw<br/>terminal, 6-way,<br/>5.08 mm (24 V side)
     pins:
     - 5
     pinlabels:

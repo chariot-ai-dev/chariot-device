@@ -8,30 +8,54 @@ options:
   mini_bom_mode: false
   color_mode: SHORT
 connectors:
-  X12:
-    type: 12 V distribution<br/>terminal pair (+12 V<br/>row, 0 V row)
+  X12_CAM1:
+    type: 'X12: terminals +2 /<br/>-2'
     pins:
     - 1
     - 2
-    - 3
-    - 4
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
     pinlabels:
-    - +12V
-    - 0V
-    - +12V
-    - 0V
-    - +12V
-    - 0V
-    - +12V
-    - 0V
-    - +12V
-    - 0V
+    - +2 +12V
+    - -2 0V
+    bgcolor: '#EEEEEE'
+    show_pincount: false
+  X12_CAM2:
+    type: 'X12: terminals +3 /<br/>-3'
+    pins:
+    - 1
+    - 2
+    pinlabels:
+    - +3 +12V
+    - -3 0V
+    bgcolor: '#EEEEEE'
+    show_pincount: false
+  X12_CAM3:
+    type: 'X12: terminals +4 /<br/>-4'
+    pins:
+    - 1
+    - 2
+    pinlabels:
+    - +4 +12V
+    - -4 0V
+    bgcolor: '#EEEEEE'
+    show_pincount: false
+  X12_CAM4:
+    type: 'X12: terminals +5 /<br/>-5'
+    pins:
+    - 1
+    - 2
+    pinlabels:
+    - +5 +12V
+    - -5 0V
+    bgcolor: '#EEEEEE'
+    show_pincount: false
+  X12_FAN1:
+    type: 'X12: terminals +6 /<br/>-6'
+    pins:
+    - 1
+    - 2
+    pinlabels:
+    - +6 +12V
+    - -6 0V
     bgcolor: '#EEEEEE'
     show_pincount: false
   CAM1:
@@ -79,7 +103,7 @@ connectors:
     - RJ45 10/100
     show_pincount: false
   FAN1:
-    type: Fan 60 x 60 x 25 mm<br/>(12 V variant assumed)
+    type: Fan 60 x 60 x 25 mm<br/>(12 V variant<br/>assumed)
     pins:
     - 1
     - 2
@@ -93,7 +117,7 @@ connectors:
     - RJ45
     show_pincount: false
   SW1:
-    type: Ethernet switch HORACO<br/>LG720S-4T1GT, 5 x<br/>gigabit, DIN rail
+    type: Ethernet switch<br/>HORACO<br/>LG720S-4T1GT, 5 x<br/>gigabit, DIN rail
     pins:
     - 1
     - 2
@@ -122,6 +146,7 @@ connectors:
   F2:
     type: Always-on fuse
     pins:
+    - 1
     - 2
     subtype: 5 A
     bgcolor: '#FFF8DC'
@@ -284,7 +309,7 @@ cables:
     show_wirecount: false
     type: Ethernet 100BASE-TX
 connections:
-- - X12:
+- - X12_CAM1:
     - 1
     - 2
   - W1:
@@ -299,9 +324,9 @@ connections:
     - 1
   - SW1:
     - 3
-- - X12:
-    - 3
-    - 4
+- - X12_CAM2:
+    - 1
+    - 2
   - W3:
     - 1
     - 2
@@ -314,9 +339,9 @@ connections:
     - 1
   - SW1:
     - 4
-- - X12:
-    - 5
-    - 6
+- - X12_CAM3:
+    - 1
+    - 2
   - W5:
     - 1
     - 2
@@ -329,9 +354,9 @@ connections:
     - 1
   - SW1:
     - 5
-- - X12:
-    - 7
-    - 8
+- - X12_CAM4:
+    - 1
+    - 2
   - W7:
     - 1
     - 2
@@ -362,9 +387,9 @@ connections:
     - 1
   - XN:
     - 10
-- - X12:
-    - 9
-    - 10
+- - X12_FAN1:
+    - 1
+    - 2
   - W12:
     - 1
     - 2

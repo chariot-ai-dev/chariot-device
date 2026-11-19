@@ -9,7 +9,7 @@ options:
   color_mode: SHORT
 connectors:
   J7:
-    type: Cape connector ELRS,<br/>4-pin JST-XH
+    type: Cape connector<br/>ELRS, 4-pin JST-XH
     pins:
     - 1
     - 2
@@ -24,7 +24,7 @@ connectors:
     notes: on the logic board
     show_pincount: false
   RX1:
-    type: ExpressLRS receiver<br/>(MAVLink, 460800 baud)
+    type: ExpressLRS receiver<br/>(MAVLink, 460800<br/>baud)
     pins:
     - 5V
     - GND

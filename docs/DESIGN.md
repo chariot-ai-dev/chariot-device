@@ -17,22 +17,28 @@ and terminal blocks: diagrams 1 to 4 in `out/wiring/`.
 ## 2. Power network
 
 ```
-BT1 8S LiFePO4 --F1 40 A--+-- XP (VBAT_F) --+-- F2 5 A --+-- PS1 5 V 10 A --> AI-64 barrel jack   ALWAYS ON
+BT1 8S LiFePO4 --F1 40 A-- S0 --+-- XP (VBAT_F) --+-- F2 5 A --+-- PS1 5 V 10 A --> AI-64 barrel jack   ALWAYS ON
                           |                 |            +-- PS2 12 V 3 A --> X12: 4 cameras, fan
                           |                 |            +-- F6 1 A ------> Ethernet switch
                           |                 |            +-- J4.5 --------> battery voltage sense
-                          |                 +-- F3 3 A -- S1 e-stop (NC) --+-- K1 coil
-                          |                 |                              +-- F4 2 A --> XB (VBRK): brakes, e-stop sense
+                          |                 +-- F3 5 A -- S1 e-stop (NC) --+-- K1 coil
+                          |                 |                              +-- F4 3 A --> XB (VBRK): brakes, e-stop sense
                           |                 +-- K1 contact --> XM (VMOT) --+-- M1 B+, M2 B+ (+ C1, C2)
                           |                                                +-- D2 TVS
                           |                                                +-- F7 1 A --> J4.6: VMOT sense
 BT1- ---------------------+-- XN: the single ground star point
 ```
 
+* S0 is the battery disconnect switch (after the main fuse, 60 A DC or more): it is the only
+  way to switch the always-on branch off. Off for charging, transport and any wiring work.
 * The e-stop button S1 itself interrupts two things: the K1 coil (K1 opens, the motors lose the
   battery) and the brake supply VBRK (brakes engage by spring). The brake supply is deliberately
   NOT taken from VMOT: after K1 opens, the bulk capacitors and a rolling motor keep VMOT up and
   would hold the brakes released. The controller, cameras and network stay powered.
+* S1 switches inductive DC (contactor coil + two brake coils, 1 to 2 A): its contact block must
+  be rated DC-13, 3 A or more at 24 V (a plain "10 A 250 VAC" contact is not enough).
+  F3 5 A carries the coil pull-in (EV200: about 3.8 A for 0.13 s, then 0.13 A) plus the brakes;
+  F4 3 A carries only the brakes (measure the coil current in bring-up 3.4).
 * A welded K1 cannot keep the brakes released. It is detected by VMOT_SENSE (P9_37): e-stop
   open (ESTOP_SENSE high) but VMOT still at battery voltage.
 * The firmware must require a new arm command after the e-stop is released.
@@ -66,14 +72,20 @@ between 27.6 and 30 V (absolute maximum 45 V, so no damage). An 8S LiFePO4 pack 
 fresh off the charger (29.2 V) and whenever regenerative braking lifts the bus. Consequences:
 the drivers may refuse to drive until the pack has settled below about 27.4 V, and a hard
 deceleration can trip the lock-out (both half-bridges then freewheel through the high side).
-Prototype rules: start motor tests only with VBAT below 27.4 V (the firmware reads VBAT_SENSE),
-ramp speed down gently. Long term: drivers rated for 36 V or more.
+**Prototype rule (firmware, told to opus):** enable the bridges only while VMOT_SENSE and
+VBAT_SENSE read below 27.0 V; if the bus rises above 27.4 V while driving, stop accelerating
+and ramp down gently (do not switch the bridges off under regeneration). Charge to 28.0 V at
+most (3.50 V per cell) and let the pack rest below 27.0 V before driving. Long term: drivers
+rated for 36 V or more.
 
 ### Motor bus protection
 
-* D2 5KP28A (stand-off 28 V, breakdown 31.1 to 34.4 V, clamp 45.4 V at 110 A) on the bus bars
-  with short leads: absorbs the spike when K1 opens under load or the battery lead comes off
-  while a motor regenerates. At 29.2 V it only leaks.
+* D2 5KP30A on the bus bars with short leads: absorbs the spike when K1 opens under load or the
+  battery lead comes off while a motor regenerates. Stand-off 30 V (above the 29.2 V of a full
+  pack, where it leaks microamps, not milliwatts), breakdown 33.3 to 36.8 V. Its rated clamp is
+  48.4 V at 103 A, i.e. about 0.11 ohm above breakdown: at the 44 A both motors can deliver it
+  clamps at 42 V or less, under the 45 V absolute maximum of the BTS7960. (A 5KP28A would clamp
+  lower but its breakdown, 31.1 V minimum and less when cold, is too close to 29.2 V.)
 * C1 / C2 2200 uF 63 V low-ESR directly in each driver's B+ / B- terminals: PWM ripple current.
 * Inrush: closing K1 charges 4400 uF from the battery in one step (some hundred amps for under a
   millisecond). Use a contactor with a high make rating (TE EV200 class); a small 50 A contactor
