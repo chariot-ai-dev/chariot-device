@@ -14,7 +14,7 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R25 | 10 k | 1: (13,15) = GATE_R, 2: (10,15) = VBRK |
 | R26 | 10 k | 1: (9,15) = BRK_L_C, 2: (6,15) = GATE_L |
 | R27 | 10 k | 1: (5,15) = BRK_R_C, 2: (2,15) = GATE_R |
-| J9 | Cape socket IMU 2, 1 x 8 female header (GY-LSM6DS3 pin order, SPI6) | 1: (1,15) = +3V3, 2: (1,14) = GND, 3: (1,13) = SPI6_SCK, 4: (1,12) = SPI6_MOSI, 5: (1,11) = IMU2_CS, 6: (1,10) = SPI6_MISO, 7: (1,9) = IMU2_INT, 8: (1,8) = n.c. |
+| J9 | Cape socket IMU 2, 1 x 7 female header (right row of the I160/60S3 breakout, SPI6) | 1: (1,15) = n.c., 2: (1,14) = +3V3, 3: (1,13) = GND, 4: (1,12) = SPI6_SCK, 5: (1,11) = SPI6_MOSI, 6: (1,10) = IMU2_CS, 7: (1,9) = SPI6_MISO |
 | R43 | 47 R | 1: (29,14) = SPI6_SCK, 2: (26,14) = CAMR_SCK |
 | R44 | 47 R | 1: (25,14) = SPI6_MOSI, 2: (22,14) = CAMR_MOSI |
 | R10A | 820 R | 1: (21,14) = IS_L_FWD_RAW, 2: (18,14) = IS_L_FWD |
@@ -54,6 +54,7 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R31 | 470 R | 1: (18,8) = GPS_TX, 2: (15,8) = GPS_RXD |
 | R23 | 10 k | 1: (14,8) = VMOT_SENSE, 2: (11,8) = GND |
 | D5 | 1N4148 | A: (7,8) = GND, K: (4,8) = OPTO_A |
+| J13 | Cape pin for IMU 2 INT1 (short lead from the breakout's left row) | 1: (1,8) = IMU2_INT |
 | RN2 | 8 x 10 k | 1: (27,7) = GND, 2: (26,7) = L_RPWM, 3: (25,7) = L_LPWM, 4: (24,7) = EN_LEFT, 5: (23,7) = R_RPWM, 6: (22,7) = R_LPWM, 7: (21,7) = EN_RIGHT, 8: (20,7) = BRK_L_5V, 9: (19,7) = BRK_R_5V |
 | R2 | 100 k | 1: (18,7) = DM_RC, 2: (15,7) = +5V |
 | C6 | 220 nF | 1: (14,7) = DM_C, 2: (11,7) = DM_RC |

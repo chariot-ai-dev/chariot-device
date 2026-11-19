@@ -296,11 +296,17 @@ _gy = [(1, "VCC"), (2, "GND"), (3, "SCL"), (4, "SDA"), (5, "XDA n.c."), (6, "XCL
        (7, "AD0"), (8, "INT")]
 part("J8", "Cape socket IMU 1, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
      where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
-_ls = [(1, "VCC"), (2, "GND"), (3, "SCL = SPC"), (4, "SDA = SDI"), (5, "CS"), (6, "SDO / SA0"),
-       (7, "INT1"), (8, "INT2 n.c.")]
-part("J9", "Cape socket IMU 2, 1 x 8 female header (GY-LSM6DS3 pin order, SPI6)", _ls, kind="conn",
-     where="cape", desc="Female header 1 x 8, 2.54 mm (GY-LSM6DS3 plugs in; check its pin order "
-                        "against the silk screen first)", mpn="generic")
+# the user's purple 'I160 / 60S3' breakout (BMI160 or LSM6DS3: WHO_AM_I decides).
+# right row: VIN 3V3 GND SCL SDA CS SAO; left row: OCS INT2 INT1 SCX SDX. No level shifters.
+_ls = [(1, "VIN n.c."), (2, "3V3"), (3, "GND"), (4, "SCL = SPC"), (5, "SDA = SDI"), (6, "CS"),
+       (7, "SAO = SDO"), (8, "OCS n.c."), (9, "INT2 n.c."), (10, "INT1"), (11, "SCX n.c."),
+       (12, "SDX n.c.")]
+part("J9", "Cape socket IMU 2, 1 x 7 female header (right row of the I160/60S3 breakout, SPI6)",
+     _ls[:7], kind="conn", where="cape",
+     desc="Female header 1 x 7, 2.54 mm (the breakout's right row VIN..SAO plugs in)", mpn="generic")
+part("J13", "Cape pin for IMU 2 INT1 (short lead from the breakout's left row)", [(1, "INT1")],
+     kind="conn", where="cape", desc="Single pin header + 3 cm lead to the breakout's INT1 pad",
+     mpn="generic")
 part("J10", "Cape connector compass, 4-pin header (I2C)",
      [(1, "3V3"), (2, "GND"), (3, "SCL"), (4, "SDA")], kind="conn", where="cape",
      desc="Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board", mpn="generic")
@@ -308,8 +314,8 @@ part("J10", "Cape connector compass, 4-pin header (I2C)",
 # sensors and radio
 part("IMU1", "IMU 1: GY-521 MPU-6050, I2C 0x68", _gy, kind="imu", where="cape", buy=False,
      desc="GY-521 MPU-6050 breakout (have)")
-part("IMU2", "IMU 2: GY-LSM6DS3 on SPI6 (driver later)", _ls, kind="imu", where="cape", buy=False,
-     desc="GY-LSM6DS3 breakout, used in SPI mode (have)")
+part("IMU2", "IMU 2: I160/60S3 breakout (BMI160 or LSM6DS3) on SPI6", _ls, kind="imu", where="cape",
+     buy=False, desc="Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)")
 part("MAG1", "Compass: Adafruit LSM6DSOX + LIS3MDL (I2C 0x1C / 0x6A)",
      [("VIN", "VIN"), ("GND", "GND"), ("SCL", "SCL"), ("SDA", "SDA")], kind="uartmod",
      where="vehicle", buy=False, desc="Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have)")
@@ -330,8 +336,8 @@ for cj, imu, side, rr in (("CJ1", "IMU3", "LEFT", ("R46", "R47", "C30", "C31")),
     part(cj, f"{side} camera IMU carrier: JST-XH 8 socket", _cj, kind="conn", where="vehicle",
          desc="JST-XH 8-pin header + small proto board carrying the IMU breakout, R and C "
               "(on plastic standoffs on the camera bracket)", mpn="JST B8B-XH-A + proto board")
-    part(imu, f"{side} front camera IMU: GY-LSM6DS3 in SPI mode", _ls, kind="imu", where="vehicle",
-         buy=False, desc="GY-LSM6DS3 breakout in SPI mode (have)")
+    part(imu, f"{side} front camera IMU: I160/60S3 breakout, SPI", _ls, kind="imu", where="vehicle",
+         buy=False, desc="Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)")
     two(rr[0], f"{side} camera IMU MISO series (source end)", "47 R", kind="r", where="vehicle",
         desc="Resistor 47 R 1/4 W", mpn="generic")
     two(rr[1], f"{side} camera IMU INT1 series (source end)", "47 R", kind="r", where="vehicle",
@@ -578,18 +584,21 @@ W(D, "GND", "AI64.P9_34", "BB.GND", "BK", BRD, "ADC ground reference, lands next
 # ---- 5 sensors ---------------------------------------------------------------
 D = "b-sensors"
 _i1 = ["+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None, "GND", "IMU1_INT"]
-_i2 = ["+3V3", "GND", "SPI6_SCK", "SPI6_MOSI", "IMU2_CS", "SPI6_MISO", "IMU2_INT", None]
+_i2 = [None, "+3V3", "GND", "SPI6_SCK", "SPI6_MOSI", "IMU2_CS", "SPI6_MISO"]
 _src = {"+3V3": "BB.3V3", "GND": "BB.GND"}
 _colr = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN", "SPI6_SCK": "YE",
          "SPI6_MOSI": "GN", "SPI6_MISO": "BU", "IMU2_CS": "VT"}
 for imu, j, nets_ in (("IMU1", "J8", _i1), ("IMU2", "J9", _i2)):
-    for k in range(8):
+    for k in range(len(nets_)):
         n_ = nets_[k]
         if not n_:
             continue
-        note_ = "AD0 low = address 0x68" if (imu == "IMU1" and k == 6) else ""
+        note_ = ("AD0 low = address 0x68" if (imu == "IMU1" and k == 6) else
+                 "3V3 pin, not VIN: bypasses the breakout's regulator" if (imu == "IMU2" and k == 1) else "")
         W(D, n_, _src.get(n_) or ai(n_), f"{j}.{k+1}", _colr.get(n_, "GY"), BRD, note_)
         W(D, n_, f"{j}.{k+1}", f"{imu}.{k+1}", _colr.get(n_, "GY"), PLUG, to="7-sensors")
+W(D, "IMU2_INT", ai("IMU2_INT"), "J13.1", "GY")
+W(D, "IMU2_INT", "J13.1", "IMU2.10", "GY", LEAD, "3 cm lead to the INT1 pad of the left row", to="7-sensors")
 # camera IMU harnesses: star from the cape, 47 R at the source end of every line
 _t568 = {1: "WHOG", 2: "OG", 3: "WHGN", 4: "BU", 5: "WHBU", 6: "GN", 7: "WHBN", 8: "BN"}
 for jc, cj, imu, side, (rs_, rm_, rc_), (rmi, rin, cb, cd), cs, irq in (
@@ -619,20 +628,20 @@ for jc, cj, imu, side, (rs_, rm_, rc_), (rmi, rin, cb, cd), cs, irq in (
           "0.7 m, pairs 1-2 SCLK/GND, 3-6 MISO/GND, 4-5 MOSI/3V3, 7-8 CS/INT1" if k == 1 else "")
     # camera end (IMU carrier): a small proto board, see board-links.md and the KiCad sheet
     C = "b-camera-imu-carrier"
-    W(C, f"{pre}_SCK", f"{cj}.1", f"{imu}.3", "YE", LEAD)
-    W(C, f"{pre}_MOSI", f"{cj}.4", f"{imu}.4", "GN", LEAD)
-    W(C, f"{pre}_CS", f"{cj}.7", f"{imu}.5", "VT", LEAD, "CS low = SPI mode")
+    W(C, f"{pre}_SCK", f"{cj}.1", f"{imu}.4", "YE", LEAD)
+    W(C, f"{pre}_MOSI", f"{cj}.4", f"{imu}.5", "GN", LEAD)
+    W(C, f"{pre}_CS", f"{cj}.7", f"{imu}.6", "VT", LEAD, "CS low = SPI mode")
     W(C, "SPI6_MISO", f"{cj}.3", f"{rmi}.2", "BU", LEAD)
-    W(C, f"{pre}_MISO_IMU", f"{rmi}.1", f"{imu}.6", "BU", JOIN)
+    W(C, f"{pre}_MISO_IMU", f"{rmi}.1", f"{imu}.7", "BU", JOIN)
     W(C, irq, f"{cj}.8", f"{rin}.2", "GY", LEAD)
-    W(C, f"{pre}_INT_IMU", f"{rin}.1", f"{imu}.7", "GY", JOIN)
-    W(C, "+3V3", f"{cj}.5", f"{imu}.1", "OG", LEAD)
-    W(C, "GND", f"{cj}.2", f"{imu}.2", "BK", LEAD)
-    W(C, "GND", f"{cj}.6", f"{imu}.2", "BK", LEAD)
-    W(C, "+3V3", f"{imu}.1", f"{cb}.1", "OG", JOIN, "10 uF + 100 nF right at the IMU pins")
-    W(C, "GND", f"{imu}.2", f"{cb}.2", "BK", JOIN)
-    W(C, "+3V3", f"{imu}.1", f"{cd}.1", "OG", JOIN)
-    W(C, "GND", f"{imu}.2", f"{cd}.2", "BK", JOIN)
+    W(C, f"{pre}_INT_IMU", f"{rin}.1", f"{imu}.10", "GY", JOIN)
+    W(C, "+3V3", f"{cj}.5", f"{imu}.2", "OG", LEAD, "3V3 pin, not VIN")
+    W(C, "GND", f"{cj}.2", f"{imu}.3", "BK", LEAD)
+    W(C, "GND", f"{cj}.6", f"{imu}.3", "BK", LEAD)
+    W(C, "+3V3", f"{imu}.2", f"{cb}.1", "OG", JOIN, "10 uF + 100 nF right at the IMU pins")
+    W(C, "GND", f"{imu}.3", f"{cb}.2", "BK", JOIN)
+    W(C, "+3V3", f"{imu}.2", f"{cd}.1", "OG", JOIN)
+    W(C, "GND", f"{imu}.3", f"{cd}.2", "BK", JOIN)
 W(D, "+3V3", "BB.3V3", "J10.1", "OG")
 W(D, "GND", "BB.GND", "J10.2", "BK")
 W(D, "I2C_SCL", ai("I2C_SCL"), "J10.3", "YE")
@@ -646,10 +655,10 @@ W(D, "GPS_TX", ai("GPS_TX"), "R31.1", "YE")
 W(D, "GPS_RXD", "R31.2", "J6.3", "YE")
 W(D, "GPS_TXD", "J6.4", "R30.1", "GN")
 W(D, "GPS_RX", "R30.2", ai("GPS_RX"), "GN")
-W(D, "+5V", "J6.1", "GPS1.VCC", "RD", LEAD, to="7-sensors")
-W(D, "GND", "J6.2", "GPS1.GND", "BK", LEAD, to="7-sensors")
-W(D, "GPS_RXD", "J6.3", "GPS1.RX", "YE", LEAD, to="7-sensors")
-W(D, "GPS_TXD", "J6.4", "GPS1.TX", "GN", LEAD, to="7-sensors")
+W(D, "+5V", "J6.1", "GPS1.VCC", "RD", LEAD, to="8-radio")
+W(D, "GND", "J6.2", "GPS1.GND", "BK", LEAD, to="8-radio")
+W(D, "GPS_RXD", "J6.3", "GPS1.RX", "YE", LEAD, to="8-radio")
+W(D, "GPS_TXD", "J6.4", "GPS1.TX", "GN", LEAD, to="8-radio")
 
 # ---- 6 radio -----------------------------------------------------------------
 D = "b-radio"
@@ -674,8 +683,8 @@ DIAGRAMS = {
     "5a-link-cape-end": "5a  Driver links, cape end: J2 / J3 to RJ45-TERM RJ1 / RJ3 (NOT ETHERNET). RJ1-RJ2 and RJ3-RJ4: straight Cat5e patch cable",
     "5b-link-driver-end": "5b  Driver links, driver end: RJ45-TERM RJ2 / RJ4 to the BTS7960 headers (NOT ETHERNET)",
     "6-brakes": "6  Brakes: 24 V brake supply, logic board J4, brake coils",
-    "7-sensors": "7  Sensors: IMU sockets J8 / J9 and GPS connector J6",
-    "8-radio": "8  Radio: ExpressLRS receiver on J7",
+    "7-sensors": "7  Sensors: IMU sockets J8 / J9 + J13, compass connector J10",
+    "8-radio": "8  GPS on J6 and ExpressLRS receiver on J7",
     "9-vision-network": "9  Vision and network: 12 V distribution, 4 cameras, Ethernet switch",
     "10-camera-imu": "10  Front camera IMU harnesses: cape J11 / J12 to the IMU carriers CJ1 / CJ2, 0.7 m Cat5e, star from the cape (NOT Ethernet; no pull-down on SCLK = P9_22)",
 }

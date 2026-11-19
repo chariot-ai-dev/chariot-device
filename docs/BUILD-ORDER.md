@@ -15,7 +15,6 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 | M7 | Fan: voltage and 3 or 4 wires | decides its supply and whether it can be PWM-controlled | |
 | M8 | Each brake coil: resistance | gives the brake current (24 V / R), sizes F4 | |
 | M9 | Proto cape: holes between the headers (columns x rows) | the placement sketch assumes 30 x 15 | |
-| M4b | Each GY-LSM6DS3 for the cameras: CS and SDO/SA0 brought out, SDA/SCL not behind BSS138 level-shifter transistors | needed for SPI at MHz | |
 | M9b | Marking on the P-MOSFETs from the "IRF9540N" bag | IRF9540N / 9530 / 9630 are fine, IRF9610 is not | |
 | M10 | Pin-1 marks of P8 and P9 on the AI-64 against `out/cape/cape-placement.png` | orientation check before soldering | |
 

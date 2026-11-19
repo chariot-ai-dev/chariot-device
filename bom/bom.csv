@@ -20,11 +20,12 @@ qty,refs,description,example_mpn,status
 1,F7,"Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar",generic ATO,buy
 1,J10,"Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board",generic,buy
 2,J11 J12,JST-XH 8-pin header B8B-XH-A + housing + crimps (camera IMU harness),JST B8B-XH-A,buy
+1,J13,Single pin header + 3 cm lead to the breakout's INT1 pad,generic,buy
 2,J2 J3,"Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal",generic,buy
 1,J4,"PCB screw terminal 6-way, 5.08 mm (2 x 3-way)","Phoenix MKDS 1,5 or generic",buy
 2,J6 J7,JST-XH 4-pin header + housing + crimped leads,B4B-XH-A,buy
 1,J8,"Female header 1 x 8, 2.54 mm (GY-521 plugs in)",generic,buy
-1,J9,"Female header 1 x 8, 2.54 mm (GY-LSM6DS3 plugs in; check its pin order against the silk screen first)",generic,buy
+1,J9,"Female header 1 x 7, 2.54 mm (the breakout's right row VIN..SAO plugs in)",generic,buy
 1,JDC,"DC barrel plug 5.5 x 2.1 mm with pigtail, centre positive",generic,buy
 1,K1,"DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open)",TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush,buy
 11,R1 R3 R4 R24 R26 R5 R25 R27 R7 R21 R23,Resistor 10 k 1/4 W 1 %,generic,buy
@@ -55,8 +56,8 @@ qty,refs,description,example_mpn,status
 1,FAN1,60 mm case fan (ordered; voltage variant to confirm),,have
 1,GPS1,u-blox GPS module (have),,have
 1,IMU1,GY-521 MPU-6050 breakout (have),,have
-1,IMU2,"GY-LSM6DS3 breakout, used in SPI mode (have)",,have
-2,IMU3 IMU4,GY-LSM6DS3 breakout in SPI mode (have),,have
+1,IMU2,"Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)",,have
+2,IMU3 IMU4,"Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)",,have
 2,M1 M2,BTS7960 43 A H-bridge module (have),,have
 1,MAG1,Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have),,have
 2,MOT_L MOT_R,Gear motor with electromagnetic brake (have),,have

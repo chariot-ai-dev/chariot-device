@@ -204,14 +204,18 @@ The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturate
   connector J10). Only one IMU on this bus: two at 1 kHz would load it too much (opus).
   Both powered from 3.3 V so no pull-up can reach 5 V. Pull-ups: GY-521 4.7 k (some clones
   2.2 k: **VERIFY**), Adafruit 10 k: 3.2 k (or 1.8 k) in total, fine for 400 kHz.
-* IMU 2 = one of the GY-LSM6DS3 breakouts in SPI mode on McSPI6, socket J9 (wired now, the
-  driver comes later): SCL = clock (P9_22), SDA = MOSI (P9_21), SDO / SA0 = MISO (P9_18),
-  CS (P9_17), INT1 (P8_16). **VERIFY** the pin order printed on the breakout against J9.
+* IMU 2 and the two camera IMUs = the user's purple "I160 / 60S3" breakout (BMI160 or LSM6DS3,
+  WHO_AM_I decides: LSM6DS3 0x69 / LSM6DS3TR-C 0x6A at reg 0x0F, BMI160 0xD1 at reg 0x00).
+  Right row VIN 3V3 GND SCL SDA CS SAO, left row OCS INT2 INT1 SCX SDX; no level shifters,
+  10 k pull-ups. SPI wiring: SCL = clock, SDA = MOSI, SAO = MISO, CS low = SPI mode, INT1 =
+  data ready; OCS / SCX / SDX / INT2 stay open. Powered on the 3V3 pin, not VIN (bypasses the
+  breakout's regulator). Cape: J9 (1 x 7) takes the right row, J13 a 3 cm lead to INT1.
+  The 10 k pull-up on each board's SCL pin pulls SCLK = P9_22 up: that agrees with BOOTMODE1.
   P9_22 is also the BOOTMODE1 strap, pulled up on the AI-64: a pull-up on the breakout's SCL
   pad agrees with it; never fit a pull-down there. Check 2.3 in BRINGUP (boot with it plugged).
 * Mount both IMUs rigidly on the cape (sockets J8 / J9), the cape near the chair's centre.
   Compass on a 20 to 30 cm lead, away from motors, battery cables and the contactor.
-* Front camera IMUs (one GY-LSM6DS3 per front camera, SPI mode), read by the R5F on SPI6 and
+* Front camera IMUs (one I160/60S3 breakout per front camera, SPI mode), read by the R5F on SPI6 and
   forwarded to Linux over RPMsg with global-time-counter stamps (firmware: opus). CS: left
   P9_23 (SPI6_CS1), right P8_21 (SPI6_CS3 or GPIO CS); INT1: left P9_11, right P9_13.
   Harness (sheet 10): one 0.7 m Cat5e per camera, star from the cape connectors J11 / J12

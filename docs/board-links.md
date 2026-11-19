@@ -182,13 +182,13 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 4 | AI64.P9_20 (I2C_SDA) | J8.4 (SDA) | I2C_SDA | GN | on-board |  |
 | 5 | BB.GND (GND rail) | J8.7 (AD0) | GND | BK | on-board | AD0 low = address 0x68 |
 | 6 | AI64.P8_15 (IMU1_INT) | J8.8 (INT) | IMU1_INT | GY | on-board |  |
-| 7 | BB.3V3 (+3V3 rail) | J9.1 (VCC) | +3V3 | OG | on-board |  |
-| 8 | BB.GND (GND rail) | J9.2 (GND) | GND | BK | on-board |  |
-| 9 | AI64.P9_22 (SPI6_SCK) | J9.3 (SCL = SPC) | SPI6_SCK | YE | on-board |  |
-| 10 | AI64.P9_21 (SPI6_MOSI) | J9.4 (SDA = SDI) | SPI6_MOSI | GN | on-board |  |
-| 11 | AI64.P9_17 (IMU2_CS) | J9.5 (CS) | IMU2_CS | VT | on-board |  |
-| 12 | AI64.P9_18 (SPI6_MISO) | J9.6 (SDO / SA0) | SPI6_MISO | BU | on-board |  |
-| 13 | AI64.P8_16 (IMU2_INT) | J9.7 (INT1) | IMU2_INT | GY | on-board |  |
+| 7 | BB.3V3 (+3V3 rail) | J9.2 (3V3) | +3V3 | OG | on-board | 3V3 pin, not VIN: bypasses the breakout's regulator |
+| 8 | BB.GND (GND rail) | J9.3 (GND) | GND | BK | on-board |  |
+| 9 | AI64.P9_22 (SPI6_SCK) | J9.4 (SCL = SPC) | SPI6_SCK | YE | on-board |  |
+| 10 | AI64.P9_21 (SPI6_MOSI) | J9.5 (SDA = SDI) | SPI6_MOSI | GN | on-board |  |
+| 11 | AI64.P9_17 (IMU2_CS) | J9.6 (CS) | IMU2_CS | VT | on-board |  |
+| 12 | AI64.P9_18 (SPI6_MISO) | J9.7 (SAO = SDO) | SPI6_MISO | BU | on-board |  |
+| 13 | AI64.P8_16 (IMU2_INT) | J13.1 (INT1) | IMU2_INT | GY | on-board |  |
 | 14 | AI64.P9_22 (SPI6_SCK) | R40.1 | SPI6_SCK | YE | on-board | star split: one resistor per branch |
 | 15 | R40.2 | J11.1 (SCLK) | CAML_SCK | YE | joint |  |
 | 16 | AI64.P9_21 (SPI6_MOSI) | R41.1 | SPI6_MOSI | GN | on-board |  |
@@ -237,31 +237,31 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 
 | # | From | To | Net | Colour | How | Note |
 |---|---|---|---|---|---|---|
-| 1 | CJ1.1 (SCLK) | IMU3.3 (SCL = SPC) | CAML_SCK | YE | 0.25 mm2 |  |
-| 2 | CJ1.4 (MOSI) | IMU3.4 (SDA = SDI) | CAML_MOSI | GN | 0.25 mm2 |  |
-| 3 | CJ1.7 (CS#) | IMU3.5 (CS) | CAML_CS | VT | 0.25 mm2 | CS low = SPI mode |
+| 1 | CJ1.1 (SCLK) | IMU3.4 (SCL = SPC) | CAML_SCK | YE | 0.25 mm2 |  |
+| 2 | CJ1.4 (MOSI) | IMU3.5 (SDA = SDI) | CAML_MOSI | GN | 0.25 mm2 |  |
+| 3 | CJ1.7 (CS#) | IMU3.6 (CS) | CAML_CS | VT | 0.25 mm2 | CS low = SPI mode |
 | 4 | CJ1.3 (MISO) | R46.2 | SPI6_MISO | BU | 0.25 mm2 |  |
-| 5 | R46.1 | IMU3.6 (SDO / SA0) | CAML_MISO_IMU | BU | joint |  |
+| 5 | R46.1 | IMU3.7 (SAO = SDO) | CAML_MISO_IMU | BU | joint |  |
 | 6 | CJ1.8 (INT1) | R47.2 | CAMIMU_L_INT | GY | 0.25 mm2 |  |
-| 7 | R47.1 | IMU3.7 (INT1) | CAML_INT_IMU | GY | joint |  |
-| 8 | CJ1.5 (3V3) | IMU3.1 (VCC) | +3V3 | OG | 0.25 mm2 |  |
-| 9 | CJ1.2 (GND) | IMU3.2 (GND) | GND | BK | 0.25 mm2 |  |
-| 10 | CJ1.6 (GND) | IMU3.2 (GND) | GND | BK | 0.25 mm2 |  |
-| 11 | IMU3.1 (VCC) | C30.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
-| 12 | IMU3.2 (GND) | C30.2 | GND | BK | joint |  |
-| 13 | IMU3.1 (VCC) | C31.1 | +3V3 | OG | joint |  |
-| 14 | IMU3.2 (GND) | C31.2 | GND | BK | joint |  |
-| 15 | CJ2.1 (SCLK) | IMU4.3 (SCL = SPC) | CAMR_SCK | YE | 0.25 mm2 |  |
-| 16 | CJ2.4 (MOSI) | IMU4.4 (SDA = SDI) | CAMR_MOSI | GN | 0.25 mm2 |  |
-| 17 | CJ2.7 (CS#) | IMU4.5 (CS) | CAMR_CS | VT | 0.25 mm2 | CS low = SPI mode |
+| 7 | R47.1 | IMU3.10 (INT1) | CAML_INT_IMU | GY | joint |  |
+| 8 | CJ1.5 (3V3) | IMU3.2 (3V3) | +3V3 | OG | 0.25 mm2 | 3V3 pin, not VIN |
+| 9 | CJ1.2 (GND) | IMU3.3 (GND) | GND | BK | 0.25 mm2 |  |
+| 10 | CJ1.6 (GND) | IMU3.3 (GND) | GND | BK | 0.25 mm2 |  |
+| 11 | IMU3.2 (3V3) | C30.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
+| 12 | IMU3.3 (GND) | C30.2 | GND | BK | joint |  |
+| 13 | IMU3.2 (3V3) | C31.1 | +3V3 | OG | joint |  |
+| 14 | IMU3.3 (GND) | C31.2 | GND | BK | joint |  |
+| 15 | CJ2.1 (SCLK) | IMU4.4 (SCL = SPC) | CAMR_SCK | YE | 0.25 mm2 |  |
+| 16 | CJ2.4 (MOSI) | IMU4.5 (SDA = SDI) | CAMR_MOSI | GN | 0.25 mm2 |  |
+| 17 | CJ2.7 (CS#) | IMU4.6 (CS) | CAMR_CS | VT | 0.25 mm2 | CS low = SPI mode |
 | 18 | CJ2.3 (MISO) | R48.2 | SPI6_MISO | BU | 0.25 mm2 |  |
-| 19 | R48.1 | IMU4.6 (SDO / SA0) | CAMR_MISO_IMU | BU | joint |  |
+| 19 | R48.1 | IMU4.7 (SAO = SDO) | CAMR_MISO_IMU | BU | joint |  |
 | 20 | CJ2.8 (INT1) | R49.2 | CAMIMU_R_INT | GY | 0.25 mm2 |  |
-| 21 | R49.1 | IMU4.7 (INT1) | CAMR_INT_IMU | GY | joint |  |
-| 22 | CJ2.5 (3V3) | IMU4.1 (VCC) | +3V3 | OG | 0.25 mm2 |  |
-| 23 | CJ2.2 (GND) | IMU4.2 (GND) | GND | BK | 0.25 mm2 |  |
-| 24 | CJ2.6 (GND) | IMU4.2 (GND) | GND | BK | 0.25 mm2 |  |
-| 25 | IMU4.1 (VCC) | C32.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
-| 26 | IMU4.2 (GND) | C32.2 | GND | BK | joint |  |
-| 27 | IMU4.1 (VCC) | C33.1 | +3V3 | OG | joint |  |
-| 28 | IMU4.2 (GND) | C33.2 | GND | BK | joint |  |
+| 21 | R49.1 | IMU4.10 (INT1) | CAMR_INT_IMU | GY | joint |  |
+| 22 | CJ2.5 (3V3) | IMU4.2 (3V3) | +3V3 | OG | 0.25 mm2 | 3V3 pin, not VIN |
+| 23 | CJ2.2 (GND) | IMU4.3 (GND) | GND | BK | 0.25 mm2 |  |
+| 24 | CJ2.6 (GND) | IMU4.3 (GND) | GND | BK | 0.25 mm2 |  |
+| 25 | IMU4.2 (3V3) | C32.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
+| 26 | IMU4.3 (GND) | C32.2 | GND | BK | joint |  |
+| 27 | IMU4.2 (3V3) | C33.1 | +3V3 | OG | joint |  |
+| 28 | IMU4.3 (GND) | C33.2 | GND | BK | joint |  |

@@ -59,7 +59,7 @@ pack is 29.2 V. So, for every stage with motors:
 | 2.5 | Halt the R5F core (remoteproc stop) while PWM is at 50 % | all outputs 0 V within about 10 ms |
 | 2.6 | I2C scan | 0x68, 0x1C, 0x6A; SDA / SCL idle 3.0 to 3.3 V |
 | 2.6b | IMU 2 in J9 and both camera IMU harnesses (J11, J12) plugged: P9_22 to GND with the AI-64 off, then boot | not pulled low (> 4 k to GND); boots normally (BOOTMODE1) |
-| 2.6c | Zephyr self-test (opus): WHO_AM_I of the three SPI6 IMUs (CS0, CS1, CS3), INT1 edges on P8_16, P9_11, P9_13 | 0x69 from each LSM6DS3; INT1 toggles at the set ODR; stamped samples arrive on Linux over RPMsg |
+| 2.6c | Zephyr self-test (opus): WHO_AM_I of the three SPI6 IMUs (CS0, CS1, CS3), INT1 edges on P8_16, P9_11, P9_13 | per board: 0x69 / 0x6A at reg 0x0F (LSM6DS3 / -TR-C) or 0xD1 at reg 0x00 (BMI160); INT1 toggles at the set ODR; stamped samples arrive on Linux over RPMsg |
 | 2.7 | GPS and ELRS connected | NMEA / UBX on uart6, MAVLink at 460800 on uart8 |
 | 2.8 | ADC: read all five channels with the inputs open, then 1.0 V on each header pin | 0, then about 0.5 V at the ball (the board halves it) |
 

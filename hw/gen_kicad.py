@@ -52,7 +52,7 @@ SHEETS = [
      ["R10A", "R10B", "C10", "D10", "R11A", "R11B", "C11", "D11", "R12A", "R12B", "C12",
       "D12", "R13A", "R13B", "C13", "D13", "R20", "R21", "C20", "R22", "R23", "C21"]),
     ("sensors-radio", "Logic board connectors: IMUs, compass, GPS, ExpressLRS",
-     ["J8", "IMU1", "J9", "IMU2", "J10", "MAG1", "J6", "R30", "R31", "GPS1", "J7", "R32",
+     ["J8", "IMU1", "J9", "J13", "IMU2", "J10", "MAG1", "J6", "R30", "R31", "GPS1", "J7", "R32",
       "R33", "RX1"]),
     ("camera-imu", "Front camera IMUs on SPI6: J11 / J12, harness, carriers",
      ["R40", "R41", "R42", "J11", "R43", "R44", "R45", "J12", "CJ1", "R46", "R47", "C30", "C31",
