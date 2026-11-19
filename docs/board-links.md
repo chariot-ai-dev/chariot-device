@@ -184,21 +184,43 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 6 | AI64.P8_15 (IMU1_INT) | J8.8 (INT) | IMU1_INT | GY | on-board |  |
 | 7 | BB.3V3 (+3V3 rail) | J9.1 (VCC) | +3V3 | OG | on-board |  |
 | 8 | BB.GND (GND rail) | J9.2 (GND) | GND | BK | on-board |  |
-| 9 | AI64.P9_22 (IMU2_SCK) | J9.3 (SCL = SPC) | IMU2_SCK | YE | on-board |  |
-| 10 | AI64.P9_21 (IMU2_MOSI) | J9.4 (SDA = SDI) | IMU2_MOSI | GN | on-board |  |
+| 9 | AI64.P9_22 (SPI6_SCK) | J9.3 (SCL = SPC) | SPI6_SCK | YE | on-board |  |
+| 10 | AI64.P9_21 (SPI6_MOSI) | J9.4 (SDA = SDI) | SPI6_MOSI | GN | on-board |  |
 | 11 | AI64.P9_17 (IMU2_CS) | J9.5 (CS) | IMU2_CS | VT | on-board |  |
-| 12 | AI64.P9_18 (IMU2_MISO) | J9.6 (SDO / SA0) | IMU2_MISO | BU | on-board |  |
+| 12 | AI64.P9_18 (SPI6_MISO) | J9.6 (SDO / SA0) | SPI6_MISO | BU | on-board |  |
 | 13 | AI64.P8_16 (IMU2_INT) | J9.7 (INT1) | IMU2_INT | GY | on-board |  |
-| 14 | BB.3V3 (+3V3 rail) | J10.1 (3V3) | +3V3 | OG | on-board |  |
-| 15 | BB.GND (GND rail) | J10.2 (GND) | GND | BK | on-board |  |
-| 16 | AI64.P9_19 (I2C_SCL) | J10.3 (SCL) | I2C_SCL | YE | on-board |  |
-| 17 | AI64.P9_20 (I2C_SDA) | J10.4 (SDA) | I2C_SDA | GN | on-board |  |
-| 18 | BB.5V (+5V rail (SYS_5V)) | J6.1 (5V) | +5V | RD | on-board |  |
-| 19 | BB.GND (GND rail) | J6.2 (GND) | GND | BK | on-board |  |
-| 20 | AI64.P9_16 (GPS_TX) | R31.1 | GPS_TX | YE | on-board |  |
-| 21 | R31.2 | J6.3 (to GPS RX) | GPS_RXD | YE | on-board |  |
-| 22 | J6.4 (from GPS TX) | R30.1 | GPS_TXD | GN | on-board |  |
-| 23 | R30.2 | AI64.P9_14 (GPS_RX) | GPS_RX | GN | on-board |  |
+| 14 | AI64.P9_22 (SPI6_SCK) | R40.1 | SPI6_SCK | YE | on-board | star split: one resistor per branch |
+| 15 | R40.2 | J11.1 (SCLK) | CAML_SCK | YE | joint |  |
+| 16 | AI64.P9_21 (SPI6_MOSI) | R41.1 | SPI6_MOSI | GN | on-board |  |
+| 17 | R41.2 | J11.4 (MOSI) | CAML_MOSI | GN | joint |  |
+| 18 | AI64.P9_23 (CAMIMU_L_CS) | R42.1 | CAMIMU_L_CS | VT | on-board |  |
+| 19 | R42.2 | J11.7 (CS#) | CAML_CS | VT | joint |  |
+| 20 | AI64.P9_18 (SPI6_MISO) | J11.3 (MISO) | SPI6_MISO | BU | on-board | no resistor here: MISO's resistor sits at the IMU |
+| 21 | AI64.P9_11 (CAMIMU_L_INT) | J11.8 (INT1) | CAMIMU_L_INT | GY | on-board |  |
+| 22 | BB.3V3 (+3V3 rail) | J11.5 (3V3) | +3V3 | OG | on-board |  |
+| 23 | BB.GND (GND rail) | J11.2 (GND) | GND | BK | on-board |  |
+| 24 | BB.GND (GND rail) | J11.6 (GND) | GND | BK | on-board |  |
+| 25 | AI64.P9_22 (SPI6_SCK) | R43.1 | SPI6_SCK | YE | on-board | star split: one resistor per branch |
+| 26 | R43.2 | J12.1 (SCLK) | CAMR_SCK | YE | joint |  |
+| 27 | AI64.P9_21 (SPI6_MOSI) | R44.1 | SPI6_MOSI | GN | on-board |  |
+| 28 | R44.2 | J12.4 (MOSI) | CAMR_MOSI | GN | joint |  |
+| 29 | AI64.P8_21 (CAMIMU_R_CS) | R45.1 | CAMIMU_R_CS | VT | on-board |  |
+| 30 | R45.2 | J12.7 (CS#) | CAMR_CS | VT | joint |  |
+| 31 | AI64.P9_18 (SPI6_MISO) | J12.3 (MISO) | SPI6_MISO | BU | on-board | no resistor here: MISO's resistor sits at the IMU |
+| 32 | AI64.P9_13 (CAMIMU_R_INT) | J12.8 (INT1) | CAMIMU_R_INT | GY | on-board |  |
+| 33 | BB.3V3 (+3V3 rail) | J12.5 (3V3) | +3V3 | OG | on-board |  |
+| 34 | BB.GND (GND rail) | J12.2 (GND) | GND | BK | on-board |  |
+| 35 | BB.GND (GND rail) | J12.6 (GND) | GND | BK | on-board |  |
+| 36 | BB.3V3 (+3V3 rail) | J10.1 (3V3) | +3V3 | OG | on-board |  |
+| 37 | BB.GND (GND rail) | J10.2 (GND) | GND | BK | on-board |  |
+| 38 | AI64.P9_19 (I2C_SCL) | J10.3 (SCL) | I2C_SCL | YE | on-board |  |
+| 39 | AI64.P9_20 (I2C_SDA) | J10.4 (SDA) | I2C_SDA | GN | on-board |  |
+| 40 | BB.5V (+5V rail (SYS_5V)) | J6.1 (5V) | +5V | RD | on-board |  |
+| 41 | BB.GND (GND rail) | J6.2 (GND) | GND | BK | on-board |  |
+| 42 | AI64.P9_16 (GPS_TX) | R31.1 | GPS_TX | YE | on-board |  |
+| 43 | R31.2 | J6.3 (to GPS RX) | GPS_RXD | YE | on-board |  |
+| 44 | J6.4 (from GPS TX) | R30.1 | GPS_TXD | GN | on-board |  |
+| 45 | R30.2 | AI64.P9_14 (GPS_RX) | GPS_RX | GN | on-board |  |
 
 ## ExpressLRS connector
 
@@ -210,3 +232,36 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 4 | R33.2 | J7.3 (to RX1 RX) | ELRS_RXD | YE | on-board |  |
 | 5 | J7.4 (from RX1 TX) | R32.1 | ELRS_TXD | GN | on-board |  |
 | 6 | R32.2 | AI64.P8_28 (ELRS_RX) | ELRS_RX | GN | on-board |  |
+
+## Camera IMU carriers (one small proto board per front camera)
+
+| # | From | To | Net | Colour | How | Note |
+|---|---|---|---|---|---|---|
+| 1 | CJ1.1 (SCLK) | IMU3.3 (SCL = SPC) | CAML_SCK | YE | 0.25 mm2 |  |
+| 2 | CJ1.4 (MOSI) | IMU3.4 (SDA = SDI) | CAML_MOSI | GN | 0.25 mm2 |  |
+| 3 | CJ1.7 (CS#) | IMU3.5 (CS) | CAML_CS | VT | 0.25 mm2 | CS low = SPI mode |
+| 4 | CJ1.3 (MISO) | R46.2 | SPI6_MISO | BU | 0.25 mm2 |  |
+| 5 | R46.1 | IMU3.6 (SDO / SA0) | CAML_MISO_IMU | BU | joint |  |
+| 6 | CJ1.8 (INT1) | R47.2 | CAMIMU_L_INT | GY | 0.25 mm2 |  |
+| 7 | R47.1 | IMU3.7 (INT1) | CAML_INT_IMU | GY | joint |  |
+| 8 | CJ1.5 (3V3) | IMU3.1 (VCC) | +3V3 | OG | 0.25 mm2 |  |
+| 9 | CJ1.2 (GND) | IMU3.2 (GND) | GND | BK | 0.25 mm2 |  |
+| 10 | CJ1.6 (GND) | IMU3.2 (GND) | GND | BK | 0.25 mm2 |  |
+| 11 | IMU3.1 (VCC) | C30.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
+| 12 | IMU3.2 (GND) | C30.2 | GND | BK | joint |  |
+| 13 | IMU3.1 (VCC) | C31.1 | +3V3 | OG | joint |  |
+| 14 | IMU3.2 (GND) | C31.2 | GND | BK | joint |  |
+| 15 | CJ2.1 (SCLK) | IMU4.3 (SCL = SPC) | CAMR_SCK | YE | 0.25 mm2 |  |
+| 16 | CJ2.4 (MOSI) | IMU4.4 (SDA = SDI) | CAMR_MOSI | GN | 0.25 mm2 |  |
+| 17 | CJ2.7 (CS#) | IMU4.5 (CS) | CAMR_CS | VT | 0.25 mm2 | CS low = SPI mode |
+| 18 | CJ2.3 (MISO) | R48.2 | SPI6_MISO | BU | 0.25 mm2 |  |
+| 19 | R48.1 | IMU4.6 (SDO / SA0) | CAMR_MISO_IMU | BU | joint |  |
+| 20 | CJ2.8 (INT1) | R49.2 | CAMIMU_R_INT | GY | 0.25 mm2 |  |
+| 21 | R49.1 | IMU4.7 (INT1) | CAMR_INT_IMU | GY | joint |  |
+| 22 | CJ2.5 (3V3) | IMU4.1 (VCC) | +3V3 | OG | 0.25 mm2 |  |
+| 23 | CJ2.2 (GND) | IMU4.2 (GND) | GND | BK | 0.25 mm2 |  |
+| 24 | CJ2.6 (GND) | IMU4.2 (GND) | GND | BK | 0.25 mm2 |  |
+| 25 | IMU4.1 (VCC) | C32.1 | +3V3 | OG | joint | 10 uF + 100 nF right at the IMU pins |
+| 26 | IMU4.2 (GND) | C32.2 | GND | BK | joint |  |
+| 27 | IMU4.1 (VCC) | C33.1 | +3V3 | OG | joint |  |
+| 28 | IMU4.2 (GND) | C33.2 | GND | BK | joint |  |

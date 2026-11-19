@@ -19,6 +19,7 @@ PWR = "4 mm2"       # AWG 12: one motor branch (15 A continuous, 22 A peak)
 AUX = "0.75 mm2"    # AWG 18: fused auxiliary branches (<= 3 A)
 LEAD = "0.25 mm2"   # AWG 24: signal leads to modules
 ETHC = "ethernet"   # camera pigtail / Cat5e patch cable, 100BASE-TX
+CATH = "cat5e harness"  # Cat5e cable, 0.7 m, JST-XH at both ends: camera IMU SPI, NOT Ethernet
 PLUG = "plug-in"    # module plugged straight into its socket
 RIB = "ribbon"      # (no longer used)
 CAT = "cat5e"       # Cat5e patch cable between two RJ45-TERM boards: driver link, NOT Ethernet
@@ -318,6 +319,32 @@ part("RX1", "ExpressLRS receiver (MAVLink, 460800 baud)",
      [("5V", "5V"), ("GND", "GND"), ("TX", "TX"), ("RX", "RX")],
      kind="uartmod", buy=False, where="vehicle", desc="ExpressLRS receiver (have)")
 
+# camera IMUs: one GY-LSM6DS3 per front camera on SPI6, star harness from the cape
+_cj = [(1, "SCLK"), (2, "GND"), (3, "MISO"), (4, "MOSI"), (5, "3V3"), (6, "GND"), (7, "CS#"), (8, "INT1")]
+for jc, side in (("J11", "LEFT"), ("J12", "RIGHT")):
+    part(jc, f"Cape connector, {side} camera IMU, JST-XH 8 (NOT Ethernet)", _cj, kind="conn",
+         where="cape", desc="JST-XH 8-pin header B8B-XH-A + housing + crimps (camera IMU harness)",
+         mpn="JST B8B-XH-A")
+for cj, imu, side, rr in (("CJ1", "IMU3", "LEFT", ("R46", "R47", "C30", "C31")),
+                          ("CJ2", "IMU4", "RIGHT", ("R48", "R49", "C32", "C33"))):
+    part(cj, f"{side} camera IMU carrier: JST-XH 8 socket", _cj, kind="conn", where="vehicle",
+         desc="JST-XH 8-pin header + small proto board carrying the IMU breakout, R and C "
+              "(on plastic standoffs on the camera bracket)", mpn="JST B8B-XH-A + proto board")
+    part(imu, f"{side} front camera IMU: GY-LSM6DS3 in SPI mode", _ls, kind="imu", where="vehicle",
+         buy=False, desc="GY-LSM6DS3 breakout in SPI mode (have)")
+    two(rr[0], f"{side} camera IMU MISO series (source end)", "47 R", kind="r", where="vehicle",
+        desc="Resistor 47 R 1/4 W", mpn="generic")
+    two(rr[1], f"{side} camera IMU INT1 series (source end)", "47 R", kind="r", where="vehicle",
+        desc="Resistor 47 R 1/4 W", mpn="generic")
+    two(rr[2], f"{side} camera IMU bulk decoupling", "10 uF", kind="c", where="vehicle",
+        desc="Ceramic capacitor 10 uF 16 V X5R/X7R", mpn="generic")
+    two(rr[3], f"{side} camera IMU decoupling", "100 nF", kind="c", where="vehicle",
+        desc="Ceramic capacitor 100 nF 50 V X7R", mpn="generic X7R")
+for r, what in (("R40", "LEFT SCLK"), ("R41", "LEFT MOSI"), ("R42", "LEFT CS"),
+                ("R43", "RIGHT SCLK"), ("R44", "RIGHT MOSI"), ("R45", "RIGHT CS")):
+    two(r, f"Camera IMU {what} series, at the star split", "47 R", kind="r",
+        where="cape", desc="Resistor 47 R 1/4 W", mpn="generic")
+
 # ----------------------------------------------------------------------------
 # wires
 
@@ -551,10 +578,10 @@ W(D, "GND", "AI64.P9_34", "BB.GND", "BK", BRD, "ADC ground reference, lands next
 # ---- 5 sensors ---------------------------------------------------------------
 D = "b-sensors"
 _i1 = ["+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None, "GND", "IMU1_INT"]
-_i2 = ["+3V3", "GND", "IMU2_SCK", "IMU2_MOSI", "IMU2_CS", "IMU2_MISO", "IMU2_INT", None]
+_i2 = ["+3V3", "GND", "SPI6_SCK", "SPI6_MOSI", "IMU2_CS", "SPI6_MISO", "IMU2_INT", None]
 _src = {"+3V3": "BB.3V3", "GND": "BB.GND"}
-_colr = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN", "IMU2_SCK": "YE",
-         "IMU2_MOSI": "GN", "IMU2_MISO": "BU", "IMU2_CS": "VT"}
+_colr = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN", "SPI6_SCK": "YE",
+         "SPI6_MOSI": "GN", "SPI6_MISO": "BU", "IMU2_CS": "VT"}
 for imu, j, nets_ in (("IMU1", "J8", _i1), ("IMU2", "J9", _i2)):
     for k in range(8):
         n_ = nets_[k]
@@ -563,6 +590,49 @@ for imu, j, nets_ in (("IMU1", "J8", _i1), ("IMU2", "J9", _i2)):
         note_ = "AD0 low = address 0x68" if (imu == "IMU1" and k == 6) else ""
         W(D, n_, _src.get(n_) or ai(n_), f"{j}.{k+1}", _colr.get(n_, "GY"), BRD, note_)
         W(D, n_, f"{j}.{k+1}", f"{imu}.{k+1}", _colr.get(n_, "GY"), PLUG, to="7-sensors")
+# camera IMU harnesses: star from the cape, 47 R at the source end of every line
+_t568 = {1: "WHOG", 2: "OG", 3: "WHGN", 4: "BU", 5: "WHBU", 6: "GN", 7: "WHBN", 8: "BN"}
+for jc, cj, imu, side, (rs_, rm_, rc_), (rmi, rin, cb, cd), cs, irq in (
+        ("J11", "CJ1", "IMU3", "L", ("R40", "R41", "R42"), ("R46", "R47", "C30", "C31"),
+         "CAMIMU_L_CS", "CAMIMU_L_INT"),
+        ("J12", "CJ2", "IMU4", "R", ("R43", "R44", "R45"), ("R48", "R49", "C32", "C33"),
+         "CAMIMU_R_CS", "CAMIMU_R_INT")):
+    C = "10-camera-imu"
+    pre = f"CAM{side}"
+    # cape side
+    W(D, "SPI6_SCK", ai("SPI6_SCK"), f"{rs_}.1", "YE", BRD, "star split: one resistor per branch")
+    W(D, f"{pre}_SCK", f"{rs_}.2", f"{jc}.1", "YE", JOIN)
+    W(D, "SPI6_MOSI", ai("SPI6_MOSI"), f"{rm_}.1", "GN")
+    W(D, f"{pre}_MOSI", f"{rm_}.2", f"{jc}.4", "GN", JOIN)
+    W(D, cs, ai(cs), f"{rc_}.1", "VT")
+    W(D, f"{pre}_CS", f"{rc_}.2", f"{jc}.7", "VT", JOIN)
+    W(D, "SPI6_MISO", ai("SPI6_MISO"), f"{jc}.3", "BU", BRD, "no resistor here: MISO's resistor sits at the IMU")
+    W(D, irq, ai(irq), f"{jc}.8", "GY")
+    W(D, "+3V3", "BB.3V3", f"{jc}.5", "OG")
+    W(D, "GND", "BB.GND", f"{jc}.2", "BK")
+    W(D, "GND", "BB.GND", f"{jc}.6", "BK")
+    # harness, 0.7 m Cat5e, pin k = conductor k (T568B colours)
+    netk = {1: f"{pre}_SCK", 2: "GND", 3: "SPI6_MISO", 4: f"{pre}_MOSI", 5: "+3V3", 6: "GND",
+            7: f"{pre}_CS", 8: irq}
+    for k in range(1, 9):
+        W(C, netk[k], f"{jc}.{k}", f"{cj}.{k}", _t568[k], CATH,
+          "0.7 m, pairs 1-2 SCLK/GND, 3-6 MISO/GND, 4-5 MOSI/3V3, 7-8 CS/INT1" if k == 1 else "")
+    # camera end (IMU carrier): a small proto board, see board-links.md and the KiCad sheet
+    C = "b-camera-imu-carrier"
+    W(C, f"{pre}_SCK", f"{cj}.1", f"{imu}.3", "YE", LEAD)
+    W(C, f"{pre}_MOSI", f"{cj}.4", f"{imu}.4", "GN", LEAD)
+    W(C, f"{pre}_CS", f"{cj}.7", f"{imu}.5", "VT", LEAD, "CS low = SPI mode")
+    W(C, "SPI6_MISO", f"{cj}.3", f"{rmi}.2", "BU", LEAD)
+    W(C, f"{pre}_MISO_IMU", f"{rmi}.1", f"{imu}.6", "BU", JOIN)
+    W(C, irq, f"{cj}.8", f"{rin}.2", "GY", LEAD)
+    W(C, f"{pre}_INT_IMU", f"{rin}.1", f"{imu}.7", "GY", JOIN)
+    W(C, "+3V3", f"{cj}.5", f"{imu}.1", "OG", LEAD)
+    W(C, "GND", f"{cj}.2", f"{imu}.2", "BK", LEAD)
+    W(C, "GND", f"{cj}.6", f"{imu}.2", "BK", LEAD)
+    W(C, "+3V3", f"{imu}.1", f"{cb}.1", "OG", JOIN, "10 uF + 100 nF right at the IMU pins")
+    W(C, "GND", f"{imu}.2", f"{cb}.2", "BK", JOIN)
+    W(C, "+3V3", f"{imu}.1", f"{cd}.1", "OG", JOIN)
+    W(C, "GND", f"{imu}.2", f"{cd}.2", "BK", JOIN)
 W(D, "+3V3", "BB.3V3", "J10.1", "OG")
 W(D, "GND", "BB.GND", "J10.2", "BK")
 W(D, "I2C_SCL", ai("I2C_SCL"), "J10.3", "YE")
@@ -607,6 +677,7 @@ DIAGRAMS = {
     "7-sensors": "7  Sensors: IMU sockets J8 / J9 and GPS connector J6",
     "8-radio": "8  Radio: ExpressLRS receiver on J7",
     "9-vision-network": "9  Vision and network: 12 V distribution, 4 cameras, Ethernet switch",
+    "10-camera-imu": "10  Front camera IMU harnesses: cape J11 / J12 to the IMU carriers CJ1 / CJ2, 0.7 m Cat5e, star from the cape (NOT Ethernet; no pull-down on SCLK = P9_22)",
 }
 # on-board function groups (schematic sheets, cape placement, link tables)
 BOARD_GROUPS = {
@@ -615,6 +686,7 @@ BOARD_GROUPS = {
     "b-sense": "Current and battery voltage sense",
     "b-sensors": "IMU sockets and GPS connector",
     "b-radio": "ExpressLRS connector",
+    "b-camera-imu-carrier": "Camera IMU carriers (one small proto board per front camera)",
 }
 
 

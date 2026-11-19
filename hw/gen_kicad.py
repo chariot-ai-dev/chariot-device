@@ -54,6 +54,9 @@ SHEETS = [
     ("sensors-radio", "Logic board connectors: IMUs, compass, GPS, ExpressLRS",
      ["J8", "IMU1", "J9", "IMU2", "J10", "MAG1", "J6", "R30", "R31", "GPS1", "J7", "R32",
       "R33", "RX1"]),
+    ("camera-imu", "Front camera IMUs on SPI6: J11 / J12, harness, carriers",
+     ["R40", "R41", "R42", "J11", "R43", "R44", "R45", "J12", "CJ1", "R46", "R47", "C30", "C31",
+      "IMU3", "CJ2", "R48", "R49", "C32", "C33", "IMU4"]),
     ("vision", "Vision and network: cameras, Ethernet switch, fan",
      ["CAM1", "CAM2", "CAM3", "CAM4", "SW1", "FAN1"]),
 ]
@@ -257,20 +260,22 @@ def main():
             '  (lib_symbols)',
             f'  (text "Wheelchair prototype interconnect: sheet index" (exclude_from_sim no) (at 14 20 0)'
             f' (effects (font (size 2.5 2.5) (bold yes)) (justify left bottom)) (uuid {q(uid("t", "root"))}))',
-            f'  (text {q("Nets are joined by global labels: the same label = the same net on every sheet.\\nSources: hw/pins.py + hw/design.py. Off-board wiring: out/wiring/*.pdf. Logic board build list: docs/board-links.md.")}'
-            f' (exclude_from_sim no) (at 14 172 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid {q(uid("t", "root2"))}))']
+            f'  (text "Nets are joined by global labels: the same label = the same net on every sheet."'
+            f' (exclude_from_sim no) (at 14 172 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid {q(uid("t", "root2"))}))',
+            f'  (text "Sources: hw/pins.py + hw/design.py. Off-board wiring: out/wiring/. Build list: docs/board-links.md."'
+            f' (exclude_from_sim no) (at 14 178 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid {q(uid("t", "root3"))}))']
     for i, (name, title, parts) in enumerate(SHEETS):
         text, su = sheet_text(name, title, parts, syms, nets_of, root_uuid, i + 2)
         (KDIR / f"{name}.kicad_sch").write_text(text)
-        x, y = 20 + (i % 2) * 135, 30 + (i // 2) * 34
+        x, y = 20 + (i % 2) * 135, 30 + (i // 2) * 27
         root.append(
-            f'  (sheet (at {x} {y}) (size 120 22) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+            f'  (sheet (at {x} {y}) (size 120 18) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
             f' (stroke (width 0.1524) (type solid)) (fill (color 255 255 225 1.0)) (uuid {q(su)})\n'
             f'    (property "Sheetname" {q(f"{i+2}-{name}")} (at {x} {f(y - 0.8)} 0)'
             f' (effects (font (size 1.4 1.4)) (justify left bottom)))\n'
-            f'    (property "Sheetfile" {q(name + ".kicad_sch")} (at {x} {f(y + 22.8)} 0)'
+            f'    (property "Sheetfile" {q(name + ".kicad_sch")} (at {x} {f(y + 18.8)} 0)'
             f' (effects (font (size 1.27 1.27)) (justify left top)))\n'
-            f'    (property "Description" {q(title)} (at {x + 3} {y + 12} 0)'
+            f'    (property "Description" {q(title)} (at {x + 3} {y + 10} 0)'
             f' (effects (font (size 1.5 1.5)) (justify left)))\n'
             f'    (instances (project {q(PROJECT)} (path {q("/" + root_uuid)} (page {q(i + 2)})))))')
     root.append('  (sheet_instances (path "/" (page "1")))')

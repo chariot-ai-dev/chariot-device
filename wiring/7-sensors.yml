@@ -170,10 +170,10 @@ cables:
     wirelabels:
     - +3V3
     - GND
-    - IMU2_SCK
-    - IMU2_MOSI
+    - SPI6_SCK
+    - SPI6_MOSI
     - IMU2_CS
-    - IMU2_MISO
+    - SPI6_MISO
     - IMU2_INT
     show_name: false
     show_wirecount: false

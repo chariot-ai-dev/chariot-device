@@ -211,7 +211,17 @@ The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturate
   pad agrees with it; never fit a pull-down there. Check 2.3 in BRINGUP (boot with it plugged).
 * Mount both IMUs rigidly on the cape (sockets J8 / J9), the cape near the chair's centre.
   Compass on a 20 to 30 cm lead, away from motors, battery cables and the contactor.
-* P9_23 (SPI6_CS1) stays free.
+* Front camera IMUs (one GY-LSM6DS3 per front camera, SPI mode), read by the R5F on SPI6 and
+  forwarded to Linux over RPMsg with global-time-counter stamps (firmware: opus). CS: left
+  P9_23 (SPI6_CS1), right P8_21 (SPI6_CS3 or GPIO CS); INT1: left P9_11, right P9_13.
+  Harness (sheet 10): one 0.7 m Cat5e per camera, star from the cape connectors J11 / J12
+  (JST-XH 8, NOT Ethernet), pairs 1-2 SCLK/GND, 3-6 MISO/GND, 4-5 MOSI/3V3, 7-8 CS/INT1.
+  SCLK at most 4 MHz for these two devices. 47 R at the source end of every line: R40-R45 on
+  the cape at the star split (SCLK, MOSI, CS), R46-R49 on the IMU carrier (MISO, INT1).
+  3.3 V from the cape, 10 uF + 100 nF at each IMU. Each IMU sits on a small carrier board on
+  plastic standoffs on the camera bracket, grounded only through its harness.
+  The SPI6 clock P9_22 (BOOTMODE1, pulled up on the AI-64) now reaches three IMUs: none of the
+  breakouts may pull it down (bring-up 2.6b checks it with all three plugged).
 * GPS on main_uart6, ELRS on main_uart8. Series resistors: 2.2 k in the lines into the AI-64
   (R30, R32: at most 1.5 mA into the pin if the SoC is off while the module is powered), 470 R
   in the lines out of the AI-64 (R31, R33).

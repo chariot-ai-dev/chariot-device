@@ -12,7 +12,7 @@ IMUs, GPS, ExpressLRS, four IP cameras. Subject s-8d45f1a0.
 | You want | Open |
 |---|---|
 | Which AI-64 pin does what | `docs/pin-allocation.md` |
-| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery`, `2-supply`, `3a-estop-loop`, `3b-contactor`, `4-motor-power`, `5a-link-cape-end`, `5b-link-driver-end`, `6-brakes`, `7-sensors`, `8-radio`, `9-vision-network` (`.pdf` / `.png` / `.svg`, A4 landscape) |
+| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery`, `2-supply`, `3a-estop-loop`, `3b-contactor`, `4-motor-power`, `5a-link-cape-end`, `5b-link-driver-end`, `6-brakes`, `7-sensors`, `8-radio`, `9-vision-network`, `10-camera-imu` (`.pdf` / `.png` / `.svg`, A4 landscape) |
 | The logic board (breadboard for logic tests, soldered proto cape for the prototype) | `out/kicad/wc-prototype.pdf` (schematic), `docs/board-links.md` (every link, tick list), `out/cape/cape-placement.png` + `docs/cape-placement.md` (where each part sits) |
 | Parts to buy | `bom/bom.md` / `bom/bom.csv` |
 | Net by net | `docs/netlist.md` |
@@ -45,7 +45,7 @@ IMUs, GPS, ExpressLRS, four IP cameras. Subject s-8d45f1a0.
 2. Verify on the parts: IBT-2 IS resistor (1 k or 10 k) and input pull-downs, GY-521 pull-up value,
    QIF converter isolation, Ethernet switch input range, fan variant, brake coil current,
    the 20 k of the AI-64 analog pins, the proto cape's hole grid.
-3. Second IMU: the SPI6 socket J9 is wired; the Zephyr / ArduPilot driver for it comes later (opus).
+3. SPI6 IMUs (cape J9, front camera harnesses J11 / J12): wired; firmware with opus.
 4. Linux overlay (pascal): release main_gpio2, main_i2c2, tscadc0, ehrpwm0/4/5, uart6, uart8;
    no pad pull-ups on the pins of the table.
 5. E-stop contactor and button are not bought yet: BOM gives the required ratings.

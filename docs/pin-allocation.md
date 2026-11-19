@@ -24,14 +24,18 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | IS_R_REV | **P9_36** | K27 | MCU_ADC0_AIN5 (0) | WKUP 0x144 | AH29 (0xE4) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | right L_IS through divider |
 | VBAT_SENSE | **P9_35** | K29 | MCU_ADC0_AIN6 (0) | WKUP 0x148 | AH27 (0xE0) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | battery voltage through 180 k : 10 k (29.2 V = 1.04 V at the header with the board's 20 k load) |
 | VMOT_SENSE | **P9_37** | K28 | MCU_ADC0_AIN2 (0) | WKUP 0x138 | AG28 (0xE8) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V |
+| CAMIMU_L_CS | **P9_23** | AG20 | SPI6_CS1 (4) | 0x28 |  | Zephyr R5F | out | 3.3 V | reserved | chip select of the LEFT front camera IMU (harness J11) |
+| CAMIMU_L_INT | **P9_11** | AC23 | GPIO0_1 (7) | 0x4 |  | Zephyr R5F | in | 3.3 V | reserved | INT1 (FIFO watermark / data ready) of the LEFT camera IMU; R5F stamps with the GTC |
+| CAMIMU_R_CS | **P8_21** | AF21 | SPI6_CS3 (4) | 0x7C |  | Zephyr R5F | out | 3.3 V | reserved | chip select of the RIGHT front camera IMU (harness J12); GPIO CS (mode 7, GPIO0_30) if the driver has no CS3 |
+| CAMIMU_R_INT | **P9_13** | AG22 | GPIO0_2 (7) | 0x8 |  | Zephyr R5F | in | 3.3 V | reserved | INT1 of the RIGHT camera IMU |
 | I2C_SCL | **P9_19** | W5 | I2C2_SCL (4) | 0x208 | AF29 (0x13C) | Zephyr R5F | od | 3.3 V | agreed | main_i2c2, 400 kHz: IMU 1 (MPU-6050, 0x68) + compass board (0x1C / 0x6A); open drain, pull-ups are on the breakouts; Linux keeps main_i2c2 disabled |
 | I2C_SDA | **P9_20** | W6 | I2C2_SDA (4) | 0x20C | AE25 (0x138) | Zephyr R5F | od | 3.3 V | agreed | main_i2c2 |
 | IMU1_INT | **P8_15** | AB29 | GPIO0_61 (7) | 0xF8 |  | Zephyr R5F | in | 3.3 V | agreed | INT of IMU 1 (MPU-6050 at 0x68), optional |
 | IMU2_CS | **P9_17** | AC21 | SPI6_CS0 (4) | 0x74 | AA3 (0x1D0) | Zephyr R5F | out | 3.3 V | reserved |  |
 | IMU2_INT | **P8_16** | AB28 | GPIO0_62 (7) | 0xFC |  | Zephyr R5F | in | 3.3 V | reserved | INT1 of IMU 2 (SPI IMU on J9), optional |
-| IMU2_MISO | **P9_18** | AH22 | SPI6_D1 (4) | 0xA4 | Y2 (0x1E4) | Zephyr R5F | in | 3.3 V | reserved |  |
-| IMU2_MOSI | **P9_21** | AJ22 | SPI6_D0 (4) | 0xA0 | U28 (0x16C) | Zephyr R5F | out | 3.3 V | reserved |  |
-| IMU2_SCK | **P9_22** | AC22 | SPI6_CLK (4) | 0x9C | U29 (0x170) | Zephyr R5F | out | 3.3 V | reserved | ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on this net, never a pull-down or a driver at reset |
+| SPI6_MISO | **P9_18** | AH22 | SPI6_D1 (4) | 0xA4 | Y2 (0x1E4) | Zephyr R5F | in | 3.3 V | reserved |  |
+| SPI6_MOSI | **P9_21** | AJ22 | SPI6_D0 (4) | 0xA0 | U28 (0x16C) | Zephyr R5F | out | 3.3 V | reserved |  |
+| SPI6_SCK | **P9_22** | AC22 | SPI6_CLK (4) | 0x9C | U29 (0x170) | Zephyr R5F | out | 3.3 V | reserved | shared by the 3 SPI6 IMUs (cape J9 + both camera harnesses). Ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on this net, never a pull-down or a driver at reset |
 | GPS_RX | **P9_14** | U27 | UART6_RXD (3) | 0x178 |  | Zephyr R5F | in | 3.3 V | fixed | AI-64 receives: wire to the GPS module's TX |
 | GPS_TX | **P9_16** | U24 | UART6_TXD (3) | 0x17C |  | Zephyr R5F | out | 3.3 V | fixed | AI-64 transmits: wire to the GPS module's RX |
 | ELRS_RX | **P8_28** | Y24 | UART8_RXD (14) | 0x124 |  | Zephyr R5F | in | 3.3 V | agreed | AI-64 receives: wire to the receiver's TX (MAVLink, 460800 baud) |
@@ -48,7 +52,6 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | P9_29 | V5 | BOOTMODE5 strap |
 | P8_42 | AB27 | BOOTMODE6 strap |
 | P8_11 | AB24 | BOOTMODE7 strap (also PRG0_PRU0_GPO17): the 10 k pull-down a motor input needs would change the boot mode |
-| P9_23 | AG20 | SPI6_CS1: kept free for a third SPI device |
 | P9_24 / P9_26 | Y5 / Y1 | main_uart2: reserved by the TI firmware (pascal) |
 | P9_38 | L28+AG27 | analog input AIN3 (spare): never a 3.3 V digital signal (old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE) |
 

@@ -32,7 +32,7 @@ class Pin:
     ball_off: str = ""     # second ball on the same header pin: keep disabled
     pad_off: int = -1
     domain: str = "MAIN"
-    status: str = "agreed"  # agreed = opus agreed on s-a8331e18; fixed = in the board files before; reserved = wired, driver later
+    status: str = "agreed"  # agreed = opus agreed on s-a8331e18; fixed = in the board files before; reserved = wired, firmware task with opus
 
     @property
     def num(self):
@@ -102,18 +102,29 @@ PINS = [
     Pin("IMU1_INT", "P8_15", "AB29", "GPIO0_61", 7, 0xF8, Z, "in", "3.3 V", "imu",
         "INT of IMU 1 (MPU-6050 at 0x68), optional"),
     # ---- second IMU: McSPI6, wired to socket J9, driver later (opus) ---------------
-    Pin("IMU2_SCK", "P9_22", "AC22", "SPI6_CLK", 4, 0x9C, Z, "out", "3.3 V", "imu",
-        "ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on "
-        "this net, never a pull-down or a driver at reset", ball_off="U29", pad_off=0x170,
-        status="reserved"),
-    Pin("IMU2_MOSI", "P9_21", "AJ22", "SPI6_D0", 4, 0xA0, Z, "out", "3.3 V", "imu", "",
+    Pin("SPI6_SCK", "P9_22", "AC22", "SPI6_CLK", 4, 0x9C, Z, "out", "3.3 V", "imu",
+        "shared by the 3 SPI6 IMUs (cape J9 + both camera harnesses). Ball AC22 is also BOOTMODE1 "
+        "(10 k pull-up on the AI-64): only a pull-UP may sit on this net, never a pull-down or a "
+        "driver at reset", ball_off="U29", pad_off=0x170, status="reserved"),
+    Pin("SPI6_MOSI", "P9_21", "AJ22", "SPI6_D0", 4, 0xA0, Z, "out", "3.3 V", "imu", "",
         ball_off="U28", pad_off=0x16C, status="reserved"),
-    Pin("IMU2_MISO", "P9_18", "AH22", "SPI6_D1", 4, 0xA4, Z, "in", "3.3 V", "imu", "",
+    Pin("SPI6_MISO", "P9_18", "AH22", "SPI6_D1", 4, 0xA4, Z, "in", "3.3 V", "imu", "",
         ball_off="Y2", pad_off=0x1E4, status="reserved"),
     Pin("IMU2_CS", "P9_17", "AC21", "SPI6_CS0", 4, 0x74, Z, "out", "3.3 V", "imu", "",
         ball_off="AA3", pad_off=0x1D0, status="reserved"),
     Pin("IMU2_INT", "P8_16", "AB28", "GPIO0_62", 7, 0xFC, Z, "in", "3.3 V", "imu",
         "INT1 of IMU 2 (SPI IMU on J9), optional", status="reserved"),
+    # ---- camera IMUs (front cameras), SPI6 read by the R5F, samples to Linux over RPMsg --
+    Pin("CAMIMU_L_CS", "P9_23", "AG20", "SPI6_CS1", 4, 0x28, Z, "out", "3.3 V", "imu",
+        "chip select of the LEFT front camera IMU (harness J11)", status="reserved"),
+    Pin("CAMIMU_R_CS", "P8_21", "AF21", "SPI6_CS3", 4, 0x7C, Z, "out", "3.3 V", "imu",
+        "chip select of the RIGHT front camera IMU (harness J12); GPIO CS (mode 7, GPIO0_30) "
+        "if the driver has no CS3", status="reserved"),
+    Pin("CAMIMU_L_INT", "P9_11", "AC23", "GPIO0_1", 7, 0x04, Z, "in", "3.3 V", "imu",
+        "INT1 (FIFO watermark / data ready) of the LEFT camera IMU; R5F stamps with the GTC",
+        status="reserved"),
+    Pin("CAMIMU_R_INT", "P9_13", "AG22", "GPIO0_2", 7, 0x08, Z, "in", "3.3 V", "imu",
+        "INT1 of the RIGHT camera IMU", status="reserved"),
     # ---- GPS: main_uart6 (fixed) ------------------------------------------------
     Pin("GPS_RX", "P9_14", "U27", "UART6_RXD", 3, 0x178, Z, "in", "3.3 V", "gps",
         "AI-64 receives: wire to the GPS module's TX", status="fixed"),
@@ -144,7 +155,6 @@ AVOID = [
     ("P8_42", "AB27", "BOOTMODE6 strap"),
     ("P8_11", "AB24", "BOOTMODE7 strap (also PRG0_PRU0_GPO17): the 10 k pull-down "
                       "a motor input needs would change the boot mode"),
-    ("P9_23", "AG20", "SPI6_CS1: kept free for a third SPI device"),
     ("P9_24 / P9_26", "Y5 / Y1", "main_uart2: reserved by the TI firmware (pascal)"),
     ("P9_38", "L28+AG27", "analog input AIN3 (spare): never a 3.3 V digital signal "
                           "(old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE)"),
