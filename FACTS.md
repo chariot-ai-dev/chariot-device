@@ -33,3 +33,4 @@ Software branches: perotheia/zephyr ai64, perotheia/ardupilot ai64 (hwdef/beagle
 - Camera 1 (model MCL12D2_AF, 12 V) is on the bench LAN at 10.0.0.201.
 - The purple 'I160 / 60S3' IMU breakouts are LSM6DS3 (seller listing): used on SPI6 for the cape IMU (J9) and both front camera IMUs.
 - Manual control parts (user, 2026-11-19): 2 kg load cell(s) (count to be confirmed), HX711 load-cell ADC board(s), ESP32-C3, one push button: for a fixed (isometric, force-sensing) joystick.
+- USB-C splitter GYH3916B (bus-powered, 1 x C male up, 3 x C female): bench tests only; the chair uses a powered USB 2.0 hub (to buy, fed from PS1 via F8).
