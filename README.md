@@ -4,14 +4,15 @@ Electrical interconnect of the wheelchair prototype: BeagleBone AI-64 (Zephyr / 
 R5F), two BTS7960 drivers, two 24 V motors with parking brakes, 8S LiFePO4 battery, e-stop,
 IMUs, GPS, ExpressLRS, four IP cameras. Subject s-8d45f1a0.
 
-**Read this first: `docs/DESIGN.md` (why) and `docs/BRINGUP.md` (in which order to power things).**
+**Read this first: `docs/BUILD-ORDER.md` (one page: what to measure, what to build when), then
+`docs/BRINGUP.md` (tests in order) and `docs/DESIGN.md` (why).**
 
 ## What to build from
 
 | You want | Open |
 |---|---|
 | Which AI-64 pin does what | `docs/pin-allocation.md` |
-| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery` ... `9-vision-network` (`.pdf` / `.png` / `.svg`, A4 landscape) |
+| Off-board wiring (battery, fuses, e-stop, drivers, motors, brakes, sensors, cameras) | `out/wiring/1-battery`, `2-supply`, `3a-estop-loop`, `3b-contactor`, `4-motor-power`, `5-motor-signals`, `6-brakes`, `7-sensors`, `8-radio`, `9-vision-network` (`.pdf` / `.png` / `.svg`, A4 landscape) |
 | The logic board (breadboard for logic tests, soldered proto cape for the prototype) | `out/kicad/wc-prototype.pdf` (schematic), `docs/board-links.md` (every link, tick list), `out/cape/cape-placement.png` + `docs/cape-placement.md` (where each part sits) |
 | Parts to buy | `bom/bom.md` / `bom/bom.csv` |
 | Net by net | `docs/netlist.md` |
