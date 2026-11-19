@@ -237,3 +237,38 @@ ground; at 22 A the B- lead drops some 60 mV, about 0.5 A of error. Calibrate un
 The ordered 60 mm fan's variant (5 / 12 / 24 V, 3- or 4-pin) is not known. Drawn as a 12 V fan
 on X12. A 4-pin PWM fan needs an open-drain 25 kHz drive (small N-MOSFET from a 3.3 V pin, the
 fan pulls its PWM input up itself): not designed until the variant and a spare PWM pin are fixed.
+
+## 9. The four RJ45-TERM breakouts (evaluation, not yet in the drawings)
+
+**A. Passive PoE for the cameras (12 V on the spare pairs 4-5 / 7-8): possible, not recommended now.**
+
+* Voltage drop is no issue: Cat5e is 24 AWG, 0.084 ohm/m per conductor; with two conductors per
+  polarity the loop is 0.084 ohm per metre of cable. A camera draws about 0.2 to 0.4 A at 12 V,
+  so 2 m of cable drops 0.07 V and even 5 m only 0.17 V (1.4 %). RJ45 contacts carry 1 A or more.
+* The problem is the switch end. The HORACO ports are gigabit ports: they use all four pairs
+  and their centre taps are terminated to chassis. 12 V must never reach a switch port, so each
+  cable needs a splitter at BOTH ends: 8 breakouts for 4 cameras (4 on hand), or 4 bought
+  passive-PoE injector / splitter pairs.
+* The gain is one 2-wire lead less per camera on a chair where every camera is within about
+  1 m of X12. Recommendation: keep the separate 12 V leads (sheet 9). Revisit only if the
+  cameras end up far from the electronics box.
+
+**B. Driver links (cape J2 / J3 to the BTS7960 header): recommended, and uses exactly the 4 boards.**
+
+The IBT-2 header has 8 pins and a Cat5e cable has 8 conductors. One RJ45-TERM at the cape end
+(screw terminals wired to J2 or J3) and one at the driver end (8 short leads with female
+Dupont contacts onto the IBT-2 header) per side = 4 boards, then any standard patch cable between.
+
+| Pair (T568B) | Pins | Signals | Why |
+|---|---|---|---|
+| orange | 1-2 | RPWM, R_EN | the right half-bridge's drive |
+| green | 3-6 | LPWM, L_EN | the left half-bridge's drive |
+| blue | 4-5 | VCC 5 V, GND | the supply pair, twisted together |
+| brown | 7-8 | R_IS, L_IS | the two current-sense lines, away from the PWM pairs |
+
+What it buys over the 8-way ribbon: a keyed, latching connector (the unkeyed IDC could be
+plugged turned by 180 degrees, see section 3), twisted pairs instead of flat cable next to
+the motor leads, and any cable length off the shelf. The 20 kHz PWM edges sit in different
+pairs from the IS lines, which are filtered at about 350 Hz anyway. The 10 R in each ground
+lead (R8 / R9) stays on the cape. If wanted, the drawings (sheet 5, J2 / J3, BOM) change in
+one step; the board with the jack only gets its screw terminal or soldered leads.

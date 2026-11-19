@@ -29,3 +29,5 @@ Software branches: perotheia/zephyr ai64, perotheia/ardupilot ai64 (hwdef/beagle
 - P-MOSFET TO-220 x 10, bag 'IRF9540N' (family label 9540 / 9630 / 9610 / 9530: read the marking): used as brake switches Q1 / Q2.
 - TIP42C PNP TO-220 x 10 (not used). Electrolytic 1000 uF 16 V x 8 (5 V / 12 V rails only): C5.
 - One small DC gear motor: first bench load. Breadboards: one 830-point, at least one small.
+- 4 x Gravitech RJ45-TERM breakout (RJ45 jack to 8 screw terminals + small proto area): 3 with the screw terminal fitted, 1 jack only. Evaluated in docs/DESIGN.md section 9.
+- Camera 1 (model MCL12D2_AF, 12 V) is on the bench LAN at 10.0.0.201.
