@@ -1,0 +1,627 @@
+"""Wheelchair prototype interconnect: parts + point-to-point wire list.
+
+This file is the single source of the electrical design.  From it:
+  hw/gen_wireviz.py  -> wiring/*.yml -> WireViz diagrams + BOM
+  hw/gen_kicad.py    -> kicad/wc-prototype.kicad_sch (nets = connected wires)
+  hw/gen_docs.py     -> docs/pin-allocation.md, docs/netlist.md, bom/bom.csv
+
+A wire is W(diagram, net, "PART.pin", "PART.pin", colour, gauge).
+Every wire is something the builder really places (a jumper, a cable core, or
+two parts sharing a breadboard row: gauge "row").
+"""
+from dataclasses import dataclass, field
+from pins import PINS, BY_SIGNAL
+
+# ----------------------------------------------------------------------------
+# wire classes
+TRUNK = "6 mm2"     # AWG 10: battery, main fuse, contactor (both motors: 30 A fuse)
+PWR = "4 mm2"       # AWG 12: one motor branch (15 A continuous, 22 A peak)
+AUX = "0.75 mm2"    # AWG 18: fused auxiliary branches (<= 3 A)
+LEAD = "0.25 mm2"   # AWG 24: signal leads to modules
+ETHC = "ethernet"   # camera pigtail / Cat5e patch cable, 100BASE-TX
+PLUG = "plug-in"    # module plugged straight into its socket
+RIB = "ribbon"      # AWG 28 flat cable, 8-way, IDC
+BRD = "on-board"    # cape: soldered wire link; breadboard: jumper wire
+JOIN = "joint"      # two part leads in the same solder joint / breadboard row
+
+
+@dataclass
+class Part:
+    ref: str
+    name: str                 # short type shown on diagrams
+    pins: list                # [(pin id, label)]
+    kind: str = "module"      # KiCad symbol family
+    value: str = ""
+    desc: str = ""            # BOM description
+    mpn: str = ""             # example part number
+    buy: bool = True          # appears in the BOM
+    where: str = "breadboard" # breadboard | power | board | vehicle
+    notes: str = ""
+
+    def pin_label(self, pid):
+        for p, l in self.pins:
+            if str(p) == str(pid):
+                return l
+        raise KeyError(f"{self.ref} has no pin {pid}")
+
+
+PARTS = {}
+
+
+def part(ref, name, pins, **kw):
+    assert ref not in PARTS, ref
+    PARTS[ref] = Part(ref, name, [(str(a), b) for a, b in pins], **kw)
+    return PARTS[ref]
+
+
+def two(ref, name, value, a="1", b="2", **kw):
+    return part(ref, name, [(a, a), (b, b)], value=value, **kw)
+
+
+# ----------------------------------------------------------------------------
+# controller
+_ai_pins = [(p.header, p.signal) for p in PINS]
+_ai_pins += [("P9_1", "GND"), ("P9_2", "GND"), ("P8_1", "GND"), ("P8_2", "GND"),
+             ("P9_3", "3V3"), ("P9_4", "3V3"), ("P9_7", "SYS_5V"), ("P9_8", "SYS_5V"),
+             ("P9_34", "GND (ADC return)")]
+part("AI64", "BeagleBone AI-64, headers P8 / P9", _ai_pins, kind="ai64", buy=False,
+     where="board", desc="BeagleBone AI-64 (have)")
+part("JDC", "AI-64 barrel jack 5 V (5.5 / 2.1 mm, centre +)", [("+", "+5V"), ("-", "GND")],
+     kind="conn2", where="board",
+     desc="DC barrel plug 5.5 x 2.1 mm with pigtail, centre positive", mpn="generic")
+
+# ----------------------------------------------------------------------------
+# power path (terminal blocks / bolted lugs, NOT on the breadboard)
+part("BT1", "Battery LiFePO4 8S, 25.6 V", [("+", "BAT+"), ("-", "BAT-")], kind="battery",
+     buy=False, where="power", desc="LiFePO4 8S battery with BMS (have)")
+two("F1", "Main fuse", "30 A", kind="fuse", where="power",
+    desc="Fuse 30 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+",
+    mpn="Littelfuse MIDI 30 A 0498030")
+part("XP", "VBAT_F distribution (after main fuse)",
+     [(1, "VBAT_F"), (2, "VBAT_F"), (3, "VBAT_F"), (4, "VBAT_F")], kind="bus", where="power",
+     desc="Power distribution block / stud, 4 ways, 40 A", mpn="generic")
+part("XN", "GND bus bar: the single star point",
+     [(i, "GND") for i in range(1, 11)], kind="bus", where="power",
+     desc="Ground bus bar, 10 ways, 40 A", mpn="generic")
+part("XM", "VMOT distribution (after e-stop contactor)",
+     [(1, "VMOT"), (2, "VMOT"), (3, "VMOT"), (4, "VMOT"), (5, "VMOT")], kind="bus",
+     where="power", desc="Power distribution block / stud, 5 ways, 40 A", mpn="generic")
+two("F2", "Always-on fuse", "5 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 5 A fuse (always-on branch: both converters)", mpn="generic ATO")
+two("F3", "E-stop loop fuse", "1 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 1 A fuse (contactor coil)", mpn="generic ATO")
+two("F4", "Brake fuse", "2 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 2 A fuse (brake coils, e-stop sense)", mpn="generic ATO")
+part("PS1", "DC-DC 24 V to 5 V 10 A (Daygreen B10-1224-05)",
+     [("IN+", "+IN"), ("IN-", "-IN"), ("OUT+", "+OUT 5 V"), ("OUT-", "-OUT")], kind="dcdc",
+     where="power", buy=False,
+     desc="DC-DC converter 5 V 10 A, Daygreen B10-1224-05 (have; non-isolated, common negative)")
+part("PS2", "DC-DC 8-40 V to 12 V 3 A (QIF-0840-12-36W)",
+     [("IN+", "+IN red"), ("IN-", "-IN black"), ("OUT+", "+OUT yellow"), ("OUT-", "-OUT black")],
+     kind="dcdc", where="power", buy=False,
+     desc="DC-DC converter 12 V 3 A, QIF-0840-12-36W (have; non-isolated, common negative)")
+part("X12", "12 V distribution terminal pair (+12 V row, 0 V row)",
+     [x for i in range(1, 7) for x in ((f"+{i}", "+12V"), (f"-{i}", "0V"))],
+     kind="bus", where="power",
+     desc="Two terminal strips 6-way (+12 V and 0 V), Wago 221 or screw strip", mpn="generic")
+for i in range(1, 5):
+    part(f"CAM{i}", f"Camera {i}: IP module SSC377D + IMX335, fisheye",
+         [("12V", "+12 V"), ("GND", "0 V"), ("ETH", "RJ45 10/100")], kind="camera",
+         buy=False, where="vehicle",
+         desc="5 MP IP camera module SigmaStar SSC377D + IMX335, CS fisheye lens, 12 V (have)")
+two("F6", "Switch fuse", "1 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 1 A fuse (Ethernet switch)", mpn="generic ATO")
+part("SW1", "Ethernet switch HORACO LG720S-4T1GT, 5 x gigabit, DIN rail",
+     [("V+", "V+"), ("V-", "V-"), ("P1", "port 1"), ("P2", "port 2"), ("P3", "port 3"),
+      ("P4", "port 4"), ("P5", "port 5 (uplink)")], kind="switch", where="vehicle", buy=False,
+     desc="HORACO LG720S-4T1GT 5-port gigabit industrial switch (have)")
+part("FAN1", "Fan 60 x 60 x 25 mm (12 V variant assumed)", [("+", "+12 V"), ("-", "0 V")],
+     kind="conn2", buy=False, where="board", desc="60 mm case fan (ordered; voltage variant to confirm)")
+part("ETH", "AI-64 Ethernet port (RJ45)", [("RJ45", "RJ45")], kind="conn1", buy=False,
+     where="board", desc="AI-64 gigabit Ethernet port (have)")
+part("S1", "E-stop mushroom button, NC contact", [(1, "NC"), (2, "NC")], kind="switch_nc",
+     where="vehicle", desc="Emergency-stop mushroom button, latching, 1 NC contact",
+     mpn="generic 22 mm, 1NC")
+part("K1", "E-stop contactor 24 V coil, >= 50 A DC",
+     [("A1", "COIL+"), ("A2", "COIL-"), ("1", "IN"), ("2", "OUT")], kind="contactor",
+     where="power",
+     desc="DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open)",
+     mpn="Albright SW60 24 V / TE EV200")
+two("D1", "Coil flyback diode", "1N4007", a="A", b="K", kind="diode", where="power",
+    desc="Diode 1N4007 across the contactor coil", mpn="1N4007")
+two("D2", "TVS on the motor bus", "5KP28A", a="A", b="K", kind="tvs", where="power",
+    desc="TVS diode 5 kW unidirectional, 28 V stand-off, axial", mpn="Littelfuse 5KP28A")
+two("C1", "Bulk capacitor at left driver", "2200 uF 63 V", a="+", b="-", kind="cpol",
+    where="power", desc="Electrolytic capacitor 2200 uF 63 V low-ESR", mpn="Panasonic FR / EEU-FR1J222")
+two("C2", "Bulk capacitor at right driver", "2200 uF 63 V", a="+", b="-", kind="cpol",
+    where="power", desc="Electrolytic capacitor 2200 uF 63 V low-ESR", mpn="Panasonic FR / EEU-FR1J222")
+
+# ----------------------------------------------------------------------------
+# motor drivers and motors
+_bts = [(1, "RPWM"), (2, "LPWM"), (3, "R_EN"), (4, "L_EN"), (5, "R_IS"), (6, "L_IS"),
+        (7, "VCC"), (8, "GND"), ("B+", "B+"), ("B-", "B-"), ("M+", "M+"), ("M-", "M-")]
+part("M1", "BTS7960 module LEFT (IBT-2)", _bts, kind="bts7960", buy=False, where="power",
+     desc="BTS7960 43 A H-bridge module (have)")
+part("M2", "BTS7960 module RIGHT (IBT-2)", _bts, kind="bts7960", buy=False, where="power",
+     desc="BTS7960 43 A H-bridge module (have)")
+_mot = [("M+", "MOTOR+"), ("M-", "MOTOR-"), ("B+", "BRAKE+"), ("B-", "BRAKE-")]
+part("MOT_L", "Left motor 24 V 250 W + brake", _mot, kind="motor", buy=False,
+     where="vehicle", desc="Gear motor with electromagnetic brake (have)")
+part("MOT_R", "Right motor 24 V 250 W + brake", _mot, kind="motor", buy=False,
+     where="vehicle", desc="Gear motor with electromagnetic brake (have)")
+
+# ----------------------------------------------------------------------------
+# logic board: solderless breadboard (level 1) or soldered proto cape (level 2)
+part("BB", "Supply rails of the logic board",
+     [("5V", "+5V rail (SYS_5V)"), ("3V3", "+3V3 rail"), ("GND", "GND rail")],
+     kind="rails", where="cape",
+     desc="BeagleBone proto cape (2 x 46 stacking headers, 2.54 mm grid) for the soldered "
+          "build; solderless breadboard 830 points + jumper kit for the logic tests",
+     mpn="BeagleBone Proto Cape (e.g. Adafruit 572) + MB-102")
+
+# level shifter 3.3 V -> 5 V, 8 channels, with output enable
+part("U1", "SN74AHCT541N octal buffer, DIP-20 (level shifter)",
+     [(1, "OE1#"), (2, "A1"), (3, "A2"), (4, "A3"), (5, "A4"), (6, "A5"), (7, "A6"),
+      (8, "A7"), (9, "A8"), (10, "GND"), (11, "Y8"), (12, "Y7"), (13, "Y6"), (14, "Y5"),
+      (15, "Y4"), (16, "Y3"), (17, "Y2"), (18, "Y1"), (19, "OE2#"), (20, "VCC")],
+     kind="ahct541", where="cape",
+     desc="Octal buffer / line driver, TTL inputs, 5 V, DIP-20 (+ DIP-20 socket)",
+     mpn="TI SN74AHCT541N")
+part("RN1", "8 x 10 k bussed network, SIP-9 (input pull-downs)",
+     [(1, "COM")] + [(i, f"R{i-1}") for i in range(2, 10)], kind="rnet", value="8 x 10 k",
+     where="cape", desc="Resistor network 8 x 10 k bussed, SIP-9", mpn="Bourns 4609X-101-103LF")
+part("RN2", "8 x 10 k bussed network, SIP-9 (output pull-downs)",
+     [(1, "COM")] + [(i, f"R{i-1}") for i in range(2, 10)], kind="rnet", value="8 x 10 k",
+     where="cape", desc="Resistor network 8 x 10 k bussed, SIP-9", mpn="Bourns 4609X-101-103LF")
+two("C3", "U1 decoupling", "100 nF", kind="c", where="cape",
+    desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
+two("C5", "5 V rail reservoir", "100 uF 16 V", a="+", b="-", kind="cpol", where="cape",
+    desc="Electrolytic capacitor 100 uF 16 V", mpn="generic")
+# dead-man: retriggerable monostable, outputs enabled only while DRV_ARM toggles
+part("U3", "CD74HCT123E dual retriggerable monostable, DIP-16 (dead-man)",
+     [(1, "1A#"), (2, "1B"), (3, "1CLR#"), (4, "1Q#"), (5, "2Q"), (6, "2Cext"),
+      (7, "2RCext"), (8, "GND"), (9, "2A#"), (10, "2B"), (11, "2CLR#"), (12, "2Q#"),
+      (13, "1Q"), (14, "1Cext"), (15, "1RCext"), (16, "VCC")],
+     kind="hct123", where="cape",
+     desc="Dual retriggerable monostable, TTL inputs, 5 V, DIP-16 (+ DIP-16 socket)",
+     mpn="TI CD74HCT123E")
+two("R1", "DRV_ARM pull-down", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+two("R2", "Dead-man timing resistor", "220 k", kind="r", where="cape", desc="Resistor 220 k 1/4 W 1 %", mpn="generic")
+two("C6", "Dead-man timing capacitor", "100 nF", kind="c", where="cape",
+    desc="Film or C0G/X7R capacitor 100 nF 50 V, 5 mm pitch", mpn="generic")
+two("C7", "U3 decoupling", "100 nF", kind="c", where="cape",
+    desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
+two("R3", "OE# pull-up to 5 V", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+
+# brake drivers
+for q, r, d, side in (("Q1", "R4", "D3", "left"), ("Q2", "R5", "D4", "right")):
+    part(q, f"IRLZ44N logic-level N-MOSFET, TO-220 ({side} brake)",
+         [("G", "G"), ("D", "D"), ("S", "S")], kind="nmos", value="IRLZ44N", where="cape",
+         desc="N-MOSFET 55 V logic level (RDS(on) specified at 4-5 V), TO-220",
+         mpn="Infineon IRLZ44NPBF")
+    two(r, "Gate resistor", "100 R", kind="r", where="cape", desc="Resistor 100 R 1/4 W", mpn="generic")
+    two(d, f"Flyback diode, {side} brake", "UF4007", a="A", b="K", kind="diode", where="cape",
+        desc="Ultrafast diode 1 A 1000 V", mpn="UF4007")
+part("XB", "VBRK terminal (brake supply after F4)",
+     [(1, "VBRK"), (2, "VBRK"), (3, "VBRK"), (4, "VBRK")],
+     kind="bus", where="power", desc="Terminal block 4-way (Wago 221 or screw strip)",
+     mpn="Wago 221-415 or similar")
+
+# e-stop sense
+part("U2", "PC817 optocoupler, DIP-4 (e-stop sense)",
+     [(1, "A"), (2, "K"), (3, "E"), (4, "C")], kind="opto", where="cape",
+     desc="Optocoupler PC817 (CTR >= 50 %), DIP-4", mpn="Sharp PC817X / LTV-817")
+two("R6", "Opto LED resistor", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/2 W", mpn="generic")
+two("D5", "LED reverse protection", "1N4148", a="A", b="K", kind="diode", where="cape",
+    desc="Signal diode", mpn="1N4148")
+two("R7", "Pull-up to 3V3", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+two("C4", "Sense filter", "100 nF", kind="c", where="cape",
+    desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
+
+# current sense: one divider + filter + clamp per IS output
+SENSE = [  # signal, connector pin on the cape, suffix
+    ("IS_L_FWD", "J2.5", "10"), ("IS_L_REV", "J2.6", "11"),
+    ("IS_R_FWD", "J3.5", "12"), ("IS_R_REV", "J3.6", "13"),
+]
+for sig, src, n in SENSE:
+    two(f"R{n}A", f"{sig} divider top", "4.7 k", kind="r", where="cape",
+        desc="Resistor 4.7 k 1/4 W 1 %", mpn="generic")
+    two(f"R{n}B", f"{sig} divider bottom", "1.5 k", kind="r", where="cape",
+        desc="Resistor 1.5 k 1/4 W 1 %", mpn="generic")
+    two(f"C{n}", f"{sig} filter", "1 uF", kind="c", where="cape",
+        desc="Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch", mpn="generic X7R")
+    two(f"D{n}", f"{sig} clamp: 2 x 1N4148 in series", "2 x 1N4148", a="A", b="K",
+        kind="diode2", where="cape", desc="Signal diode (two in series per channel)", mpn="1N4148")
+two("R20", "VBAT divider top", "180 k", kind="r", where="cape", desc="Resistor 180 k 1/4 W 1 %", mpn="generic")
+two("R21", "VBAT divider bottom", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+two("C20", "VBAT filter", "100 nF", kind="c", where="cape",
+    desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
+for r, what in (("R30", "GPS TX"), ("R31", "GPS RX"), ("R32", "ELRS TX"), ("R33", "ELRS RX")):
+    two(r, f"Series protection, {what}", "470 R", kind="r", where="cape",
+        desc="Resistor 470 R 1/4 W", mpn="generic")
+
+# connectors on the logic board (pin order of J2 / J3 = pin order of the IBT-2 header)
+_drv = [(1, "RPWM"), (2, "LPWM"), (3, "R_EN"), (4, "L_EN"), (5, "R_IS"), (6, "L_IS"),
+        (7, "VCC 5V"), (8, "GND")]
+part("J2", "Cape connector to the LEFT driver, 2 x 4 box header", _drv, kind="conn", where="cape",
+     desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
+     mpn="generic 2x4 IDC")
+part("J3", "Cape connector to the RIGHT driver, 2 x 4 box header", _drv, kind="conn", where="cape",
+     desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
+     mpn="generic 2x4 IDC")
+part("J4", "Cape screw terminal, 5-way, 5.08 mm (24 V side)",
+     [(1, "VBRK"), (2, "PGND"), (3, "BRK_L-"), (4, "BRK_R-"), (5, "VBAT_SNS")],
+     kind="conn", where="cape", desc="PCB screw terminal 5-way, 5.08 mm (2-way + 3-way)",
+     mpn="Phoenix MKDS 1,5 or generic")
+_uart = [(1, "5V"), (2, "GND"), (3, "TX>"), (4, "<RX")]
+part("J6", "Cape connector GPS, 4-pin JST-XH", [(1, "5V"), (2, "GND"), (3, "to GPS RX"), (4, "from GPS TX")],
+     kind="conn", where="cape", desc="JST-XH 4-pin header + housing + crimped leads", mpn="B4B-XH-A")
+part("J7", "Cape connector ELRS, 4-pin JST-XH", [(1, "5V"), (2, "GND"), (3, "to RX1 RX"), (4, "from RX1 TX")],
+     kind="conn", where="cape", desc="JST-XH 4-pin header + housing + crimped leads", mpn="B4B-XH-A")
+_gy = [(1, "VCC"), (2, "GND"), (3, "SCL"), (4, "SDA"), (5, "XDA n.c."), (6, "XCL n.c."),
+       (7, "AD0"), (8, "INT")]
+part("J8", "Cape socket IMU 1, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
+     where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
+part("J9", "Cape socket IMU 2, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
+     where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
+part("J10", "Cape connector compass, 4-pin header (I2C)",
+     [(1, "3V3"), (2, "GND"), (3, "SCL"), (4, "SDA")], kind="conn", where="cape",
+     desc="Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board", mpn="generic")
+
+# sensors and radio
+part("IMU1", "IMU 1: GY-521 MPU-6050, I2C 0x68", _gy, kind="imu", where="cape", buy=False,
+     desc="GY-521 MPU-6050 breakout (have)")
+part("IMU2", "IMU 2: GY-521 MPU-6050, I2C 0x69", _gy, kind="imu", where="cape", buy=False,
+     desc="GY-521 MPU-6050 breakout (have)")
+part("MAG1", "Compass: Adafruit LSM6DSOX + LIS3MDL (I2C 0x1C / 0x6A)",
+     [("VIN", "VIN"), ("GND", "GND"), ("SCL", "SCL"), ("SDA", "SDA")], kind="uartmod",
+     where="vehicle", buy=False, desc="Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have)")
+part("GPS1", "u-blox GPS module (UART)", [("VCC", "5V"), ("GND", "GND"), ("TX", "TXD"), ("RX", "RXD")],
+     kind="uartmod", buy=False, where="vehicle", desc="u-blox GPS module (have)")
+part("RX1", "ExpressLRS receiver (MAVLink, 460800 baud)",
+     [("5V", "5V"), ("GND", "GND"), ("TX", "TX"), ("RX", "RX")],
+     kind="uartmod", buy=False, where="vehicle", desc="ExpressLRS receiver (have)")
+
+# ----------------------------------------------------------------------------
+# wires
+
+
+@dataclass
+class Wire:
+    dia: str
+    net: str
+    a: str
+    b: str
+    color: str
+    gauge: str = BRD
+    note: str = ""
+
+
+WIRES = []
+
+
+def W(dia, net, a, b, color, gauge=BRD, note="", **kw):
+    dia = kw.get("to", dia)
+    for end in (a, b):
+        ref, pid = end.split(".", 1)
+        PARTS[ref].pin_label(pid)          # raises if unknown
+    WIRES.append(Wire(dia, net, a, b, color, gauge, note))
+
+
+def ai(signal):
+    return "AI64." + BY_SIGNAL[signal].header
+
+
+# ---- off-board power wiring ---------------------------------------------------
+D = "1-battery"
+W(D, "VBAT", "BT1.+", "F1.1", "RD", TRUNK, "fuse within 20 cm of the battery")
+W(D, "VBAT_F", "F1.2", "XP.1", "RD", TRUNK)
+W(D, "GND", "BT1.-", "XN.1", "BK", TRUNK)
+
+D = "2-supply"      # always on: stays powered when the e-stop opens
+W(D, "VBAT_F", "XP.3", "F2.1", "RD", AUX)
+W(D, "VLOGIC", "F2.2", "PS1.IN+", "RD", AUX)
+W(D, "GND", "XN.5", "PS1.IN-", "BK", AUX)
+W(D, "+5V_IN", "PS1.OUT+", "JDC.+", "RD", AUX, "max. 50 cm; 5.0-5.2 V at the plug under load")
+W(D, "0V_IN", "PS1.OUT-", "JDC.-", "BK", AUX)
+W(D, "VLOGIC", "F2.2", "PS2.IN+", "RD", AUX)
+W(D, "GND", "XN.9", "PS2.IN-", "BK", AUX)
+W(D, "+12V", "PS2.OUT+", "X12.+1", "YE", AUX, "the converter limits at 3 A: no extra fuse")
+W(D, "0V_12", "PS2.OUT-", "X12.-1", "BK", AUX)
+
+D = "9-vision-network"
+for i in range(1, 5):
+    W(D, "+12V", f"X12.+{i+1}", f"CAM{i}.12V", "YE", AUX)
+    W(D, "0V_12", f"X12.-{i+1}", f"CAM{i}.GND", "BK", AUX)
+    W(D, f"ETH_CAM{i}", f"CAM{i}.ETH", f"SW1.P{i}", "GN", ETHC)
+W(D, "VLOGIC", "F2.2", "F6.1", "RD", AUX)
+W(D, "VSW", "F6.2", "SW1.V+", "RD", AUX, "24 V battery branch: check the switch label covers 20-30 V, else use +12 V")
+W(D, "GND", "XN.10", "SW1.V-", "BK", AUX)
+W(D, "+12V", "X12.+6", "FAN1.+", "YE", AUX)
+W(D, "0V_12", "X12.-6", "FAN1.-", "BK", AUX)
+W(D, "ETH_UPLINK", "SW1.P5", "ETH.RJ45", "BU", ETHC)
+
+D = "3-estop"
+W(D, "VBAT_F", "XP.2", "K1.1", "RD", TRUNK)
+W(D, "VMOT", "K1.2", "XM.1", "OG", TRUNK)
+W(D, "VBAT_F", "XP.4", "F3.1", "RD", AUX)
+W(D, "ESTOP_LOOP", "F3.2", "S1.1", "YE", AUX)
+W(D, "K1_COIL", "S1.2", "K1.A1", "YE", AUX)
+W(D, "GND", "K1.A2", "XN.6", "BK", AUX)
+W(D, "K1_COIL", "K1.A1", "D1.K", "YE", JOIN, "diode on the coil terminals, band (cathode) to A1")
+W(D, "GND", "K1.A2", "D1.A", "BK", JOIN)
+
+D = "4-motor-power"
+W(D, "VMOT", "XM.2", "M1.B+", "OG", PWR)
+W(D, "VMOT", "XM.3", "M2.B+", "OG", PWR)
+W(D, "GND", "XN.2", "M1.B-", "BK", PWR)
+W(D, "GND", "XN.3", "M2.B-", "BK", PWR)
+W(D, "VMOT", "XM.4", "D2.K", "OG", AUX, "TVS on the bus bars, leads under 5 cm, band (cathode) to VMOT")
+W(D, "GND", "XN.4", "D2.A", "BK", AUX)
+W(D, "VMOT", "M1.B+", "C1.+", "OG", JOIN, "capacitor in the driver's B+ / B- screw terminals")
+W(D, "GND", "M1.B-", "C1.-", "BK", JOIN)
+W(D, "VMOT", "M2.B+", "C2.+", "OG", JOIN, "capacitor in the driver's B+ / B- screw terminals")
+W(D, "GND", "M2.B-", "C2.-", "BK", JOIN)
+W(D, "MOT_L_P", "M1.M+", "MOT_L.M+", "BU", PWR)
+W(D, "MOT_L_N", "M1.M-", "MOT_L.M-", "WH", PWR)
+W(D, "MOT_R_P", "M2.M+", "MOT_R.M+", "BU", PWR)
+W(D, "MOT_R_N", "M2.M-", "MOT_R.M-", "WH", PWR)
+
+# ---- 2 motor drive logic -----------------------------------------------------
+D = "b-motor-drive"
+_ch = [  # U1 in, U1 out, signal, 5 V net, destination(s), colour
+    (2, 18, "PWM_L_FWD", "L_RPWM", ["J2.1"], "YE"),
+    (3, 17, "PWM_L_REV", "L_LPWM", ["J2.2"], "GN"),
+    (4, 16, "EN_L", "L_EN", ["J2.3", "J2.4"], "BU"),
+    (5, 15, "PWM_R_FWD", "R_RPWM", ["J3.1"], "YE"),
+    (6, 14, "PWM_R_REV", "R_LPWM", ["J3.2"], "GN"),
+    (7, 13, "EN_R", "R_EN", ["J3.3", "J3.4"], "BU"),
+    (8, 12, "BRAKE_L", "BRK_L_5V", [], "VT"),
+    (9, 11, "BRAKE_R", "BRK_R_5V", [], "GY"),
+]
+for i, (pin_in, pin_out, sig, net5, dests, col) in enumerate(_ch):
+    W(D, sig, ai(sig), f"U1.{pin_in}", col)
+    W(D, sig, f"U1.{pin_in}", f"RN1.{i+2}", col, JOIN, "RN1 pins 2-9 beside U1 pins 2-9")
+    W(D, net5, f"U1.{pin_out}", f"RN2.{i+2}", col, JOIN, "RN2 pins 2-9 beside U1 pins 11-18")
+    for dst in dests[:1]:
+        W(D, net5, f"U1.{pin_out}", dst, col)
+    for dst in dests[1:]:
+        W(D, net5, dests[0], dst, col, JOIN, "R_EN and L_EN bridged at the connector")
+W(D, "GND", "RN1.1", "BB.GND", "BK")
+W(D, "GND", "RN2.1", "BB.GND", "BK")
+W(D, "+5V", "U1.20", "BB.5V", "RD")
+W(D, "GND", "U1.10", "BB.GND", "BK")
+W(D, "+5V", "U1.20", "C3.1", "RD", JOIN, "across U1 pins 20 / 10, shortest leads")
+W(D, "GND", "U1.10", "C3.2", "BK", JOIN)
+W(D, "+5V", "BB.5V", "C5.+", "RD")
+W(D, "GND", "BB.GND", "C5.-", "BK")
+# dead-man U3: rising edges on DRV_ARM keep 1Q# low = U1 enabled; timeout 0.45 x R2 x C6 = 10 ms
+W(D, "DRV_ARM", ai("DRV_ARM"), "U3.2", "OG")
+W(D, "DRV_ARM", "U3.2", "R1.1", "OG", JOIN)
+W(D, "GND", "R1.2", "BB.GND", "BK")
+W(D, "GND", "U3.1", "BB.GND", "BK")
+W(D, "+5V", "U3.3", "BB.5V", "RD")
+W(D, "+5V", "U3.16", "BB.5V", "RD")
+W(D, "GND", "U3.8", "BB.GND", "BK")
+W(D, "+5V", "U3.16", "C7.1", "RD", JOIN, "across U3 pins 16 / 8")
+W(D, "GND", "U3.8", "C7.2", "BK", JOIN)
+W(D, "DM_C", "U3.14", "C6.1", "GY", JOIN)
+W(D, "DM_RC", "U3.15", "C6.2", "VT", JOIN)
+W(D, "DM_RC", "U3.15", "R2.1", "VT", JOIN)
+W(D, "+5V", "R2.2", "BB.5V", "RD")
+W(D, "GND", "U3.9", "BB.GND", "BK", BRD, "unused half held in reset")
+W(D, "GND", "U3.10", "U3.9", "BK", JOIN)
+W(D, "GND", "U3.11", "U3.10", "BK", JOIN)
+W(D, "OE_N", "U3.4", "U1.1", "WH")
+W(D, "OE_N", "U1.1", "U1.19", "WH")
+W(D, "OE_N", "U1.19", "R3.1", "WH", JOIN)
+W(D, "+5V", "R3.2", "BB.5V", "RD")
+# rails from the AI-64 headers
+W(D, "+5V", "AI64.P9_7", "BB.5V", "RD")
+W(D, "+5V", "AI64.P9_8", "BB.5V", "RD")
+W(D, "GND", "AI64.P9_1", "BB.GND", "BK")
+W(D, "GND", "AI64.P9_2", "BB.GND", "BK")
+W(D, "GND", "AI64.P8_1", "BB.GND", "BK")
+W(D, "GND", "AI64.P8_2", "BB.GND", "BK")
+# driver logic supply + ribbon cables to the drivers
+W(D, "+5V", "BB.5V", "J2.7", "RD")
+W(D, "GND", "BB.GND", "J2.8", "BK")
+W(D, "+5V", "BB.5V", "J3.7", "RD")
+W(D, "GND", "BB.GND", "J3.8", "BK")
+_rib = ["BN", "RD", "OG", "YE", "GN", "BU", "VT", "GY"]
+_ribnet = {"J2": ["L_RPWM", "L_LPWM", "L_EN", "L_EN", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "GND"],
+           "J3": ["R_RPWM", "R_LPWM", "R_EN", "R_EN", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "GND"]}
+for j, m in (("J2", "M1"), ("J3", "M2")):
+    for k in range(8):
+        W("5-motor-signals", _ribnet[j][k], f"{j}.{k+1}", f"{m}.{k+1}", _rib[k], RIB)
+
+# ---- 3 brakes + e-stop sense -------------------------------------------------
+D = "b-brakes-estop"
+W("6-brakes", "VMOT", "XM.5", "F4.1", "OG", AUX)
+W("6-brakes", "VBRK", "F4.2", "XB.1", "PK", AUX)
+W("6-brakes", "VBRK", "XB.2", "J4.1", "PK", AUX)
+W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "brake current returns here, not through the AI-64")
+W(D, "GND", "J4.2", "BB.GND", "BK", BRD, "the one bond between power ground and logic ground on the cape")
+for q, r, d, mot, net5, n, xb, jp in (("Q1", "R4", "D3", "MOT_L", "BRK_L_5V", "L", 3, 3),
+                                      ("Q2", "R5", "D4", "MOT_R", "BRK_R_5V", "R", 4, 4)):
+    u1pin = 12 if n == "L" else 11
+    col = "VT" if n == "L" else "GY"
+    W(D, net5, f"U1.{u1pin}", f"{r}.1", col)
+    W(D, f"GATE_{n}", f"{r}.2", f"{q}.G", col, JOIN)
+    W(D, "GND", f"{q}.S", "J4.2", "BK", BRD, "short, thick link to the PGND terminal")
+    W(D, f"BRK_{n}_SW", f"{q}.D", f"J4.{jp}", "BN")
+    W(D, f"BRK_{n}_SW", f"{q}.D", f"{d}.A", "BN", JOIN)
+    W(D, "VBRK", f"{d}.K", "J4.1", "PK", BRD, "band (cathode) to VBRK")
+    W("6-brakes", "VBRK", f"XB.{xb}", f"{mot}.B+", "PK", AUX)
+    W("6-brakes", f"BRK_{n}_SW", f"J4.{jp}", f"{mot}.B-", "BN", AUX)
+# e-stop sense
+W(D, "VBRK", "J4.1", "R6.1", "PK")
+W(D, "OPTO_A", "R6.2", "U2.1", "PK", JOIN)
+W(D, "OPTO_A", "U2.1", "D5.K", "PK", JOIN, "band (cathode) to U2 pin 1")
+W(D, "GND", "U2.2", "D5.A", "BK", JOIN)
+W(D, "GND", "U2.2", "J4.2", "BK")
+W(D, "GND", "U2.3", "BB.GND", "BK")
+W(D, "ESTOP_SENSE", "U2.4", ai("ESTOP_SENSE"), "WH")
+W(D, "ESTOP_SENSE", "U2.4", "R7.1", "WH", JOIN)
+W(D, "+3V3", "R7.2", "BB.3V3", "OG")
+W(D, "ESTOP_SENSE", "U2.4", "C4.1", "WH", JOIN)
+W(D, "GND", "C4.2", "BB.GND", "BK")
+W(D, "+3V3", "AI64.P9_3", "BB.3V3", "OG")
+W(D, "+3V3", "AI64.P9_4", "BB.3V3", "OG")
+
+# ---- 4 current + voltage sense ----------------------------------------------
+D = "b-sense"
+_cols = {"IS_L_FWD": "YE", "IS_L_REV": "GN", "IS_R_FWD": "BU", "IS_R_REV": "VT"}
+for sig, src, n in SENSE:
+    c = _cols[sig]
+    W(D, f"{sig}_RAW", src, f"R{n}A.1", c)
+    W(D, sig, f"R{n}A.2", f"R{n}B.1", c, JOIN)
+    W(D, sig, f"R{n}A.2", f"C{n}.1", c, JOIN)
+    W(D, sig, f"R{n}A.2", f"D{n}.A", c, JOIN, "anode end of the diode pair")
+    W(D, sig, f"R{n}A.2", ai(sig), c)
+    W(D, "GND", f"R{n}B.2", "BB.GND", "BK")
+    W(D, "GND", f"C{n}.2", "BB.GND", "BK")
+    W(D, "GND", f"D{n}.K", "BB.GND", "BK")
+W("2-supply", "VLOGIC", "F2.2", "J4.5", "RD", AUX, "battery voltage sense, after the 5 A fuse")
+W(D, "VLOGIC", "J4.5", "R20.1", "RD")
+W(D, "VBAT_SENSE", "R20.2", "R21.1", "WH", JOIN)
+W(D, "VBAT_SENSE", "R20.2", "C20.1", "WH", JOIN)
+W(D, "VBAT_SENSE", "R20.2", ai("VBAT_SENSE"), "WH")
+W(D, "GND", "R21.2", "BB.GND", "BK")
+W(D, "GND", "C20.2", "BB.GND", "BK")
+W(D, "GND", "AI64.P9_34", "BB.GND", "BK", BRD, "ADC ground reference, lands next to the dividers")
+
+# ---- 5 sensors ---------------------------------------------------------------
+D = "b-sensors"
+for imu, j, irq, ad0 in (("IMU1", "J8", "IMU1_INT", "GND"), ("IMU2", "J9", "IMU2_INT", "3V3")):
+    W(D, "+3V3", "BB.3V3", f"{j}.1", "OG")
+    W(D, "GND", "BB.GND", f"{j}.2", "BK")
+    W(D, "I2C_SCL", ai("I2C_SCL"), f"{j}.3", "YE")
+    W(D, "I2C_SDA", ai("I2C_SDA"), f"{j}.4", "GN")
+    W(D, "GND" if ad0 == "GND" else "+3V3", f"BB.{ad0}", f"{j}.7", "BK" if ad0 == "GND" else "OG",
+      BRD, "AD0 low = address 0x68" if ad0 == "GND" else "AD0 high = address 0x69")
+    W(D, irq, ai(irq), f"{j}.8", "GY")
+    nets_ = ["+3V3", "GND", "I2C_SCL", "I2C_SDA", None, None,
+             "GND" if ad0 == "GND" else "+3V3", irq]
+    for k in range(8):
+        if nets_[k]:
+            col_ = {"+3V3": "OG", "GND": "BK", "I2C_SCL": "YE", "I2C_SDA": "GN"}.get(nets_[k], "GY")
+            W(D, nets_[k], f"{j}.{k+1}", f"{imu}.{k+1}", col_, PLUG, to="7-sensors")
+W(D, "+3V3", "BB.3V3", "J10.1", "OG")
+W(D, "GND", "BB.GND", "J10.2", "BK")
+W(D, "I2C_SCL", ai("I2C_SCL"), "J10.3", "YE")
+W(D, "I2C_SDA", ai("I2C_SDA"), "J10.4", "GN")
+for k, (pid, col) in enumerate((("VIN", "OG"), ("GND", "BK"), ("SCL", "YE"), ("SDA", "GN"))):
+    W(D, ["+3V3", "GND", "I2C_SCL", "I2C_SDA"][k], f"J10.{k+1}", f"MAG1.{pid}", col, LEAD,
+      "20-30 cm, twisted; compass away from motors and battery cables", to="7-sensors")
+W(D, "+5V", "BB.5V", "J6.1", "RD")
+W(D, "GND", "BB.GND", "J6.2", "BK")
+W(D, "GPS_TX", ai("GPS_TX"), "R31.1", "YE")
+W(D, "GPS_RXD", "R31.2", "J6.3", "YE")
+W(D, "GPS_TXD", "J6.4", "R30.1", "GN")
+W(D, "GPS_RX", "R30.2", ai("GPS_RX"), "GN")
+W(D, "+5V", "J6.1", "GPS1.VCC", "RD", LEAD, to="7-sensors")
+W(D, "GND", "J6.2", "GPS1.GND", "BK", LEAD, to="7-sensors")
+W(D, "GPS_RXD", "J6.3", "GPS1.RX", "YE", LEAD, to="7-sensors")
+W(D, "GPS_TXD", "J6.4", "GPS1.TX", "GN", LEAD, to="7-sensors")
+
+# ---- 6 radio -----------------------------------------------------------------
+D = "b-radio"
+W(D, "+5V", "BB.5V", "J7.1", "RD")
+W(D, "GND", "BB.GND", "J7.2", "BK")
+W(D, "ELRS_TX", ai("ELRS_TX"), "R33.1", "YE")
+W(D, "ELRS_RXD", "R33.2", "J7.3", "YE")
+W(D, "ELRS_TXD", "J7.4", "R32.1", "GN")
+W(D, "ELRS_RX", "R32.2", ai("ELRS_RX"), "GN")
+W(D, "+5V", "J7.1", "RX1.5V", "RD", LEAD, to="8-radio")
+W(D, "GND", "J7.2", "RX1.GND", "BK", LEAD, to="8-radio")
+W(D, "ELRS_RXD", "J7.3", "RX1.RX", "YE", LEAD, to="8-radio")
+W(D, "ELRS_TXD", "J7.4", "RX1.TX", "GN", LEAD, to="8-radio")
+
+# off-board wiring diagrams (WireViz)
+DIAGRAMS = {
+    "1-battery": "1  Battery, main fuse and the two bus bars",
+    "2-supply": "2  Always-on supply: 5 V and 12 V converters, AI-64 power, battery sense",
+    "3-estop": "3  E-stop loop and contactor: VBAT_F to VMOT",
+    "4-motor-power": "4  Motor power: VMOT bus, BTS7960 drivers, motors",
+    "5-motor-signals": "5  Motor signals: logic board J2 / J3 to the BTS7960 headers",
+    "6-brakes": "6  Brakes: 24 V brake supply, logic board J4, brake coils",
+    "7-sensors": "7  Sensors: IMU sockets J8 / J9 and GPS connector J6",
+    "8-radio": "8  Radio: ExpressLRS receiver on J7",
+    "9-vision-network": "9  Vision and network: 12 V distribution, 4 cameras, Ethernet switch",
+}
+# on-board function groups (schematic sheets, cape placement, link tables)
+BOARD_GROUPS = {
+    "b-motor-drive": "Level shifter, dead-man and driver connectors",
+    "b-brakes-estop": "Brake drivers and e-stop sense",
+    "b-sense": "Current and battery voltage sense",
+    "b-sensors": "IMU sockets and GPS connector",
+    "b-radio": "ExpressLRS connector",
+}
+
+
+# ----------------------------------------------------------------------------
+# nets: connected components of the wire graph
+
+
+def nets():
+    """-> {net name: sorted list of 'REF.pin'}; checks one name per component."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for w in WIRES:
+        parent[find(w.a)] = find(w.b)
+    # bus bars: all pins of the part are one node
+    for p in PARTS.values():
+        if p.kind == "bus":
+            first = {}
+            for pid, lab in p.pins:
+                node = f"{p.ref}.{pid}"
+                if lab in first:
+                    parent[find(first[lab])] = find(node)
+                else:
+                    first[lab] = node
+    names, members = {}, {}
+    for w in WIRES:
+        root = find(w.a)
+        names.setdefault(root, set()).add(w.net)
+        members.setdefault(root, set()).update((w.a, w.b))
+    for p in PARTS.values():
+        if p.kind == "bus":
+            for pid, _ in p.pins:
+                node = f"{p.ref}.{pid}"
+                if node in parent:
+                    members[find(node)].add(node)
+    out = {}
+    for root, ns in names.items():
+        assert len(ns) == 1, f"one net carries several names: {ns} {sorted(members[root])}"
+        name = next(iter(ns))
+        assert name not in out, f"net name {name} used for two separate nets"
+        out[name] = sorted(members[root])
+    return out
+
+
+def unconnected():
+    used = set()
+    for w in WIRES:
+        used.update((w.a, w.b))
+    out = []
+    for p in PARTS.values():
+        for pid, _ in p.pins:
+            if f"{p.ref}.{pid}" not in used and p.kind != "bus":
+                out.append(f"{p.ref}.{pid}")
+    return out
+
+
+if __name__ == "__main__":
+    n = nets()
+    for k in sorted(n):
+        print(f"{k:14s} {' '.join(n[k])}")
+    print("unconnected:", unconnected())
+    print(len(PARTS), "parts,", len(WIRES), "wires,", len(n), "nets")
