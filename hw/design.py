@@ -466,7 +466,7 @@ for j, m in (("J2", "M1"), ("J3", "M2")):
 # ---- 3 brakes + e-stop sense -------------------------------------------------
 D = "b-brakes-estop"
 W("3a-estop-loop", "K1_COIL", "K1.A1", "F4.1", "YE", AUX, "brake supply taken after the e-stop button: S1 cuts it directly")
-W("3a-estop-loop", "VBRK", "F4.2", "J4.1", "PK", AUX)
+W("6-brakes", "VBRK", "F4.2", "J4.1", "PK", AUX, "brake supply from the e-stop loop (sheet 3a) into the cape")
 W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "ground bond of the logic board; carries no brake current")
 W(D, "GND", "J4.2", "BB.GND", "BK", BRD, "the bond between power ground and logic ground on the cape")
 for q, qn, r, rgs, rg, d, mot, net5, n, jp, xn in (

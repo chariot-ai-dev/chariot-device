@@ -11,11 +11,13 @@ connectors:
   J4:
     type: Cape screw<br/>terminal, 6-way,<br/>5.08 mm (24 V side)
     pins:
+    - 1
     - 2
     - 3
     - 4
     - 6
     pinlabels:
+    - VBRK
     - PGND
     - BRK_L+
     - BRK_R+
@@ -29,6 +31,14 @@ connectors:
     - 1
     - 2
     subtype: 1 A
+    bgcolor: '#FFF8DC'
+    show_pincount: false
+  F4:
+    type: Brake fuse
+    pins:
+    - 1
+    - 2
+    subtype: 3 A
     bgcolor: '#FFF8DC'
     show_pincount: false
   MOT_L:
@@ -74,6 +84,17 @@ cables:
     category: bundle
     wirecount: 1
     colors:
+    - PK
+    wirelabels:
+    - VBRK
+    show_name: false
+    show_wirecount: false
+    gauge: 0.75 mm2
+    notes: AWG 18; brake supply from the<br/>e-stop loop (sheet 3a) into<br/>the cape
+  W2:
+    category: bundle
+    wirecount: 1
+    colors:
     - BK
     wirelabels:
     - GND
@@ -81,7 +102,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; ground bond of the<br/>logic board; carries no brake<br/>current
-  W2:
+  W3:
     category: bundle
     wirecount: 1
     colors:
@@ -92,7 +113,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18
-  W3:
+  W4:
     category: bundle
     wirecount: 1
     colors:
@@ -103,7 +124,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; brake current returns<br/>straight to the bus bar
-  W4:
+  W5:
     category: bundle
     wirecount: 1
     colors:
@@ -114,7 +135,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18
-  W5:
+  W6:
     category: bundle
     wirecount: 1
     colors:
@@ -125,7 +146,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; brake current returns<br/>straight to the bus bar
-  W6:
+  W7:
     category: bundle
     wirecount: 1
     colors:
@@ -136,7 +157,7 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18; fuse at the bus bar
-  W7:
+  W8:
     category: bundle
     wirecount: 1
     colors:
@@ -149,44 +170,50 @@ cables:
     notes: AWG 18
 connections:
 - - J4:
-    - 2
+    - 1
   - W1:
+    - 1
+  - F4:
+    - 2
+- - J4:
+    - 2
+  - W2:
     - 1
   - XN:
     - 7
 - - J4:
     - 3
-  - W2:
+  - W3:
     - 1
   - MOT_L:
     - 1
 - - MOT_L:
     - 2
-  - W3:
+  - W4:
     - 1
   - XN:
     - 11
 - - J4:
     - 4
-  - W4:
+  - W5:
     - 1
   - MOT_R:
     - 1
 - - MOT_R:
     - 2
-  - W5:
+  - W6:
     - 1
   - XN:
     - 12
 - - F7:
     - 1
-  - W6:
+  - W7:
     - 1
   - XM:
     - 5
 - - J4:
     - 6
-  - W7:
+  - W8:
     - 1
   - F7:
     - 2

@@ -24,15 +24,6 @@ connectors:
     subtype: 5 A
     bgcolor: '#FFF8DC'
     show_pincount: false
-  J4:
-    type: Cape screw<br/>terminal, 6-way,<br/>5.08 mm (24 V side)
-    pins:
-    - 1
-    pinlabels:
-    - VBRK
-    bgcolor: '#E0F5E0'
-    notes: on the logic board
-    show_pincount: false
   XN:
     type: 'GND bus bar: the<br/>single star point'
     pins:
@@ -144,17 +135,6 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: 'AWG 18; brake supply taken<br/>after the e-stop button: S1<br/>cuts it directly'
-  W7:
-    category: bundle
-    wirecount: 1
-    colors:
-    - PK
-    wirelabels:
-    - VBRK
-    show_name: false
-    show_wirecount: false
-    gauge: 0.75 mm2
-    notes: AWG 18
 connections:
 - - XP:
     - 4
@@ -195,9 +175,3 @@ connections:
     - 1
   - K1:
     - A1
-- - J4:
-    - 1
-  - W7:
-    - 1
-  - F4:
-    - 2
