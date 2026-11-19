@@ -75,9 +75,11 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 65 | AI64.P8_1 (GND) | BB.GND (GND rail) | GND | BK | on-board |  |
 | 66 | AI64.P8_2 (GND) | BB.GND (GND rail) | GND | BK | on-board |  |
 | 67 | BB.5V (+5V rail (SYS_5V)) | J2.7 (VCC 5V) | +5V | RD | on-board |  |
-| 68 | BB.GND (GND rail) | J2.8 (GND) | GND | BK | on-board |  |
-| 69 | BB.5V (+5V rail (SYS_5V)) | J3.7 (VCC 5V) | +5V | RD | on-board |  |
-| 70 | BB.GND (GND rail) | J3.8 (GND) | GND | BK | on-board |  |
+| 68 | BB.GND (GND rail) | R8.1 | GND | BK | on-board |  |
+| 69 | R8.2 | J2.8 (GND) | L_DRV_GND | BK | on-board | 10 R limits a fault current through the ribbon ground |
+| 70 | BB.5V (+5V rail (SYS_5V)) | J3.7 (VCC 5V) | +5V | RD | on-board |  |
+| 71 | BB.GND (GND rail) | R9.1 | GND | BK | on-board |  |
+| 72 | R9.2 | J3.8 (GND) | R_DRV_GND | BK | on-board | 10 R limits a fault current through the ribbon ground |
 
 ## Brake drivers and e-stop sense
 
@@ -147,12 +149,18 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 31 | C13.2 | BB.GND (GND rail) | GND | BK | on-board |  |
 | 32 | D13.K | BB.GND (GND rail) | GND | BK | on-board |  |
 | 33 | J4.5 (VBAT_SNS) | R20.1 | VLOGIC | RD | on-board |  |
-| 34 | R20.2 | R21.1 | VBAT_SENSE | WH | joint |  |
-| 35 | R20.2 | C20.1 | VBAT_SENSE | WH | joint |  |
-| 36 | R20.2 | AI64.P9_35 (VBAT_SENSE) | VBAT_SENSE | WH | on-board |  |
-| 37 | R21.2 | BB.GND (GND rail) | GND | BK | on-board |  |
-| 38 | C20.2 | BB.GND (GND rail) | GND | BK | on-board |  |
-| 39 | AI64.P9_34 (GND (ADC return)) | BB.GND (GND rail) | GND | BK | on-board | ADC ground reference, lands next to the dividers |
+| 34 | J4.6 (VMOT_SNS) | R22.1 | VMOT_SNS | OG | on-board |  |
+| 35 | R22.2 | R23.1 | VMOT_SENSE | GY | joint |  |
+| 36 | R22.2 | C21.1 | VMOT_SENSE | GY | joint |  |
+| 37 | R22.2 | AI64.P9_37 (VMOT_SENSE) | VMOT_SENSE | GY | on-board |  |
+| 38 | R23.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 39 | C21.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 40 | R20.2 | R21.1 | VBAT_SENSE | WH | joint |  |
+| 41 | R20.2 | C20.1 | VBAT_SENSE | WH | joint |  |
+| 42 | R20.2 | AI64.P9_35 (VBAT_SENSE) | VBAT_SENSE | WH | on-board |  |
+| 43 | R21.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 44 | C20.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 45 | AI64.P9_34 (GND (ADC return)) | BB.GND (GND rail) | GND | BK | on-board | ADC ground reference, lands next to the dividers |
 
 ## IMU sockets and GPS connector
 

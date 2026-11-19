@@ -9,17 +9,19 @@ options:
   color_mode: SHORT
 connectors:
   J4:
-    type: Cape screw terminal,<br/>5-way, 5.08 mm (24 V<br/>side)
+    type: Cape screw terminal,<br/>6-way, 5.08 mm (24 V<br/>side)
     pins:
     - 1
     - 2
     - 3
     - 4
+    - 6
     pinlabels:
     - VBRK
     - PGND
     - BRK_L-
     - BRK_R-
+    - VMOT_SNS
     bgcolor: '#E0F5E0'
     notes: on the logic board
     show_pincount: false
@@ -31,8 +33,16 @@ connectors:
     - GND
     bgcolor: '#EEEEEE'
     show_pincount: false
+  F7:
+    type: VMOT sense fuse
+    pins:
+    - 1
+    - 2
+    subtype: 1 A
+    bgcolor: '#FFF8DC'
+    show_pincount: false
   XB:
-    type: VBRK terminal (brake<br/>supply after F4)
+    type: 'VBRK terminal (brake<br/>supply: e-stop loop,<br/>after F4)'
     pins:
     - 1
     - 2
@@ -43,6 +53,14 @@ connectors:
     - VBRK
     - VBRK
     - VBRK
+    bgcolor: '#EEEEEE'
+    show_pincount: false
+  XM:
+    type: VMOT distribution<br/>(after e-stop<br/>contactor)
+    pins:
+    - 5
+    pinlabels:
+    - VMOT
     bgcolor: '#EEEEEE'
     show_pincount: false
   F4:
@@ -71,26 +89,25 @@ connectors:
     - BRAKE+
     - BRAKE-
     show_pincount: false
-  XM:
-    type: VMOT distribution<br/>(after e-stop<br/>contactor)
+  K1:
+    type: E-stop contactor 24 V<br/>coil, ≥ 50 A DC
     pins:
-    - 5
+    - A1
     pinlabels:
-    - VMOT
-    bgcolor: '#EEEEEE'
+    - COIL+
     show_pincount: false
 cables:
   W1:
     category: bundle
     wirecount: 1
     colors:
-    - OG
+    - YE
     wirelabels:
-    - VMOT
+    - K1_COIL
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
-    notes: AWG 18
+    notes: 'AWG 18; brake supply taken<br/>after the e-stop button: S1<br/>cuts it directly'
   W2:
     category: bundle
     wirecount: 1
@@ -168,13 +185,35 @@ cables:
     show_wirecount: false
     gauge: 0.75 mm2
     notes: AWG 18
+  W9:
+    category: bundle
+    wirecount: 1
+    colors:
+    - OG
+    wirelabels:
+    - VMOT
+    show_name: false
+    show_wirecount: false
+    gauge: 0.75 mm2
+    notes: AWG 18; fuse at the bus bar
+  W10:
+    category: bundle
+    wirecount: 1
+    colors:
+    - OG
+    wirelabels:
+    - VMOT_SNS
+    show_name: false
+    show_wirecount: false
+    gauge: 0.75 mm2
+    notes: AWG 18
 connections:
 - - F4:
     - 1
   - W1:
     - 1
-  - XM:
-    - 5
+  - K1:
+    - A1
 - - XB:
     - 1
   - W2:
@@ -216,4 +255,16 @@ connections:
   - W8:
     - 1
   - MOT_R:
+    - 2
+- - F7:
+    - 1
+  - W9:
+    - 1
+  - XM:
+    - 5
+- - J4:
+    - 6
+  - W10:
+    - 1
+  - F7:
     - 2

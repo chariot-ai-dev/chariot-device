@@ -16,6 +16,7 @@ Record every measured value in the right-hand column of a printed copy.
 | 0.6 | Ethernet switch label: DC input range | must include 20 to 30 V, else feed it from X12 |
 | 0.7 | Logic board, nothing plugged in: +5V rail to GND, +3V3 rail to GND, VBRK (J4.1) to PGND (J4.2) | no short (> 1 k) |
 | 0.8 | Logic board: every link of docs/board-links.md ticked; polarity of C5, D3, D4, D5, D10 to D13 (band = K), Q1 / Q2 pinout G-D-S, U1 / U3 / U2 pin 1 | correct |
+| 0.8b | J2.8 and J3.8 to the GND rail | 10 ohm each (R8, R9) |
 | 0.9 | Logic board: U1 pins 11 to 18 to GND | 10 k each (RN2); U1 pins 2 to 9 to GND: 10 k each (RN1) |
 | 0.10 | Power wiring: F1 within 20 cm of BAT+, all lugs crimped and tight, B- of both drivers to XN | pull test on every lug |
 | 0.11 | TVS D2 band to VMOT, bulk capacitors + to B+ | correct |
@@ -31,8 +32,8 @@ Record every measured value in the right-hand column of a printed copy.
 | 1.5 | Stop the square wave (leave it high, then low) | OE# back to 5 V after about 10 ms, both times |
 | 1.6 | With the square wave on, put 3.3 V on each U1 input in turn | the matching output goes to 5 V, the others stay 0 V |
 | 1.7 | 24 V, limit 50 mA, between J4.1 (+) and J4.2: measure ESTOP_SENSE with 3.3 V on the +3V3 rail | low with 24 V, high without |
-| 1.8 | 5 V through 1 k into J2.5, J2.6, J3.5, J3.6 in turn; then 24 V through 3.3 k (7 mA) | header node about 0.75 V; then <= 1.4 V. Never above 1.5 V |
-| 1.9 | 29 V on J4.5 | VBAT_SENSE node 1.5 V without the AI-64 |
+| 1.8 | 5 V through 1 k into J2.5, J2.6, J3.5, J3.6 in turn; then 24 V through 3.3 k (7 mA) | header node about 0.54 V; then 1.2 to 1.4 V (clamp). Never above 1.5 V |
+| 1.9 | 29 V on J4.5, then on J4.6 | VBAT_SENSE, then VMOT_SENSE node: 1.5 V without the AI-64 |
 
 ## 2. AI-64 with the logic board, no 24 V
 
@@ -52,10 +53,10 @@ Record every measured value in the right-hand column of a printed copy.
 | # | Do | Expect |
 |---|---|---|
 | 3.1 | Bench supply 24 V, limit 3 A, in place of the battery | converters start: 5 V and 12 V present; cameras and switch up |
-| 3.2 | E-stop released | K1 closes, VMOT = 24 V, ESTOP_SENSE low |
-| 3.3 | Press the e-stop | K1 opens, VMOT decays to 0 V, ESTOP_SENSE high, AI-64 keeps running |
+| 3.2 | E-stop released | K1 closes, VMOT = 24 V, VBRK = 24 V, ESTOP_SENSE low, VMOT_SENSE = VBAT_SENSE |
+| 3.3 | Press the e-stop | K1 opens, VBRK = 0 V at once, ESTOP_SENSE high, VMOT_SENSE decays to 0, AI-64 keeps running |
 | 3.4 | BRAKE_L, then BRAKE_R high (DRV_ARM toggling) | the brake clicks free; brake current per coil: write it down (expect 0.3 to 0.7 A) |
-| 3.5 | Brake released, press the e-stop | brake engages at once |
+| 3.5 | Brake released, press the e-stop | brake engages at once, even while VMOT is still decaying |
 | 3.6 | Brake released, stop DRV_ARM | brake engages within about 0.1 s |
 | 3.7 | Supply raised to 29.2 V | nothing but D2 leakage (< 1 mA extra); VBAT_SENSE reads 29.2 V |
 
@@ -73,7 +74,8 @@ Record every measured value in the right-hand column of a printed copy.
 |---|---|---|
 | 5.1 | Bench supply 24 V limited to 5 A; release brakes; 10 % duty forward and reverse, each motor | smooth rotation, right direction; note which sign is forward |
 | 5.2 | Clamp meter on one motor lead against the ADC reading at 3 or 4 loads | amps per ADC volt: store the calibration per channel |
-| 5.3 | E-stop while turning at 30 % | motors coast, brakes engage, no reset of the AI-64, VMOT spike < 40 V on the scope |
+| 5.3 | E-stop while turning at 30 % | brakes engage at once, motors stop, no reset of the AI-64, VMOT spike < 40 V on the scope |
+| 5.3b | Release the e-stop without a new arm command | nothing moves, brakes stay applied |
 | 5.4 | Stop DRV_ARM while turning | same, within 10 ms + brake delay |
 
 ## 6. Battery, motors loaded, current limit
@@ -82,5 +84,5 @@ Record every measured value in the right-hand column of a printed copy.
 |---|---|---|
 | 6.1 | Battery voltage below 27.4 V (rest it after charging) | else the BTS7960 over-voltage lock-out may stop the bridges |
 | 6.2 | Firmware current limit 10 A per motor; chair on blocks, then on the ground at walking pace | no fuse, heatsinks < 60 C after 5 minutes |
-| 6.3 | Gentle deceleration from full prototype speed; watch VBAT_SENSE | bus stays below 27.5 V |
-| 6.4 | Raise the limit in steps to 15 A continuous / 22 A peak | F1 30 A holds; wiring stays cool |
+| 6.3 | Gentle deceleration from full prototype speed; watch VMOT_SENSE | bus stays below 27.5 V |
+| 6.4 | Raise the limit in steps to 15 A continuous / 22 A peak | F1 40 A holds; wiring stays cool |

@@ -80,7 +80,7 @@ connectors:
     bgcolor: '#EEEEEE'
     show_pincount: false
   J4:
-    type: Cape screw terminal,<br/>5-way, 5.08 mm (24 V<br/>side)
+    type: Cape screw terminal,<br/>6-way, 5.08 mm (24 V<br/>side)
     pins:
     - 5
     pinlabels:
@@ -99,7 +99,7 @@ cables:
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
-    notes: AWG 18
+    notes: AWG 18; fuse holder at the bus<br/>bar, lead under 10 cm
   W2:
     category: bundle
     wirecount: 1

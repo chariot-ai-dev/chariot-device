@@ -96,7 +96,7 @@ def bom():
         (1, "", "Ring terminals M6 / M8 for 4-6 mm2, 20 pcs; ferrules 0.75 mm2, 50 pcs", "", "buy"),
         (1, "", "Wire 0.75 mm2 (AWG 18) red/black/yellow/pink/brown, 5 m each", "", "buy"),
         (1, "", "Hook-up wire 0.25 mm2 (AWG 24) solid core, 6 colours (cape links)", "", "buy"),
-        (2, "", "DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4", "", "buy"),
+        (3, "", "DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4", "", "buy"),
         (1, "", "Heat-shrink assortment; cable ties; DIN rail 35 mm (switch, terminal blocks)", "", "buy"),
         (5, "", "Ethernet patch cable Cat5e, lengths to suit (4 cameras + AI-64)", "", "buy"),
     ]

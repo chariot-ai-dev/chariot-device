@@ -33,14 +33,15 @@ PLACE = {
     "R12A": TWO(10, 4), "R12B": TWO(14, 4), "C12": TWO(18, 4), "D12": TWO(22, 4),
     "R13A": TWO(10, 5), "R13B": TWO(14, 5), "C13": TWO(18, 5), "D13": TWO(22, 5),
     "R20": TWO(10, 6), "R21": TWO(14, 6), "C20": TWO(18, 6),
+    "R22": TWO(17, 7), "R23": TWO(17, 8), "C21": TWO(10, 1), "R8": TWO(3, 5), "R9": TWO(3, 6),
     # driver connectors, level shifter, dead-man
     "J2": (3, 7, "2x4", 1), "J3": (8, 7, "2x4", 1),
     "U1": (3, 13, "dip", 1), "RN1": (3, 14, "h", 1), "RN2": (4, 9, "h", 1),
     "C3": TWO(2, 10, "v"), "C5": (13, 15, "h", 1),
-    "U3": (13, 13, "dip", 1), "R1": TWO(13, 14), "R3": TWO(17, 14), "R2": TWO(13, 9),
+    "U3": (13, 13, "dip", 1), "R1": TWO(13, 14), "R3": TWO(20, 15), "R2": TWO(13, 9),
     "C6": TWO(17, 9), "C7": TWO(16, 15),
     # brakes + e-stop sense
-    "J4": (22, 14, "h", 2), "Q1": (22, 12, "h", 1), "Q2": (26, 12, "h", 1),
+    "J4": (20, 14, "h", 2), "Q1": (22, 12, "h", 1), "Q2": (26, 12, "h", 1),
     "R4": TWO(21, 11), "R5": TWO(25, 11), "D3": TWO(21, 10), "D4": TWO(25, 10),
     "U2": (22, 9, "dip", 1), "R6": TWO(24, 9), "D5": TWO(24, 8), "R7": TWO(24, 7), "C4": TWO(24, 6),
 }
@@ -161,7 +162,7 @@ def main():
         s.append(f'<text x="{tx}" y="{ty}" font-size="11.5" font-weight="bold" text-anchor="middle" '
                  f'fill="{"white" if dark else "black"}" paint-order="stroke" stroke="{fill}" stroke-width="5"{rot}>{ref}</text>')
     notes = ["IMU 1 (GY-521) plugs into J8 and overhangs the left edge; IMU 2 plugs into J9 and overhangs the right edge.",
-             "J4 = 5.08 mm screw terminal (24 V side): wires leave over the P8 edge. Q1 / Q2 stand upright (TO-220).",
+             "J4 = 6-way 5.08 mm screw terminal (24 V side): wires leave over the P8 edge. Q1 / Q2 stand upright (TO-220).",
              "Orange header pins are used; every other header pin stays unconnected."]
     for i, t in enumerate(notes):
         s.append(f'<text x="{X0-110}" y="{H-70+i*20}" font-size="13">{t}</text>')

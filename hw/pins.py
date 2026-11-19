@@ -70,8 +70,8 @@ PINS = [
         "while the edges keep coming; static high, static low or hi-Z = all 8 outputs "
         "off within ~10 ms (motors off, brakes applied)"),
     Pin("ESTOP_SENSE", "P8_12", "AH28", "GPIO0_59", 7, 0xF0, Z, "in", "3.3 V", "safety",
-        "optocoupler U2, pull-up to 3V3: LOW = motor bus live, HIGH = e-stop open "
-        "(or wire broken)"),
+        "optocoupler U2 on the brake supply (taken after the e-stop button), pull-up to "
+        "3V3: LOW = e-stop loop closed, HIGH = e-stop pressed, fuse blown or wire broken"),
     # ---- current / voltage sense: MCU_ADC0 (1.8 V!) -----------------------------
     Pin("IS_L_FWD", "P9_39", "K25", "MCU_ADC0_AIN0", 0, 0x130, Z + " (MCU_ADC0)", "analog",
         "0..1.8 V", "adc", "left R_IS through divider (header <= 1.8 V; the board halves it again: 10 k + 10 k)", ball_off="AJ28", pad_off=0xDC,
@@ -86,8 +86,12 @@ PINS = [
         "0..1.8 V", "adc", "right L_IS through divider", ball_off="AH29", pad_off=0xE4,
         domain="WKUP"),
     Pin("VBAT_SENSE", "P9_35", "K29", "MCU_ADC0_AIN6", 0, 0x148, Z + " (MCU_ADC0)", "analog",
-        "0..1.8 V", "adc", "battery voltage through 180 k : 10 k", ball_off="AH27",
+        "0..1.8 V", "adc", "battery voltage through 180 k : 10 k (29.2 V = 1.04 V at the header with the board's 20 k load)", ball_off="AH27",
         pad_off=0xE0, domain="WKUP"),
+    Pin("VMOT_SENSE", "P9_37", "K28", "MCU_ADC0_AIN2", 0, 0x138, Z + " (MCU_ADC0)", "analog",
+        "0..1.8 V", "adc", "motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): "
+        "e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V",
+        ball_off="AG28", pad_off=0xE8, domain="WKUP", status="proposed"),
     # ---- IMUs + compass: I2C (the user's stock is I2C: 2 x MPU-6050 + LIS3MDL board) ----
     Pin("I2C_SCL", "P9_19", "W5", "I2C2_SCL", 4, 0x208, Z, "od", "3.3 V", "imu",
         "main_i2c2 (proposed to opus): open drain, pull-ups are on the sensor breakouts; "
@@ -132,8 +136,8 @@ AVOID = [
     ("P9_17 / P9_18 / P9_21 / P9_22 / P9_23", "AC21 / AH22 / AJ22 / AC22 / AG20",
      "McSPI6 (CS0, D1, D0, CLK, CS1): reserved for a later SPI IMU, not wired on this board"),
     ("P9_24 / P9_26", "Y5 / Y1", "main_uart2: reserved by the TI firmware (pascal)"),
-    ("P9_37 / P9_38", "K28+AG28 / L28+AG27", "analog inputs AIN2 / AIN3 (spare): never a "
-                                              "3.3 V digital signal (old UART4 plan dropped)"),
+    ("P9_38", "L28+AG27", "analog input AIN3 (spare): never a 3.3 V digital signal "
+                          "(old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE)"),
 ]
 
 BY_SIGNAL = {p.signal: p for p in PINS}

@@ -23,7 +23,7 @@ connectors:
     pins:
     - 1
     - 2
-    subtype: 1 A
+    subtype: 3 A
     bgcolor: '#FFF8DC'
     show_pincount: false
   S1:
@@ -105,7 +105,7 @@ cables:
     show_name: false
     show_wirecount: false
     gauge: 0.75 mm2
-    notes: AWG 18
+    notes: AWG 18; fuse holder at the bus<br/>bar, lead under 10 cm
   W4:
     category: bundle
     wirecount: 1

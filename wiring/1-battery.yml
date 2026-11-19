@@ -22,7 +22,7 @@ connectors:
     pins:
     - 1
     - 2
-    subtype: 30 A
+    subtype: 40 A
     bgcolor: '#FFF8DC'
     show_pincount: false
   XP:

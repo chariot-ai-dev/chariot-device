@@ -21,7 +21,7 @@
     (property "Value" "F1" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Fuse 30 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Fuse 40 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "F1_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "F1_1_1"
@@ -87,7 +87,7 @@
     (property "Value" "F3" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Inline blade fuse holder + 1 A fuse (contactor coil)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Inline blade fuse holder + 3 A fuse (e-stop loop: contactor coil + brakes)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "F3_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "F3_1_1"
@@ -245,10 +245,10 @@
   (global_label "GND" (shape passive) (at 45.72 41.91 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "61999feb-e641-5ec3-9a07-768b1f6fe274") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:F1") (at 52.07 57.15 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "af8451e1-3f36-58c1-8b40-d5ec725b600b")
     (property "Reference" "F1" (at 52.07 52.28 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "30 A: Main fuse" (at 52.07 54.38 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "40 A: Main fuse" (at 52.07 54.38 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 52.07 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 52.07 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Fuse 30 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+" (at 52.07 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Fuse 40 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+" (at 52.07 57.15 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "ed3d41ee-4cbd-58c7-a95b-03e833899062"))
     (pin "2" (uuid "64411fdf-0530-5672-b329-c23eb0dadf0d"))
     (instances (project "wc-prototype" (path "/e4800488-e585-5498-9db7-1455f6d06136/e7ae4d51-e442-55d6-914f-ea23162596e1" (reference "F1") (unit 1))))
@@ -331,10 +331,10 @@
   (global_label "VLOGIC" (shape passive) (at 60.96 133.35 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8f4e2390-2974-5a81-bd01-86af88f39a5b") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:F3") (at 52.07 146.05 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7de96ab-dbbc-5920-babf-934a647a4ef1")
     (property "Reference" "F3" (at 52.07 141.18 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1 A: E-stop loop fuse" (at 52.07 143.28 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "3 A: E-stop loop fuse" (at 52.07 143.28 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 52.07 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 52.07 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Inline blade fuse holder + 1 A fuse (contactor coil)" (at 52.07 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Inline blade fuse holder + 3 A fuse (e-stop loop: contactor coil + brakes)" (at 52.07 146.05 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "63401bc3-8e78-5608-bcf8-651fac48761a"))
     (pin "2" (uuid "305f8e6f-f48d-5855-8ccc-06955ed744fe"))
     (instances (project "wc-prototype" (path "/e4800488-e585-5498-9db7-1455f6d06136/e7ae4d51-e442-55d6-914f-ea23162596e1" (reference "F3") (unit 1))))

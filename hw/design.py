@@ -74,9 +74,9 @@ part("JDC", "AI-64 barrel jack 5 V (5.5 / 2.1 mm, centre +)", [("+", "+5V"), ("-
 # power path (terminal blocks / bolted lugs, NOT on the breadboard)
 part("BT1", "Battery LiFePO4 8S, 25.6 V", [("+", "BAT+"), ("-", "BAT-")], kind="battery",
      buy=False, where="power", desc="LiFePO4 8S battery with BMS (have)")
-two("F1", "Main fuse", "30 A", kind="fuse", where="power",
-    desc="Fuse 30 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+",
-    mpn="Littelfuse MIDI 30 A 0498030")
+two("F1", "Main fuse", "40 A", kind="fuse", where="power",
+    desc="Fuse 40 A, 32 V DC min. (MIDI / maxi blade) + holder, within 20 cm of BAT+",
+    mpn="Littelfuse MIDI 40 A 0498040")
 part("XP", "VBAT_F distribution (after main fuse)",
      [(1, "VBAT_F"), (2, "VBAT_F"), (3, "VBAT_F"), (4, "VBAT_F")], kind="bus", where="power",
      desc="Power distribution block / stud, 4 ways, 40 A", mpn="generic")
@@ -88,10 +88,12 @@ part("XM", "VMOT distribution (after e-stop contactor)",
      where="power", desc="Power distribution block / stud, 5 ways, 40 A", mpn="generic")
 two("F2", "Always-on fuse", "5 A", kind="fuse", where="power",
     desc="Inline blade fuse holder + 5 A fuse (always-on branch: both converters)", mpn="generic ATO")
-two("F3", "E-stop loop fuse", "1 A", kind="fuse", where="power",
-    desc="Inline blade fuse holder + 1 A fuse (contactor coil)", mpn="generic ATO")
+two("F3", "E-stop loop fuse", "3 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 3 A fuse (e-stop loop: contactor coil + brakes)", mpn="generic ATO")
+two("F7", "VMOT sense fuse", "1 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar", mpn="generic ATO")
 two("F4", "Brake fuse", "2 A", kind="fuse", where="power",
-    desc="Inline blade fuse holder + 2 A fuse (brake coils, e-stop sense)", mpn="generic ATO")
+    desc="Inline blade fuse holder + 2 A fuse (brake coils, e-stop sense), fed from the e-stop loop", mpn="generic ATO")
 part("PS1", "DC-DC 24 V to 5 V 10 A (Daygreen B10-1224-05)",
      [("IN+", "+IN"), ("IN-", "-IN"), ("OUT+", "+OUT 5 V"), ("OUT-", "-OUT")], kind="dcdc",
      where="power", buy=False,
@@ -126,7 +128,7 @@ part("K1", "E-stop contactor 24 V coil, >= 50 A DC",
      [("A1", "COIL+"), ("A2", "COIL-"), ("1", "IN"), ("2", "OUT")], kind="contactor",
      where="power",
      desc="DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open)",
-     mpn="Albright SW60 24 V / TE EV200")
+     mpn="TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush")
 two("D1", "Coil flyback diode", "1N4007", a="A", b="K", kind="diode", where="power",
     desc="Diode 1N4007 across the contactor coil", mpn="1N4007")
 two("D2", "TVS on the motor bus", "5KP28A", a="A", b="K", kind="tvs", where="power",
@@ -199,10 +201,10 @@ for q, r, d, side in (("Q1", "R4", "D3", "left"), ("Q2", "R5", "D4", "right")):
          [("G", "G"), ("D", "D"), ("S", "S")], kind="nmos", value="IRLZ44N", where="cape",
          desc="N-MOSFET 55 V logic level (RDS(on) specified at 4-5 V), TO-220",
          mpn="Infineon IRLZ44NPBF")
-    two(r, "Gate resistor", "100 R", kind="r", where="cape", desc="Resistor 100 R 1/4 W", mpn="generic")
+    two(r, "Gate resistor", "470 R", kind="r", where="cape", desc="Resistor 470 R 1/4 W", mpn="generic")
     two(d, f"Flyback diode, {side} brake", "UF4007", a="A", b="K", kind="diode", where="cape",
         desc="Ultrafast diode 1 A 1000 V", mpn="UF4007")
-part("XB", "VBRK terminal (brake supply after F4)",
+part("XB", "VBRK terminal (brake supply: e-stop loop, after F4)",
      [(1, "VBRK"), (2, "VBRK"), (3, "VBRK"), (4, "VBRK")],
      kind="bus", where="power", desc="Terminal block 4-way (Wago 221 or screw strip)",
      mpn="Wago 221-415 or similar")
@@ -238,9 +240,17 @@ two("R20", "VBAT divider top", "180 k", kind="r", where="cape", desc="Resistor 1
 two("R21", "VBAT divider bottom", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
 two("C20", "VBAT filter", "100 nF", kind="c", where="cape",
     desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
-for r, what in (("R30", "GPS TX"), ("R31", "GPS RX"), ("R32", "ELRS TX"), ("R33", "ELRS RX")):
-    two(r, f"Series protection, {what}", "470 R", kind="r", where="cape",
-        desc="Resistor 470 R 1/4 W", mpn="generic")
+for r, what, v in (("R30", "GPS TX into the AI-64", "2.2 k"), ("R31", "AI-64 TX to GPS", "470 R"),
+                   ("R32", "ELRS TX into the AI-64", "2.2 k"), ("R33", "AI-64 TX to ELRS", "470 R")):
+    two(r, f"Series protection, {what}", v, kind="r", where="cape",
+        desc=f"Resistor {v} 1/4 W", mpn="generic")
+for r, side in (("R8", "left"), ("R9", "right")):
+    two(r, f"Ground-loop limiter, {side} driver logic GND", "10 R", kind="r", where="cape",
+        desc="Resistor 10 R 1/2 W flameproof (fusible)", mpn="generic metal film, fusible")
+two("R22", "VMOT divider top", "180 k", kind="r", where="cape", desc="Resistor 180 k 1/4 W 1 %", mpn="generic")
+two("R23", "VMOT divider bottom", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
+two("C21", "VMOT filter", "100 nF", kind="c", where="cape",
+    desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
 
 # connectors on the logic board (pin order of J2 / J3 = pin order of the IBT-2 header)
 _drv = [(1, "RPWM"), (2, "LPWM"), (3, "R_EN"), (4, "L_EN"), (5, "R_IS"), (6, "L_IS"),
@@ -251,9 +261,9 @@ part("J2", "Cape connector to the LEFT driver, 2 x 4 box header", _drv, kind="co
 part("J3", "Cape connector to the RIGHT driver, 2 x 4 box header", _drv, kind="conn", where="cape",
      desc="Box header 2 x 4, 2.54 mm + 8-way ribbon cable with IDC sockets (to IBT-2)",
      mpn="generic 2x4 IDC")
-part("J4", "Cape screw terminal, 5-way, 5.08 mm (24 V side)",
-     [(1, "VBRK"), (2, "PGND"), (3, "BRK_L-"), (4, "BRK_R-"), (5, "VBAT_SNS")],
-     kind="conn", where="cape", desc="PCB screw terminal 5-way, 5.08 mm (2-way + 3-way)",
+part("J4", "Cape screw terminal, 6-way, 5.08 mm (24 V side)",
+     [(1, "VBRK"), (2, "PGND"), (3, "BRK_L-"), (4, "BRK_R-"), (5, "VBAT_SNS"), (6, "VMOT_SNS")],
+     kind="conn", where="cape", desc="PCB screw terminal 6-way, 5.08 mm (2 x 3-way)",
      mpn="Phoenix MKDS 1,5 or generic")
 _uart = [(1, "5V"), (2, "GND"), (3, "TX>"), (4, "<RX")]
 part("J6", "Cape connector GPS, 4-pin JST-XH", [(1, "5V"), (2, "GND"), (3, "to GPS RX"), (4, "from GPS TX")],
@@ -321,7 +331,7 @@ W(D, "VBAT_F", "F1.2", "XP.1", "RD", TRUNK)
 W(D, "GND", "BT1.-", "XN.1", "BK", TRUNK)
 
 D = "2-supply"      # always on: stays powered when the e-stop opens
-W(D, "VBAT_F", "XP.3", "F2.1", "RD", AUX)
+W(D, "VBAT_F", "XP.3", "F2.1", "RD", AUX, "fuse holder at the bus bar, lead under 10 cm")
 W(D, "VLOGIC", "F2.2", "PS1.IN+", "RD", AUX)
 W(D, "GND", "XN.5", "PS1.IN-", "BK", AUX)
 W(D, "+5V_IN", "PS1.OUT+", "JDC.+", "RD", AUX, "max. 50 cm; 5.0-5.2 V at the plug under load")
@@ -346,7 +356,7 @@ W(D, "ETH_UPLINK", "SW1.P5", "ETH.RJ45", "BU", ETHC)
 D = "3-estop"
 W(D, "VBAT_F", "XP.2", "K1.1", "RD", TRUNK)
 W(D, "VMOT", "K1.2", "XM.1", "OG", TRUNK)
-W(D, "VBAT_F", "XP.4", "F3.1", "RD", AUX)
+W(D, "VBAT_F", "XP.4", "F3.1", "RD", AUX, "fuse holder at the bus bar, lead under 10 cm")
 W(D, "ESTOP_LOOP", "F3.2", "S1.1", "YE", AUX)
 W(D, "K1_COIL", "S1.2", "K1.A1", "YE", AUX)
 W(D, "GND", "K1.A2", "XN.6", "BK", AUX)
@@ -427,19 +437,21 @@ W(D, "GND", "AI64.P8_1", "BB.GND", "BK")
 W(D, "GND", "AI64.P8_2", "BB.GND", "BK")
 # driver logic supply + ribbon cables to the drivers
 W(D, "+5V", "BB.5V", "J2.7", "RD")
-W(D, "GND", "BB.GND", "J2.8", "BK")
+W(D, "GND", "BB.GND", "R8.1", "BK")
+W(D, "L_DRV_GND", "R8.2", "J2.8", "BK", BRD, "10 R limits a fault current through the ribbon ground")
 W(D, "+5V", "BB.5V", "J3.7", "RD")
-W(D, "GND", "BB.GND", "J3.8", "BK")
+W(D, "GND", "BB.GND", "R9.1", "BK")
+W(D, "R_DRV_GND", "R9.2", "J3.8", "BK", BRD, "10 R limits a fault current through the ribbon ground")
 _rib = ["BN", "RD", "OG", "YE", "GN", "BU", "VT", "GY"]
-_ribnet = {"J2": ["L_RPWM", "L_LPWM", "L_EN", "L_EN", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "GND"],
-           "J3": ["R_RPWM", "R_LPWM", "R_EN", "R_EN", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "GND"]}
+_ribnet = {"J2": ["L_RPWM", "L_LPWM", "L_EN", "L_EN", "IS_L_FWD_RAW", "IS_L_REV_RAW", "+5V", "L_DRV_GND"],
+           "J3": ["R_RPWM", "R_LPWM", "R_EN", "R_EN", "IS_R_FWD_RAW", "IS_R_REV_RAW", "+5V", "R_DRV_GND"]}
 for j, m in (("J2", "M1"), ("J3", "M2")):
     for k in range(8):
         W("5-motor-signals", _ribnet[j][k], f"{j}.{k+1}", f"{m}.{k+1}", _rib[k], RIB)
 
 # ---- 3 brakes + e-stop sense -------------------------------------------------
 D = "b-brakes-estop"
-W("6-brakes", "VMOT", "XM.5", "F4.1", "OG", AUX)
+W("6-brakes", "K1_COIL", "K1.A1", "F4.1", "YE", AUX, "brake supply taken after the e-stop button: S1 cuts it directly")
 W("6-brakes", "VBRK", "F4.2", "XB.1", "PK", AUX)
 W("6-brakes", "VBRK", "XB.2", "J4.1", "PK", AUX)
 W("6-brakes", "GND", "XN.7", "J4.2", "BK", AUX, "brake current returns here, not through the AI-64")
@@ -486,6 +498,14 @@ for sig, src, n in SENSE:
     W(D, "GND", f"D{n}.K", "BB.GND", "BK")
 W("2-supply", "VLOGIC", "F2.2", "J4.5", "RD", AUX, "battery voltage sense, after the 5 A fuse")
 W(D, "VLOGIC", "J4.5", "R20.1", "RD")
+W("6-brakes", "VMOT", "XM.5", "F7.1", "OG", AUX, "fuse at the bus bar")
+W("6-brakes", "VMOT_SNS", "F7.2", "J4.6", "OG", AUX)
+W(D, "VMOT_SNS", "J4.6", "R22.1", "OG")
+W(D, "VMOT_SENSE", "R22.2", "R23.1", "GY", JOIN)
+W(D, "VMOT_SENSE", "R22.2", "C21.1", "GY", JOIN)
+W(D, "VMOT_SENSE", "R22.2", ai("VMOT_SENSE"), "GY")
+W(D, "GND", "R23.2", "BB.GND", "BK")
+W(D, "GND", "C21.2", "BB.GND", "BK")
 W(D, "VBAT_SENSE", "R20.2", "R21.1", "WH", JOIN)
 W(D, "VBAT_SENSE", "R20.2", "C20.1", "WH", JOIN)
 W(D, "VBAT_SENSE", "R20.2", ai("VBAT_SENSE"), "WH")

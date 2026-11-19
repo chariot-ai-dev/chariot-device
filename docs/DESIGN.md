@@ -17,23 +17,32 @@ and terminal blocks: diagrams 1 to 4 in `out/wiring/`.
 ## 2. Power network
 
 ```
-BT1 8S LiFePO4 --F1 30 A--+-- XP (VBAT_F) --+-- F2 5 A --+-- PS1 5 V 10 A --> AI-64 barrel jack   ALWAYS ON
+BT1 8S LiFePO4 --F1 40 A--+-- XP (VBAT_F) --+-- F2 5 A --+-- PS1 5 V 10 A --> AI-64 barrel jack   ALWAYS ON
                           |                 |            +-- PS2 12 V 3 A --> X12: 4 cameras, fan
                           |                 |            +-- F6 1 A ------> Ethernet switch
                           |                 |            +-- J4.5 --------> battery voltage sense
-                          |                 +-- F3 1 A -- S1 e-stop (NC) -- K1 coil
+                          |                 +-- F3 3 A -- S1 e-stop (NC) --+-- K1 coil
+                          |                 |                              +-- F4 2 A --> XB (VBRK): brakes, e-stop sense
                           |                 +-- K1 contact --> XM (VMOT) --+-- M1 B+, M2 B+ (+ C1, C2)
                           |                                                +-- D2 TVS
-                          |                                                +-- F4 2 A --> XB (VBRK): brakes, e-stop sense
+                          |                                                +-- F7 1 A --> J4.6: VMOT sense
 BT1- ---------------------+-- XN: the single ground star point
 ```
 
-* The e-stop opens K1: VMOT falls, so the motors **and** the brake supply are cut (brakes engage by
-  spring). The controller, cameras and network stay powered.
+* The e-stop button S1 itself interrupts two things: the K1 coil (K1 opens, the motors lose the
+  battery) and the brake supply VBRK (brakes engage by spring). The brake supply is deliberately
+  NOT taken from VMOT: after K1 opens, the bulk capacitors and a rolling motor keep VMOT up and
+  would hold the brakes released. The controller, cameras and network stay powered.
+* A welded K1 cannot keep the brakes released. It is detected by VMOT_SENSE (P9_37): e-stop
+  open (ESTOP_SENSE high) but VMOT still at battery voltage.
+* The firmware must require a new arm command after the e-stop is released.
 * Wire sizes: 6 mm2 (AWG 10) battery to F1 to XP to K1 to XM and BT1- to XN (both motors, 30 A fuse);
   4 mm2 (AWG 12) per motor branch and motor lead (15 A continuous, 22 A peak); 0.75 mm2 (AWG 18)
   for every fused auxiliary branch (max. 5 A).
-* F1 30 A is the reduced-power prototype limit (two motors at 15 A continuous). Fuse within 20 cm of BAT+.
+* F1 40 A (6 mm2 is good for it): two motors at 15 A continuous plus the always-on branch must not
+  sit at the fuse rating, because a blown F1 also takes the controller down. Within 20 cm of BAT+.
+* F2, F3, F7 sit in holders directly at the bus bar (lead under 10 cm): the thin wire behind
+  them is otherwise only protected by F1.
 * Both converters are non-isolated (Daygreen sheet: "NON-ISOLATED"; QIF: **VERIFY** continuity
   IN- to OUT-): their outputs share the battery negative. Daygreen input range 10 to 30 V:
   29.2 V (full charge) is inside, with 0.8 V margin: do not connect a charger while it is on the chair.
@@ -66,12 +75,19 @@ ramp speed down gently. Long term: drivers rated for 36 V or more.
   with short leads: absorbs the spike when K1 opens under load or the battery lead comes off
   while a motor regenerates. At 29.2 V it only leaks.
 * C1 / C2 2200 uF 63 V low-ESR directly in each driver's B+ / B- terminals: PWM ripple current.
-* Inrush: closing K1 charges 4400 uF from the battery in one step. Use a contactor with DC-rated
-  contacts of 50 A or more; a pre-charge resistor is deliberately not fitted because it would
-  bridge the e-stop contact. Never close K1 with the motors commanded.
+* Inrush: closing K1 charges 4400 uF from the battery in one step (some hundred amps for under a
+  millisecond). Use a contactor with a high make rating (TE EV200 class); a small 50 A contactor
+  can weld. A pre-charge resistor is deliberately not fitted because it would bridge the e-stop
+  contact. Never close K1 with the motors commanded.
+* Regeneration (open issue): a braking motor pushes current back into the bus. Into a full
+  battery the BMS may disconnect; with K1 open the bus floats. Then only D2 limits the voltage,
+  and a TVS absorbs pulses, not continuous power. Prototype rules: charge to 28.0 V at most,
+  limit deceleration in firmware, watch VMOT_SENSE and stop driving above 27.4 V. Proper fix
+  for the real chair: a brake chopper (MOSFET + about 2 ohm 100 W resistor switched at 30.5 V).
 * D1 1N4007 across the K1 coil; D3 / D4 UF4007 across each brake coil (cathode to VBRK).
-  The plain diode makes a brake engage about 50 to 100 ms late after its MOSFET opens; when the
-  e-stop cuts VBRK the coil current dies through the same diode.
+  The plain diode makes a brake engage about 50 to 100 ms late. Faster option for later: an
+  18 V zener in series with each flyback diode (drain then peaks at 48 V, IRLZ44N is 55 V).
+* Gate resistors R4 / R5 470 R keep the U1 output current under its 25 mA limit.
 
 ## 3. Logic levels to the BTS7960 modules
 
@@ -89,8 +105,12 @@ The IBT-2 module buffers RPWM, LPWM, R_EN, L_EN with a 74HC244 supplied from hea
   of DRV_ARM. The firmware toggles DRV_ARM from its 1 kHz thread; a halted, crashed, reset or
   unpowered core stops the edges and all 8 outputs go hi-Z within about 10 ms.
 * With U1 hi-Z, RN2 (8 x 10 k) pulls RPWM, LPWM, R_EN, L_EN and both brake gates low: bridges
-  disabled (BTS7960 INH low = sleep), brakes applied. The module's own input pull-downs do the
-  same if the ribbon cable is unplugged.
+  disabled (BTS7960 INH low = sleep), brakes applied. The module's own input pull-downs
+  (**VERIFY**, bring-up 0.2) do the same if a ribbon wire breaks or the cable is unplugged.
+* The IBT-2 header is not keyed: mark pin 1 (RPWM) on both ends. A ribbon plugged in turned by
+  180 degrees connects U1 outputs to the module's VCC / GND pins.
+* Linux must leave the pad pull-ups of these pins off: a 20 k pull-up against the 10 k of RN1
+  would put a U1 input at 1.1 V.
 * RN1 (8 x 10 k) holds the U1 inputs low while the AI-64 pins are hi-Z (reset, boot, before
   pinmux), so even an enabled U1 outputs low.
 * R1 holds DRV_ARM low at boot; U3's 1CLR# is tied high and 1A# low, so the only trigger is a
@@ -124,15 +144,16 @@ The header never exceeds about 1.4 V, so the 1.8 V rule holds whether or not the
 38 or 70 mA per LSB at 12 bit). kILIS spreads by +-30 %: calibrate each channel against a
 clamp meter. A reading stuck near the clamp level means the driver reports a fault.
 
-VBAT_SENSE: 180 k / 10 k from VLOGIC (battery after F2) into P9_35: 29.2 V gives 1.04 V at
-the header with the AI-64's 20 k load (1.54 V without), 0.52 V at the ADC ball. With the AI-64
-off the divider can push at most 0.16 mA into the pin.
+VBAT_SENSE (P9_35) and VMOT_SENSE (P9_37): 180 k / 10 k from VLOGIC (battery after F2) and
+from VMOT (through F7): 29.2 V gives 1.04 V at the header with the AI-64's 20 k load (1.54 V
+without), 0.52 V at the ADC ball; scale 28.0 V per volt at the header. With the AI-64 off a
+divider can push at most 0.16 mA into the pin.
 
 ## 5. E-stop sense
 
-VBRK (present only while K1 is closed) drives the PC817 LED through R6 10 k: 2.3 to 2.8 mA.
+VBRK (present only while the e-stop button is closed and F3 / F4 are intact) drives the PC817 LED through R6 10 k: 2.3 to 2.8 mA.
 The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturated with CTR of
-50 % or more). LOW = motor bus live, HIGH = e-stop open, fuse F4 blown or wire broken. C4 gives
+50 % or more). LOW = e-stop loop closed, HIGH = e-stop pressed, fuse blown or wire broken. C4 gives
 1 ms filtering. The LED side is galvanically separate from the 3.3 V side.
 
 ## 6. Sensors and radio
@@ -146,18 +167,28 @@ The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturate
 * Mount both IMUs rigidly on the cape (sockets J8 / J9), the cape near the chair's centre.
   Compass on a 20 to 30 cm lead, away from motors, battery cables and the contactor.
 * McSPI6 (P9_17, 18, 21, 22, 23) stays reserved and unwired.
-* GPS on main_uart6, ELRS on main_uart8. Each UART line has 470 R in series (R30 to R33): limits
-  the current into an unpowered pin if one side is off.
+* GPS on main_uart6, ELRS on main_uart8. Series resistors: 2.2 k in the lines into the AI-64
+  (R30, R32: at most 1.5 mA into the pin if the SoC is off while the module is powered), 470 R
+  in the lines out of the AI-64 (R31, R33).
 * P9_33, P9_35 to P9_40 are analog only. P9_37 / P9_38 are spare analog inputs, never UART.
 
 ## 7. Grounding
 
 One star point: the bus bar XN at the battery negative. Each BTS7960 B- has its own 4 mm2 wire
-to XN. The logic board is bonded to XN once, by the J4.2 wire (brake return and e-stop sense
-LED). Unavoidable second paths: the IBT-2 logic ground in each ribbon cable and the AI-64 barrel
-jack through the non-isolated PS1. They carry no motor current as long as the B- wires are
-intact: a loose B- terminal would force motor current through the ribbon ground and the AI-64.
-So: B- lugs crimped and torqued, checked in the power-off tests.
+to XN. The logic board is bonded to XN by the J4.2 wire (brake return and e-stop sense LED).
+There are two more ground paths, and they are real:
+
+* the IBT-2 logic ground (header pin 8 = B- on the module) in each ribbon cable. R8 / R9
+  (10 R, fusible) sit in that wire on the logic board: the few mA of logic current drop 50 mV,
+  but a loose B- lug can no longer push motor current through the ribbon and the AI-64 (the
+  resistor limits it and burns open).
+* the AI-64 barrel jack through the non-isolated PS1 (the nets 0V_IN and 0V_12 in the netlist
+  are the battery negative inside the converters). Part of the brake current (about 1 A in
+  total) returns this way: harmless, but it is why J4.2 gets its own 0.75 mm2 wire to XN.
+  An isolated 24 V to 5 V converter would remove this path (option for the real chair).
+
+Current-sense consequence: the IS voltage is referred to the module's B-, the ADC to the logic
+ground; at 22 A the B- lead drops some 60 mV, about 0.5 A of error. Calibrate under load.
 
 ## 8. Fan
 

@@ -7,12 +7,13 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P9 header). See `
 |---|---|---|
 | J8 | Cape socket IMU 1, 1 x 8 female header (GY-521 pin order) | 1: (1,1) = +3V3, 2: (1,2) = GND, 3: (1,3) = I2C_SCL, 4: (1,4) = I2C_SDA, 5: (1,5) = n.c., 6: (1,6) = n.c., 7: (1,7) = GND, 8: (1,8) = IMU1_INT |
 | J10 | Cape connector compass, 4-pin header (I2C) | 1: (3,1) = +3V3, 2: (4,1) = GND, 3: (5,1) = I2C_SCL, 4: (6,1) = I2C_SDA |
+| C21 | 100 nF | 1: (10,1) = VMOT_SENSE, 2: (13,1) = GND |
 | J9 | Cape socket IMU 2, 1 x 8 female header (GY-521 pin order) | 1: (30,1) = +3V3, 2: (30,2) = GND, 3: (30,3) = I2C_SCL, 4: (30,4) = I2C_SDA, 5: (30,5) = n.c., 6: (30,6) = n.c., 7: (30,7) = +3V3, 8: (30,8) = IMU2_INT |
 | R10A | 820 R | 1: (10,2) = IS_L_FWD_RAW, 2: (13,2) = IS_L_FWD |
 | R10B | 220 R | 1: (14,2) = IS_L_FWD, 2: (17,2) = GND |
 | C10 | 2.2 uF | 1: (18,2) = IS_L_FWD, 2: (21,2) = GND |
 | D10 | 2 x 1N4148 | A: (22,2) = IS_L_FWD, K: (25,2) = GND |
-| R32 | 470 R | 1: (3,3) = ELRS_TXD, 2: (6,3) = ELRS_RX |
+| R32 | 2.2 k | 1: (3,3) = ELRS_TXD, 2: (6,3) = ELRS_RX |
 | R11A | 820 R | 1: (10,3) = IS_L_REV_RAW, 2: (13,3) = IS_L_REV |
 | R11B | 220 R | 1: (14,3) = IS_L_REV, 2: (17,3) = GND |
 | C11 | 2.2 uF | 1: (18,3) = IS_L_REV, 2: (21,3) = GND |
@@ -22,19 +23,23 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P9 header). See `
 | R12B | 220 R | 1: (14,4) = IS_R_FWD, 2: (17,4) = GND |
 | C12 | 2.2 uF | 1: (18,4) = IS_R_FWD, 2: (21,4) = GND |
 | D12 | 2 x 1N4148 | A: (22,4) = IS_R_FWD, K: (25,4) = GND |
+| R8 | 10 R | 1: (3,5) = GND, 2: (6,5) = L_DRV_GND |
 | R13A | 820 R | 1: (10,5) = IS_R_REV_RAW, 2: (13,5) = IS_R_REV |
 | R13B | 220 R | 1: (14,5) = IS_R_REV, 2: (17,5) = GND |
 | C13 | 2.2 uF | 1: (18,5) = IS_R_REV, 2: (21,5) = GND |
 | D13 | 2 x 1N4148 | A: (22,5) = IS_R_REV, K: (25,5) = GND |
+| R9 | 10 R | 1: (3,6) = GND, 2: (6,6) = R_DRV_GND |
 | R20 | 180 k | 1: (10,6) = VLOGIC, 2: (13,6) = VBAT_SENSE |
 | R21 | 10 k | 1: (14,6) = VBAT_SENSE, 2: (17,6) = GND |
 | C20 | 100 nF | 1: (18,6) = VBAT_SENSE, 2: (21,6) = GND |
 | C4 | 100 nF | 1: (24,6) = ESTOP_SENSE, 2: (27,6) = GND |
-| J2 | Cape connector to the LEFT driver, 2 x 4 box header | 1: (3,7) = L_RPWM, 2: (3,8) = L_LPWM, 3: (4,7) = L_EN, 4: (4,8) = L_EN, 5: (5,7) = IS_L_FWD_RAW, 6: (5,8) = IS_L_REV_RAW, 7: (6,7) = +5V, 8: (6,8) = GND |
-| J3 | Cape connector to the RIGHT driver, 2 x 4 box header | 1: (8,7) = R_RPWM, 2: (8,8) = R_LPWM, 3: (9,7) = R_EN, 4: (9,8) = R_EN, 5: (10,7) = IS_R_FWD_RAW, 6: (10,8) = IS_R_REV_RAW, 7: (11,7) = +5V, 8: (11,8) = GND |
-| R30 | 470 R | 1: (13,7) = GPS_TXD, 2: (16,7) = GPS_RX |
+| J2 | Cape connector to the LEFT driver, 2 x 4 box header | 1: (3,7) = L_RPWM, 2: (3,8) = L_LPWM, 3: (4,7) = L_EN, 4: (4,8) = L_EN, 5: (5,7) = IS_L_FWD_RAW, 6: (5,8) = IS_L_REV_RAW, 7: (6,7) = +5V, 8: (6,8) = L_DRV_GND |
+| J3 | Cape connector to the RIGHT driver, 2 x 4 box header | 1: (8,7) = R_RPWM, 2: (8,8) = R_LPWM, 3: (9,7) = R_EN, 4: (9,8) = R_EN, 5: (10,7) = IS_R_FWD_RAW, 6: (10,8) = IS_R_REV_RAW, 7: (11,7) = +5V, 8: (11,8) = R_DRV_GND |
+| R30 | 2.2 k | 1: (13,7) = GPS_TXD, 2: (16,7) = GPS_RX |
+| R22 | 180 k | 1: (17,7) = VMOT_SNS, 2: (20,7) = VMOT_SENSE |
 | R7 | 10 k | 1: (24,7) = ESTOP_SENSE, 2: (27,7) = +3V3 |
 | R31 | 470 R | 1: (13,8) = GPS_TX, 2: (16,8) = GPS_RXD |
+| R23 | 10 k | 1: (17,8) = VMOT_SENSE, 2: (20,8) = GND |
 | D5 | 1N4148 | A: (24,8) = GND, K: (27,8) = OPTO_A |
 | RN2 | 8 x 10 k | 1: (4,9) = GND, 2: (5,9) = L_RPWM, 3: (6,9) = L_LPWM, 4: (7,9) = L_EN, 5: (8,9) = R_RPWM, 6: (9,9) = R_LPWM, 7: (10,9) = R_EN, 8: (11,9) = BRK_L_5V, 9: (12,9) = BRK_R_5V |
 | R2 | 100 k | 1: (13,9) = DM_RC, 2: (16,9) = +5V |
@@ -46,15 +51,15 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P9 header). See `
 | C3 | 100 nF | 1: (2,10) = +5V, 2: (2,13) = GND |
 | D3 | UF4007 | A: (21,10) = BRK_L_SW, K: (24,10) = VBRK |
 | D4 | UF4007 | A: (25,10) = BRK_R_SW, K: (28,10) = VBRK |
-| R4 | 100 R | 1: (21,11) = BRK_L_5V, 2: (24,11) = GATE_L |
-| R5 | 100 R | 1: (25,11) = BRK_R_5V, 2: (28,11) = GATE_R |
+| R4 | 470 R | 1: (21,11) = BRK_L_5V, 2: (24,11) = GATE_L |
+| R5 | 470 R | 1: (25,11) = BRK_R_5V, 2: (28,11) = GATE_R |
 | Q1 | IRLZ44N | G: (22,12) = GATE_L, D: (23,12) = BRK_L_SW, S: (24,12) = GND |
 | Q2 | IRLZ44N | G: (26,12) = GATE_R, D: (27,12) = BRK_R_SW, S: (28,12) = GND |
 | U1 | SN74AHCT541N octal buffer, DIP-20 (level shifter) | 1: (3,13) = OE_N, 2: (4,13) = PWM_L_FWD, 3: (5,13) = PWM_L_REV, 4: (6,13) = EN_L, 5: (7,13) = PWM_R_FWD, 6: (8,13) = PWM_R_REV, 7: (9,13) = EN_R, 8: (10,13) = BRAKE_L, 9: (11,13) = BRAKE_R, 10: (12,13) = GND, 11: (12,10) = BRK_R_5V, 12: (11,10) = BRK_L_5V, 13: (10,10) = R_EN, 14: (9,10) = R_LPWM, 15: (8,10) = R_RPWM, 16: (7,10) = L_EN, 17: (6,10) = L_LPWM, 18: (5,10) = L_RPWM, 19: (4,10) = OE_N, 20: (3,10) = +5V |
 | U3 | CD74HCT123E dual retriggerable monostable, DIP-16 (dead-man) | 1: (13,13) = GND, 2: (14,13) = DRV_ARM, 3: (15,13) = +5V, 4: (16,13) = OE_N, 5: (17,13) = n.c., 6: (18,13) = n.c., 7: (19,13) = n.c., 8: (20,13) = GND, 9: (20,10) = GND, 10: (19,10) = GND, 11: (18,10) = GND, 12: (17,10) = n.c., 13: (16,10) = n.c., 14: (15,10) = DM_C, 15: (14,10) = DM_RC, 16: (13,10) = +5V |
 | RN1 | 8 x 10 k | 1: (3,14) = GND, 2: (4,14) = PWM_L_FWD, 3: (5,14) = PWM_L_REV, 4: (6,14) = EN_L, 5: (7,14) = PWM_R_FWD, 6: (8,14) = PWM_R_REV, 7: (9,14) = EN_R, 8: (10,14) = BRAKE_L, 9: (11,14) = BRAKE_R |
 | R1 | 10 k | 1: (13,14) = DRV_ARM, 2: (16,14) = GND |
-| R3 | 10 k | 1: (17,14) = OE_N, 2: (20,14) = +5V |
-| J4 | Cape screw terminal, 5-way, 5.08 mm (24 V side) | 1: (22,14) = VBRK, 2: (24,14) = GND, 3: (26,14) = BRK_L_SW, 4: (28,14) = BRK_R_SW, 5: (30,14) = VLOGIC |
+| J4 | Cape screw terminal, 6-way, 5.08 mm (24 V side) | 1: (20,14) = VBRK, 2: (22,14) = GND, 3: (24,14) = BRK_L_SW, 4: (26,14) = BRK_R_SW, 5: (28,14) = VLOGIC, 6: (30,14) = VMOT_SNS |
 | C5 | 100 uF 16 V | +: (13,15) = +5V, -: (14,15) = GND |
 | C7 | 100 nF | 1: (16,15) = +5V, 2: (19,15) = GND |
+| R3 | 10 k | 1: (20,15) = OE_N, 2: (23,15) = +5V |

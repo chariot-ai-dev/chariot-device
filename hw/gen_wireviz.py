@@ -34,7 +34,7 @@ RANK_DIA = {
     "4-motor-power": {"XM": 0, "XN": 0, "D2": 1, "M1": 1, "M2": 1, "C1": 2, "C2": 2,
                       "MOT_L": 2, "MOT_R": 2},
     "5-motor-signals": {"J2": 0, "J3": 0, "M1": 1, "M2": 1},
-    "6-brakes": {"J4": 0, "XB": 1, "XN": 1, "F4": 2, "MOT_L": 2, "MOT_R": 2, "XM": 3},
+    "6-brakes": {"J4": 0, "XB": 1, "XN": 1, "F7": 1, "F4": 2, "MOT_L": 2, "MOT_R": 2, "XM": 2, "K1": 3},
     "7-sensors": {"J8": 0, "J9": 0, "J6": 0, "J10": 0},
     "8-radio": {"J7": 0},
 }

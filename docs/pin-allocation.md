@@ -17,12 +17,13 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | PWM_R_REV | **P8_37** | Y27 | EHRPWM5_A (6) | 0x1AC | AD21 (0x2C) | Zephyr R5F | out | 3.3 V | agreed | right BTS7960 LPWM through U1 |
 | BRAKE_L | **P8_09** | AE24 | GPIO0_17 (7) | 0x44 |  | Zephyr R5F | out | 3.3 V | agreed | high = left brake RELEASED (MOSFET Q1 gate through U1) |
 | BRAKE_R | **P8_10** | AC24 | GPIO0_16 (7) | 0x40 |  | Zephyr R5F | out | 3.3 V | agreed | high = right brake RELEASED (MOSFET Q2 gate through U1) |
-| ESTOP_SENSE | **P8_12** | AH28 | GPIO0_59 (7) | 0xF0 |  | Zephyr R5F | in | 3.3 V | agreed | optocoupler U2, pull-up to 3V3: LOW = motor bus live, HIGH = e-stop open (or wire broken) |
+| ESTOP_SENSE | **P8_12** | AH28 | GPIO0_59 (7) | 0xF0 |  | Zephyr R5F | in | 3.3 V | agreed | optocoupler U2 on the brake supply (taken after the e-stop button), pull-up to 3V3: LOW = e-stop loop closed, HIGH = e-stop pressed, fuse blown or wire broken |
 | IS_L_FWD | **P9_39** | K25 | MCU_ADC0_AIN0 (0) | WKUP 0x130 | AJ28 (0xDC) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | left R_IS through divider (header <= 1.8 V; the board halves it again: 10 k + 10 k) |
 | IS_L_REV | **P9_40** | K26 | MCU_ADC0_AIN1 (0) | WKUP 0x134 | AA26 (0x148) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | left L_IS through divider |
 | IS_R_FWD | **P9_33** | K24 | MCU_ADC0_AIN4 (0) | WKUP 0x140 | AC28 (0xCC) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | right R_IS through divider |
 | IS_R_REV | **P9_36** | K27 | MCU_ADC0_AIN5 (0) | WKUP 0x144 | AH29 (0xE4) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | right L_IS through divider |
-| VBAT_SENSE | **P9_35** | K29 | MCU_ADC0_AIN6 (0) | WKUP 0x148 | AH27 (0xE0) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | battery voltage through 180 k : 10 k |
+| VBAT_SENSE | **P9_35** | K29 | MCU_ADC0_AIN6 (0) | WKUP 0x148 | AH27 (0xE0) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | agreed | battery voltage through 180 k : 10 k (29.2 V = 1.04 V at the header with the board's 20 k load) |
+| VMOT_SENSE | **P9_37** | K28 | MCU_ADC0_AIN2 (0) | WKUP 0x138 | AG28 (0xE8) | Zephyr R5F (MCU_ADC0) | analog | 0..1.8 V | proposed | motor bus voltage through 180 k : 10 k (same scale as VBAT_SENSE): e-stop open but VMOT high = contactor welded or regeneration; inhibit drive above 27.4 V |
 | I2C_SCL | **P9_19** | W5 | I2C2_SCL (4) | 0x208 | AF29 (0x13C) | Zephyr R5F | od | 3.3 V | proposed | main_i2c2 (proposed to opus): open drain, pull-ups are on the sensor breakouts; Linux must release main_i2c2 |
 | I2C_SDA | **P9_20** | W6 | I2C2_SDA (4) | 0x20C | AE25 (0x138) | Zephyr R5F | od | 3.3 V | proposed | main_i2c2 (proposed to opus) |
 | IMU1_INT | **P8_15** | AB29 | GPIO0_61 (7) | 0xF8 |  | Zephyr R5F | in | 3.3 V | agreed | INT of IMU 1 (MPU-6050 at 0x68), optional |
@@ -46,7 +47,7 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | P8_11 | AB24 | BOOTMODE7 strap (also PRG0_PRU0_GPO17): the 10 k pull-down a motor input needs would change the boot mode |
 | P9_17 / P9_18 / P9_21 / P9_22 / P9_23 | AC21 / AH22 / AJ22 / AC22 / AG20 | McSPI6 (CS0, D1, D0, CLK, CS1): reserved for a later SPI IMU, not wired on this board |
 | P9_24 / P9_26 | Y5 / Y1 | main_uart2: reserved by the TI firmware (pascal) |
-| P9_37 / P9_38 | K28+AG28 / L28+AG27 | analog inputs AIN2 / AIN3 (spare): never a 3.3 V digital signal (old UART4 plan dropped) |
+| P9_38 | L28+AG27 | analog input AIN3 (spare): never a 3.3 V digital signal (old UART4 plan dropped; P9_37 = AIN2 is now VMOT_SENSE) |
 
 ## Boot and reset behaviour
 

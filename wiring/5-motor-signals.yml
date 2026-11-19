@@ -116,7 +116,7 @@ cables:
     - IS_L_FWD_RAW
     - IS_L_REV_RAW
     - +5V
-    - GND
+    - L_DRV_GND
     show_name: false
     show_wirecount: false
     type: 8-way ribbon cable, IDC
@@ -140,7 +140,7 @@ cables:
     - IS_R_FWD_RAW
     - IS_R_REV_RAW
     - +5V
-    - GND
+    - R_DRV_GND
     show_name: false
     show_wirecount: false
     type: 8-way ribbon cable, IDC
