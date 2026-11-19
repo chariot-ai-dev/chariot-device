@@ -330,3 +330,16 @@ one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12
   10 A. USB 2.0 because USB 3 traffic disturbs the GPS.
 * Priority: hardware e-stop > grip-enabled joystick > ELRS > autonomy, decided in the R5F;
   grip released = HOLD, no automatic resume; the phone only sends high-level requests.
+
+## 11. DRAFT: microphone card for the M.2 slot (not built, for the user's decision)
+
+Schematic only (`kicad/mic-card/`, `out/mic-card/mic-card.pdf`, source `hw/mic_design.py`,
+`hw/gen_mic.py`): an M.2 2230 E-key card with a PCM1865 (4 differential inputs, slave, clocks
+from BCK, TDM 4 slots on DOUT -> AXR3, I2C on the slot's I2C0 at 1.8 V, ALERT# as interrupt,
+IOVDD 1.8 V from a TLV75518, AVDD 3.3 V through a ferrite), AC coupling, 1 k + 1 k + 8.2 nF
+differential anti-alias (9.7 kHz) and an 8-line ESD array on a JST-GH 10 input connector; and
+the small mic board per camera (ICS-40730 differential MEMS mic, MCP1703A 12 V -> 3.3 V LDO
+from the camera's 12 V pair, OPA2322 as two unity buffers with 100 R build-out driving the
+balanced pair). Open points: M.2 slot size / standoff and whether it is free, pcm186x TDM
+support in the 6.12 kernel, I2C0 pull-ups already on the board (R1 / R2 DNP then), ICS-40730
+land pattern, cable exit from the AI-64 enclosure, the switch-end split of the camera cables.
