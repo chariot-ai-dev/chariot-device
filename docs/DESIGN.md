@@ -1,0 +1,166 @@
+# Electrical design notes
+
+Sources of every number: TDA4VM datasheet SPRSP36L, AI-64 Rev B1 schematic (sheets 19, 25, 29),
+BTS7960 datasheet Rev 1.1, CD74HCT123 / SN74AHCT541 datasheets, Daygreen B10-1224-05 sheet.
+Items marked **VERIFY** could not be confirmed from a document and are bring-up checks.
+
+## 1. Two build levels
+
+| Level | What | Carries |
+|---|---|---|
+| 1 breadboard | logic tests only: UART, I2C, GPIO, PWM, dead-man, level shifter with an LED or scope on the outputs | signals and the 5 V / 3.3 V logic rails; **never** VMOT, brake current or motor current |
+| 2 proto cape | the real prototype: everything of `docs/board-links.md` soldered on a BeagleBone proto cape (`out/cape/cape-placement.png`) | signals, logic rails, 2 x brake current (about 0.5 A each) through J4 |
+
+High current (battery, main fuse, contactor, BTS7960 B+/B-, motors) is wired off-board with lugs
+and terminal blocks: diagrams 1 to 4 in `out/wiring/`.
+
+## 2. Power network
+
+```
+BT1 8S LiFePO4 --F1 30 A--+-- XP (VBAT_F) --+-- F2 5 A --+-- PS1 5 V 10 A --> AI-64 barrel jack   ALWAYS ON
+                          |                 |            +-- PS2 12 V 3 A --> X12: 4 cameras, fan
+                          |                 |            +-- F6 1 A ------> Ethernet switch
+                          |                 |            +-- J4.5 --------> battery voltage sense
+                          |                 +-- F3 1 A -- S1 e-stop (NC) -- K1 coil
+                          |                 +-- K1 contact --> XM (VMOT) --+-- M1 B+, M2 B+ (+ C1, C2)
+                          |                                                +-- D2 TVS
+                          |                                                +-- F4 2 A --> XB (VBRK): brakes, e-stop sense
+BT1- ---------------------+-- XN: the single ground star point
+```
+
+* The e-stop opens K1: VMOT falls, so the motors **and** the brake supply are cut (brakes engage by
+  spring). The controller, cameras and network stay powered.
+* Wire sizes: 6 mm2 (AWG 10) battery to F1 to XP to K1 to XM and BT1- to XN (both motors, 30 A fuse);
+  4 mm2 (AWG 12) per motor branch and motor lead (15 A continuous, 22 A peak); 0.75 mm2 (AWG 18)
+  for every fused auxiliary branch (max. 5 A).
+* F1 30 A is the reduced-power prototype limit (two motors at 15 A continuous). Fuse within 20 cm of BAT+.
+* Both converters are non-isolated (Daygreen sheet: "NON-ISOLATED"; QIF: **VERIFY** continuity
+  IN- to OUT-): their outputs share the battery negative. Daygreen input range 10 to 30 V:
+  29.2 V (full charge) is inside, with 0.8 V margin: do not connect a charger while it is on the chair.
+* 12 V budget: 4 cameras x 0.2 to 0.4 A (**VERIFY**) + fan 0.2 A = 1.0 to 1.8 A of 3 A.
+* Ethernet switch: 5 ports = 4 cameras + AI-64, no spare port for a laptop. Its supply range is
+  not documented (**VERIFY** on the label). Drawn on the 24 V always-on branch through F6;
+  if the label does not cover 20 to 30 V, move it to X12 (12 V).
+* 5 V: PS1 feeds only the AI-64 barrel jack. The logic board takes 5 V from the AI-64 pins
+  P9_7 / P9_8 (SYS_5V, 250 mA per pin) and 3.3 V from P9_3 / P9_4 (250 mA per pin), so the logic
+  rails exist exactly when the AI-64 is powered (also on USB-C on the bench).
+
+| Rail | Loads | Estimate | Limit |
+|---|---|---|---|
+| SYS_5V | U1, U3, 2 x IBT-2 logic (74HC244), GPS 50 mA, ELRS 150 mA | about 250 mA | 500 mA |
+| 3V3 | 2 x GY-521 8 mA, compass board 5 mA, pull-ups | about 20 mA | 500 mA |
+
+### Known limits of the BTS7960 on an 8S pack (open issue)
+
+BTS7960 operating range is 5.5 to 27.5 V; its over-voltage lock-out switches the bridge off
+between 27.6 and 30 V (absolute maximum 45 V, so no damage). An 8S LiFePO4 pack is above 27.6 V
+fresh off the charger (29.2 V) and whenever regenerative braking lifts the bus. Consequences:
+the drivers may refuse to drive until the pack has settled below about 27.4 V, and a hard
+deceleration can trip the lock-out (both half-bridges then freewheel through the high side).
+Prototype rules: start motor tests only with VBAT below 27.4 V (the firmware reads VBAT_SENSE),
+ramp speed down gently. Long term: drivers rated for 36 V or more.
+
+### Motor bus protection
+
+* D2 5KP28A (stand-off 28 V, breakdown 31.1 to 34.4 V, clamp 45.4 V at 110 A) on the bus bars
+  with short leads: absorbs the spike when K1 opens under load or the battery lead comes off
+  while a motor regenerates. At 29.2 V it only leaks.
+* C1 / C2 2200 uF 63 V low-ESR directly in each driver's B+ / B- terminals: PWM ripple current.
+* Inrush: closing K1 charges 4400 uF from the battery in one step. Use a contactor with DC-rated
+  contacts of 50 A or more; a pre-charge resistor is deliberately not fitted because it would
+  bridge the e-stop contact. Never close K1 with the motors commanded.
+* D1 1N4007 across the K1 coil; D3 / D4 UF4007 across each brake coil (cathode to VBRK).
+  The plain diode makes a brake engage about 50 to 100 ms late after its MOSFET opens; when the
+  e-stop cuts VBRK the coil current dies through the same diode.
+
+## 3. Logic levels to the BTS7960 modules
+
+The IBT-2 module buffers RPWM, LPWM, R_EN, L_EN with a 74HC244 supplied from header pin 7.
+
+| Option | Verdict |
+|---|---|
+| A: module VCC = 5 V, SN74AHCT541 level shifter on the logic board | **chosen**. AHCT inputs take 3.3 V as high (VIH 2.0 V), are safe with VCC off, and the 5 V outputs meet the HC244's 3.5 V. One output-enable pin switches all 8 channels: this is the dead-man. |
+| B: module VCC = 3.3 V, direct drive | works on paper (BTS7960 VIH max 2.15 V on INH, 2.0 V on IN; HC244 at 3.3 V switches near 1.65 V) and saves the shifter, but there is then no common output enable, the brake MOSFETs still need 5 V gate drive, and every pin needs its own guaranteed pull-down. Not used. |
+
+### Safe state: outputs off unless the firmware is alive
+
+* U1 outputs are enabled only while OE# is low. OE# is pulled to 5 V by R3 and pulled low by
+  U3 (CD74HCT123, retriggerable monostable) for 10 ms (8.6 to 11.2 ms) after each rising edge
+  of DRV_ARM. The firmware toggles DRV_ARM from its 1 kHz thread; a halted, crashed, reset or
+  unpowered core stops the edges and all 8 outputs go hi-Z within about 10 ms.
+* With U1 hi-Z, RN2 (8 x 10 k) pulls RPWM, LPWM, R_EN, L_EN and both brake gates low: bridges
+  disabled (BTS7960 INH low = sleep), brakes applied. The module's own input pull-downs do the
+  same if the ribbon cable is unplugged.
+* RN1 (8 x 10 k) holds the U1 inputs low while the AI-64 pins are hi-Z (reset, boot, before
+  pinmux), so even an enabled U1 outputs low.
+* R1 holds DRV_ARM low at boot; U3's 1CLR# is tied high and 1A# low, so the only trigger is a
+  rising edge on 1B. A single spurious edge enables U1 for at most about 11 ms with all inputs low.
+* Firmware order (agreed with opus): PWM low, EN low, BRAKE low, then start toggling DRV_ARM;
+  on fault or e-stop stop toggling first.
+* Not covered by hardware: firmware that keeps toggling DRV_ARM while commanding wrong outputs.
+
+## 4. Current sense (BTS7960 IS) to the ADC pins
+
+IS is a current source: I_IS = I_load / kILIS (kILIS typ 8500, 6000 to 11000 at 30 A, 5000 to
+12000 at 15 A), limited to 4 / 4.5 / 7 mA in a fault. It reports only while the high-side switch
+conducts, so at PWM it is a pulse train. IBT-2 boards carry either 1 k or 10 k from IS to GND
+(**VERIFY** by measuring R_IS to GND on the unpowered module; with 10 k alone the pin would reach
+the battery voltage). The logic board therefore adds its own burden:
+
+```
+IS (J2/J3 pin 5, 6) --[ 820 R ]--+--[ 220 R ]-- GND        burden 1.04 k in parallel with the module's R
+                                 +--[ 2.2 uF ]-- GND        low-pass about 350 Hz
+                                 +--[2 x 1N4148 in series]-- GND   clamp about 1.2 to 1.4 V
+                                 +---- AI-64 P9_39 / 40 / 33 / 36  (board: 10 k series + 10 k to GND)
+```
+
+| Module resistor | V at IS per amp | V at header per amp | 15 A | 22 A | fault (7 mA) |
+|---|---|---|---|---|---|
+| 10 k | 0.111 V | 23.2 mV | 0.35 V | 0.51 V | 1.38 V (clamped) |
+| 1 k | 0.060 V | 12.5 mV | 0.19 V | 0.28 V | 0.75 V |
+
+The header never exceeds about 1.4 V, so the 1.8 V rule holds whether or not the AI-64's own
+10 k / 10 k divider is fitted; with it the ADC ball sees half (11.6 or 6.3 mV per amp, about
+38 or 70 mA per LSB at 12 bit). kILIS spreads by +-30 %: calibrate each channel against a
+clamp meter. A reading stuck near the clamp level means the driver reports a fault.
+
+VBAT_SENSE: 180 k / 10 k from VLOGIC (battery after F2) into P9_35: 29.2 V gives 1.04 V at
+the header with the AI-64's 20 k load (1.54 V without), 0.52 V at the ADC ball. With the AI-64
+off the divider can push at most 0.16 mA into the pin.
+
+## 5. E-stop sense
+
+VBRK (present only while K1 is closed) drives the PC817 LED through R6 10 k: 2.3 to 2.8 mA.
+The transistor pulls ESTOP_SENSE low against R7 10 k to 3.3 V (0.33 mA: saturated with CTR of
+50 % or more). LOW = motor bus live, HIGH = e-stop open, fuse F4 blown or wire broken. C4 gives
+1 ms filtering. The LED side is galvanically separate from the 3.3 V side.
+
+## 6. Sensors and radio
+
+* I2C (main_i2c2, P9_19 SCL / P9_20 SDA: **proposed, opus to confirm**): IMU 1 = GY-521 at 0x68
+  (AD0 low), IMU 2 = GY-521 at 0x69 (AD0 to 3.3 V on J9), compass = Adafruit LSM6DSOX + LIS3MDL
+  (0x6A / 0x1C). All three powered from 3.3 V so no pull-up can reach 5 V.
+  Pull-ups: GY-521 4.7 k each (some clones 2.2 k: **VERIFY**, measure SDA to VCC), Adafruit 10 k.
+  With 4.7 k boards the bus has about 1.9 k (1.8 mA): fine. With 2.2 k boards remove the two
+  pull-up resistors of one GY-521 (limit: 967 R for 3 mA).
+* Mount both IMUs rigidly on the cape (sockets J8 / J9), the cape near the chair's centre.
+  Compass on a 20 to 30 cm lead, away from motors, battery cables and the contactor.
+* McSPI6 (P9_17, 18, 21, 22, 23) stays reserved and unwired.
+* GPS on main_uart6, ELRS on main_uart8. Each UART line has 470 R in series (R30 to R33): limits
+  the current into an unpowered pin if one side is off.
+* P9_33, P9_35 to P9_40 are analog only. P9_37 / P9_38 are spare analog inputs, never UART.
+
+## 7. Grounding
+
+One star point: the bus bar XN at the battery negative. Each BTS7960 B- has its own 4 mm2 wire
+to XN. The logic board is bonded to XN once, by the J4.2 wire (brake return and e-stop sense
+LED). Unavoidable second paths: the IBT-2 logic ground in each ribbon cable and the AI-64 barrel
+jack through the non-isolated PS1. They carry no motor current as long as the B- wires are
+intact: a loose B- terminal would force motor current through the ribbon ground and the AI-64.
+So: B- lugs crimped and torqued, checked in the power-off tests.
+
+## 8. Fan
+
+The ordered 60 mm fan's variant (5 / 12 / 24 V, 3- or 4-pin) is not known. Drawn as a 12 V fan
+on X12. A 4-pin PWM fan needs an open-drain 25 kHz drive (small N-MOSFET from a 3.3 V pin, the
+fan pulls its PWM input up itself): not designed until the variant and a spare PWM pin are fixed.

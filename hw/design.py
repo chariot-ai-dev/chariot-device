@@ -186,9 +186,9 @@ part("U3", "CD74HCT123E dual retriggerable monostable, DIP-16 (dead-man)",
      desc="Dual retriggerable monostable, TTL inputs, 5 V, DIP-16 (+ DIP-16 socket)",
      mpn="TI CD74HCT123E")
 two("R1", "DRV_ARM pull-down", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
-two("R2", "Dead-man timing resistor", "220 k", kind="r", where="cape", desc="Resistor 220 k 1/4 W 1 %", mpn="generic")
-two("C6", "Dead-man timing capacitor", "100 nF", kind="c", where="cape",
-    desc="Film or C0G/X7R capacitor 100 nF 50 V, 5 mm pitch", mpn="generic")
+two("R2", "Dead-man timing resistor", "100 k", kind="r", where="cape", desc="Resistor 100 k 1/4 W 1 %", mpn="generic")
+two("C6", "Dead-man timing capacitor", "220 nF", kind="c", where="cape",
+    desc="Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U)", mpn="generic MKT")
 two("C7", "U3 decoupling", "100 nF", kind="c", where="cape",
     desc="Ceramic capacitor 100 nF 50 V X7R, 5 mm pitch", mpn="generic X7R")
 two("R3", "OE# pull-up to 5 V", "10 k", kind="r", where="cape", desc="Resistor 10 k 1/4 W 1 %", mpn="generic")
@@ -224,12 +224,14 @@ SENSE = [  # signal, connector pin on the cape, suffix
     ("IS_R_FWD", "J3.5", "12"), ("IS_R_REV", "J3.6", "13"),
 ]
 for sig, src, n in SENSE:
-    two(f"R{n}A", f"{sig} divider top", "4.7 k", kind="r", where="cape",
-        desc="Resistor 4.7 k 1/4 W 1 %", mpn="generic")
-    two(f"R{n}B", f"{sig} divider bottom", "1.5 k", kind="r", where="cape",
-        desc="Resistor 1.5 k 1/4 W 1 %", mpn="generic")
-    two(f"C{n}", f"{sig} filter", "1 uF", kind="c", where="cape",
-        desc="Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch", mpn="generic X7R")
+    # 820 R + 220 R = the burden of the IS current source (the module's own 1 k or 10 k
+    # resistor is in parallel): max 7 mA x 0.94 k = 6.6 V at IS, x 0.21 = 1.4 V at the header
+    two(f"R{n}A", f"{sig} divider top", "820 R", kind="r", where="cape",
+        desc="Resistor 820 R 1/4 W 1 %", mpn="generic")
+    two(f"R{n}B", f"{sig} divider bottom", "220 R", kind="r", where="cape",
+        desc="Resistor 220 R 1/4 W 1 %", mpn="generic")
+    two(f"C{n}", f"{sig} filter", "2.2 uF", kind="c", where="cape",
+        desc="Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch", mpn="generic X7R")
     two(f"D{n}", f"{sig} clamp: 2 x 1N4148 in series", "2 x 1N4148", a="A", b="K",
         kind="diode2", where="cape", desc="Signal diode (two in series per channel)", mpn="1N4148")
 two("R20", "VBAT divider top", "180 k", kind="r", where="cape", desc="Resistor 180 k 1/4 W 1 %", mpn="generic")
@@ -395,7 +397,7 @@ W(D, "+5V", "U1.20", "C3.1", "RD", JOIN, "across U1 pins 20 / 10, shortest leads
 W(D, "GND", "U1.10", "C3.2", "BK", JOIN)
 W(D, "+5V", "BB.5V", "C5.+", "RD")
 W(D, "GND", "BB.GND", "C5.-", "BK")
-# dead-man U3: rising edges on DRV_ARM keep 1Q# low = U1 enabled; timeout 0.45 x R2 x C6 = 10 ms
+# dead-man U3: rising edges on DRV_ARM keep 1Q# low = U1 enabled; timeout 0.45 x 100 k x 220 nF = 10 ms (8.6-11.2 ms)
 W(D, "DRV_ARM", ai("DRV_ARM"), "U3.2", "OG")
 W(D, "DRV_ARM", "U3.2", "R1.1", "OG", JOIN)
 W(D, "GND", "R1.2", "BB.GND", "BK")

@@ -568,7 +568,7 @@
     (property "Value" "R2" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 220 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 100 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R2_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R2_1_1"
@@ -582,7 +582,7 @@
     (property "Value" "C6" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Film or C0G/X7R capacitor 100 nF 50 V, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C6_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C6_1_1"
@@ -867,7 +867,7 @@
     (property "Value" "R10A" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 4.7 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 820 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R10A_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R10A_1_1"
@@ -881,7 +881,7 @@
     (property "Value" "R10B" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 1.5 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 220 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R10B_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R10B_1_1"
@@ -895,7 +895,7 @@
     (property "Value" "C10" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C10_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C10_1_1"
@@ -923,7 +923,7 @@
     (property "Value" "R11A" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 4.7 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 820 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R11A_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R11A_1_1"
@@ -937,7 +937,7 @@
     (property "Value" "R11B" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 1.5 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 220 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R11B_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R11B_1_1"
@@ -951,7 +951,7 @@
     (property "Value" "C11" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C11_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C11_1_1"
@@ -979,7 +979,7 @@
     (property "Value" "R12A" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 4.7 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 820 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R12A_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R12A_1_1"
@@ -993,7 +993,7 @@
     (property "Value" "R12B" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 1.5 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 220 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R12B_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R12B_1_1"
@@ -1007,7 +1007,7 @@
     (property "Value" "C12" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C12_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C12_1_1"
@@ -1035,7 +1035,7 @@
     (property "Value" "R13A" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 4.7 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 820 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R13A_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R13A_1_1"
@@ -1049,7 +1049,7 @@
     (property "Value" "R13B" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 1.5 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 220 R 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R13B_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R13B_1_1"
@@ -1063,7 +1063,7 @@
     (property "Value" "C13" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Ceramic capacitor 1 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Ceramic capacitor 2.2 uF 25 V X7R, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C13_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C13_1_1"

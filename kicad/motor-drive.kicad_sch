@@ -123,7 +123,7 @@
     (property "Value" "R2" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 220 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 100 k 1/4 W 1 %" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "R2_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "R2_1_1"
@@ -137,7 +137,7 @@
     (property "Value" "C6" (at 0 2.87 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Film or C0G/X7R capacitor 100 nF 50 V, 5 mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "C6_0_1"
       (rectangle (start -3.81 1.27) (end 3.81 -1.27) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "C6_1_1"
@@ -449,10 +449,10 @@
   (global_label "GND" (shape passive) (at 135.89 38.1 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "90439fe8-3962-5978-8d4e-a63dd0dcad59") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:R2") (at 127 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eeef5229-fcdb-5873-b6a7-a1c5a991f2e6")
     (property "Reference" "R2" (at 127 47.2 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "220 k: Dead-man timing resistor" (at 127 49.3 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100 k: Dead-man timing resistor" (at 127 49.3 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 127 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 127 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor 220 k 1/4 W 1 %" (at 127 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor 100 k 1/4 W 1 %" (at 127 52.07 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "0a9e04e8-db8c-5037-adb3-6b0ce0bad0e0"))
     (pin "2" (uuid "c7af8180-ca0c-593d-871a-2275abce77f3"))
     (instances (project "wc-prototype" (path "/e4800488-e585-5498-9db7-1455f6d06136/a50c918b-382f-5bd7-8eec-c46a552c9a68" (reference "R2") (unit 1))))
@@ -463,10 +463,10 @@
   (global_label "+5V" (shape passive) (at 135.89 52.07 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "045b9aee-3cd0-524e-b912-21197ed91a28") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:C6") (at 127 64.77 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d7fbc94b-2e59-52bc-8ce2-e88c99a0507a")
     (property "Reference" "C6" (at 127 59.9 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "100 nF: Dead-man timing capacitor" (at 127 62 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "220 nF: Dead-man timing capacitor" (at 127 62 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 127 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 127 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Film or C0G/X7R capacitor 100 nF 50 V, 5 mm pitch" (at 127 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Film capacitor 220 nF 63 V, 5 mm pitch (not Y5V/Z5U)" (at 127 64.77 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "c2cbc508-eab4-5b6b-913e-3fd60b7c396a"))
     (pin "2" (uuid "756da94f-2d49-5e53-88f4-5bab55a4e5d8"))
     (instances (project "wc-prototype" (path "/e4800488-e585-5498-9db7-1455f6d06136/a50c918b-382f-5bd7-8eec-c46a552c9a68" (reference "C6") (unit 1))))
