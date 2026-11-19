@@ -79,7 +79,7 @@
     (property "Value" "IMU2" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU2_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU2_1_1"
@@ -353,10 +353,10 @@
   (global_label "IMU2_INT" (shape passive) (at 44.45 128.27 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "48d8894b-afed-5cab-9478-377a51979452") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:IMU2") (at 59.69 151.13 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c5db8052-2867-5236-a0b0-a33a669a7558")
     (property "Reference" "IMU2" (at 59.69 138.64 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "IMU 2: I160/60S3 breakout (BMI160 or LSM6DS3) on SPI6" (at 59.69 140.74 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "IMU 2: LSM6DS3 breakout (I160/60S3 board) on SPI6" (at 59.69 140.74 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 59.69 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 59.69 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)" (at 59.69 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have)" (at 59.69 151.13 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "ab22bfb9-79b9-5c39-860a-a318d6b8c854"))
     (pin "2" (uuid "9fa6725f-836f-529c-8d49-d433fe834df8"))
     (pin "3" (uuid "f7718c19-c575-5a97-a874-7ce1538aa43f"))

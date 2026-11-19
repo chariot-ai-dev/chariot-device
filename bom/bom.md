@@ -63,8 +63,8 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 1 | FAN1 | 60 mm case fan (ordered; voltage variant to confirm) |  | have |
 | 1 | GPS1 | u-blox GPS module (have) |  | have |
 | 1 | IMU1 | GY-521 MPU-6050 breakout (have) |  | have |
-| 1 | IMU2 | Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have) |  | have |
-| 2 | IMU3 IMU4 | Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have) |  | have |
+| 1 | IMU2 | Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have) |  | have |
+| 2 | IMU3 IMU4 | Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have) |  | have |
 | 2 | M1 M2 | BTS7960 43 A H-bridge module (have) |  | have |
 | 1 | MAG1 | Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have) |  | have |
 | 2 | MOT_L MOT_R | Gear motor with electromagnetic brake (have) |  | have |

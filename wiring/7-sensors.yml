@@ -88,7 +88,7 @@ connectors:
     - INT
     show_pincount: false
   IMU2:
-    type: 'IMU 2: I160/60S3<br/>breakout (BMI160 or<br/>LSM6DS3) on SPI6'
+    type: 'IMU 2: LSM6DS3<br/>breakout (I160/60S3<br/>board) on SPI6'
     pins:
     - 2
     - 3

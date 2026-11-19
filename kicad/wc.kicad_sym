@@ -1465,7 +1465,7 @@
     (property "Value" "IMU2" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU2_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU2_1_1"
@@ -1841,7 +1841,7 @@
     (property "Value" "IMU3" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU3_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU3_1_1"
@@ -1941,7 +1941,7 @@
     (property "Value" "IMU4" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU4_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU4_1_1"

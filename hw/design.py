@@ -296,7 +296,7 @@ _gy = [(1, "VCC"), (2, "GND"), (3, "SCL"), (4, "SDA"), (5, "XDA n.c."), (6, "XCL
        (7, "AD0"), (8, "INT")]
 part("J8", "Cape socket IMU 1, 1 x 8 female header (GY-521 pin order)", _gy, kind="conn",
      where="cape", desc="Female header 1 x 8, 2.54 mm (GY-521 plugs in)", mpn="generic")
-# the user's purple 'I160 / 60S3' breakout (BMI160 or LSM6DS3: WHO_AM_I decides).
+# the user's purple 'I160 / 60S3' breakout: LSM6DS3 (seller listing; WHO_AM_I 0x69, TR-C 0x6A).
 # right row: VIN 3V3 GND SCL SDA CS SAO; left row: OCS INT2 INT1 SCX SDX. No level shifters.
 _ls = [(1, "VIN n.c."), (2, "3V3"), (3, "GND"), (4, "SCL = SPC"), (5, "SDA = SDI"), (6, "CS"),
        (7, "SAO = SDO"), (8, "OCS n.c."), (9, "INT2 n.c."), (10, "INT1"), (11, "SCX n.c."),
@@ -314,8 +314,8 @@ part("J10", "Cape connector compass, 4-pin header (I2C)",
 # sensors and radio
 part("IMU1", "IMU 1: GY-521 MPU-6050, I2C 0x68", _gy, kind="imu", where="cape", buy=False,
      desc="GY-521 MPU-6050 breakout (have)")
-part("IMU2", "IMU 2: I160/60S3 breakout (BMI160 or LSM6DS3) on SPI6", _ls, kind="imu", where="cape",
-     buy=False, desc="Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), used in SPI mode (have)")
+part("IMU2", "IMU 2: LSM6DS3 breakout (I160/60S3 board) on SPI6", _ls, kind="imu", where="cape",
+     buy=False, desc="Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have)")
 part("MAG1", "Compass: Adafruit LSM6DSOX + LIS3MDL (I2C 0x1C / 0x6A)",
      [("VIN", "VIN"), ("GND", "GND"), ("SCL", "SCL"), ("SDA", "SDA")], kind="uartmod",
      where="vehicle", buy=False, desc="Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have)")
@@ -336,8 +336,8 @@ for cj, imu, side, rr in (("CJ1", "IMU3", "LEFT", ("R46", "R47", "C30", "C31")),
     part(cj, f"{side} camera IMU carrier: JST-XH 8 socket", _cj, kind="conn", where="vehicle",
          desc="JST-XH 8-pin header + small proto board carrying the IMU breakout, R and C "
               "(on plastic standoffs on the camera bracket)", mpn="JST B8B-XH-A + proto board")
-    part(imu, f"{side} front camera IMU: I160/60S3 breakout, SPI", _ls, kind="imu", where="vehicle",
-         buy=False, desc="Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)")
+    part(imu, f"{side} front camera IMU: LSM6DS3 breakout, SPI", _ls, kind="imu", where="vehicle",
+         buy=False, desc="Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)")
     two(rr[0], f"{side} camera IMU MISO series (source end)", "47 R", kind="r", where="vehicle",
         desc="Resistor 47 R 1/4 W", mpn="generic")
     two(rr[1], f"{side} camera IMU INT1 series (source end)", "47 R", kind="r", where="vehicle",

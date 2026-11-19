@@ -207,7 +207,7 @@
     (property "Value" "IMU3" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU3_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU3_1_1"
@@ -307,7 +307,7 @@
     (property "Value" "IMU4" (at 0 10.49 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "IMU4_0_1"
       (rectangle (start -11.43 8.89) (end 11.43 -8.89) (stroke (width 0.254) (type default)) (fill (type background))))
     (symbol "IMU4_1_1"
@@ -566,10 +566,10 @@
   (global_label "GND" (shape passive) (at 128.27 113.03 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c099a958-16a9-55d0-82eb-35c8ba43f12d") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:IMU3") (at 127 133.35 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "07becf93-91d1-517b-bc2d-488823d83991")
     (property "Reference" "IMU3" (at 127 120.86 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "LEFT front camera IMU: I160/60S3 breakout, SPI" (at 127 122.96 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LEFT front camera IMU: LSM6DS3 breakout, SPI" (at 127 122.96 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 127 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 127 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 127 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 127 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "cd0f7280-3e6d-5710-afd5-feb02687f69c"))
     (pin "2" (uuid "cc5f2ed5-84e3-557f-9fd9-514a03949f7e"))
     (pin "3" (uuid "c420b8d1-a867-5902-a671-77bd8773db80"))
@@ -693,10 +693,10 @@
   (global_label "GND" (shape passive) (at 208.28 113.03 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "669a2ed6-967c-5784-886c-9901b856aa2a") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
   (symbol (lib_id "wc:IMU4") (at 207.01 133.35 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6b4db599-91a2-5336-9892-feb1ce1ef685")
     (property "Reference" "IMU4" (at 207.01 120.86 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "RIGHT front camera IMU: I160/60S3 breakout, SPI" (at 207.01 122.96 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "RIGHT front camera IMU: LSM6DS3 breakout, SPI" (at 207.01 122.96 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "" (at 207.01 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 207.01 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Purple I160/60S3 IMU breakout (BMI160 or LSM6DS3), SPI mode, powered on 3V3 (have)" (at 207.01 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have)" (at 207.01 133.35 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1" (uuid "1e788897-a9cb-5295-8a18-c20358a4e121"))
     (pin "2" (uuid "00cc92c2-5065-59dd-a714-139f12285046"))
     (pin "3" (uuid "537363b8-823f-536e-b80a-346823df0fe0"))
