@@ -233,6 +233,34 @@ Build list for the soldered proto cape (and the breadboard logic test). Each row
 | 5 | J7.4 (from RX1 TX) | R32.1 | ELRS_TXD | GN | on-board |  |
 | 6 | R32.2 | AI64.P8_28 (ELRS_RX) | ELRS_RX | GN | on-board |  |
 
+## Joystick connector J14 and its resistors
+
+| # | From | To | Net | Colour | How | Note |
+|---|---|---|---|---|---|---|
+| 1 | AI64.P8_17 (JOY_RX) | R51.2 | JOY_RX | GN | on-board |  |
+| 2 | R51.1 | J14.3 (TX (to AI-64)) | JOY_RXL | GN | joint |  |
+| 3 | AI64.P8_18 (JOY_TX) | R52.1 | JOY_TX | YE | on-board |  |
+| 4 | R52.2 | J14.4 (RX (from AI-64)) | JOY_TXL | YE | joint |  |
+| 5 | AI64.P8_26 (JOY_ENABLE) | J14.5 (ENABLE) | JOY_ENABLE | VT | on-board |  |
+| 6 | J14.5 (ENABLE) | R53.1 | JOY_ENABLE | VT | joint |  |
+| 7 | R53.2 | BB.GND (GND rail) | GND | BK | on-board |  |
+| 8 | BB.5V (+5V rail (SYS_5V)) | J14.1 (5V) | +5V | RD | on-board |  |
+| 9 | BB.GND (GND rail) | J14.2 (GND) | GND | BK | on-board |  |
+| 10 | BB.3V3 (+3V3 rail) | J14.6 (3V3 for the grip switch) | +3V3 | OG | on-board |  |
+
+## Joystick: burn-out resistors on the HX711 boards (stick side)
+
+| # | From | To | Net | Colour | How | Note |
+|---|---|---|---|---|---|---|
+| 1 | HX1.A+ | RB1.1 | LC1_SP | GN | joint | 10 M across A+ / E+ on the HX711 terminals |
+| 2 | RB1.2 | HX1.E+ | LC1_EP | RD | joint |  |
+| 3 | HX1.A- | RB2.1 | LC1_SM | WH | joint | 10 M across A- / E- on the HX711 terminals |
+| 4 | RB2.2 | HX1.E- | LC1_EM | BK | joint |  |
+| 5 | HX2.A+ | RB3.1 | LC2_SP | GN | joint | 10 M across A+ / E+ on the HX711 terminals |
+| 6 | RB3.2 | HX2.E+ | LC2_EP | RD | joint |  |
+| 7 | HX2.A- | RB4.1 | LC2_SM | WH | joint | 10 M across A- / E- on the HX711 terminals |
+| 8 | RB4.2 | HX2.E- | LC2_EM | BK | joint |  |
+
 ## Camera IMU carriers (one small proto board per front camera)
 
 | # | From | To | Net | Colour | How | Note |

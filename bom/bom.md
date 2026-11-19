@@ -25,29 +25,37 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 1 | F4 | Inline blade fuse holder + 3 A fuse (brake coils, e-stop sense), fed from the e-stop loop | generic ATO | buy |
 | 1 | F6 | Inline blade fuse holder + 1 A fuse (Ethernet switch) | generic ATO | buy |
 | 1 | F7 | Inline blade fuse holder + 1 A fuse (VMOT sense lead), at the bus bar | generic ATO | buy |
+| 1 | F8 | Inline blade fuse holder + 3 A fuse (USB hub and phone charging, from PS1) | generic ATO | buy |
+| 1 | HUB1 | USB 2.0 hub, 4 ports, external 5 V DC input (screw or barrel), charging-capable ports (USB 2.0 preferred: USB 3 traffic disturbs the GPS) | generic powered USB 2.0 hub | buy |
 | 1 | J10 | Pin header 1 x 4, 2.54 mm + 4-way lead 20-30 cm to the compass board | generic | buy |
 | 2 | J11 J12 | JST-XH 8-pin header B8B-XH-A + housing + crimps (camera IMU harness) | JST B8B-XH-A | buy |
 | 1 | J13 | Single pin header + 3 cm lead to the breakout's INT1 pad | generic | buy |
+| 1 | J14 | JST-XH 6-pin header + housing + crimps (cape end) | JST B6B-XH-A | buy |
 | 2 | J2 J3 | Pin header 1 x 8, 2.54 mm + 8 leads (0.25 mm2, 10-20 cm) to the RJ45-TERM screw terminal | generic | buy |
 | 1 | J4 | PCB screw terminal 6-way, 5.08 mm (2 x 3-way) | Phoenix MKDS 1,5 or generic | buy |
 | 2 | J6 J7 | JST-XH 4-pin header + housing + crimped leads | B4B-XH-A | buy |
 | 1 | J8 | Female header 1 x 8, 2.54 mm (GY-521 plugs in) | generic | buy |
 | 1 | J9 | Female header 1 x 7, 2.54 mm (the breakout's right row VIN..SAO plugs in) | generic | buy |
 | 1 | JDC | DC barrel plug 5.5 x 2.1 mm with pigtail, centre positive | generic | buy |
+| 1 | JS1 | JST-XH 6-pin header + housing + crimps (stick end) | JST B6B-XH-A | buy |
 | 1 | K1 | DC contactor, 24 V coil, contacts >= 50 A at 32 V DC (normally open) | TE EV200 (24 V coil) or Albright SW80: make rating >= 300 A for the capacitor inrush | buy |
+| 1 | LED10 | WS2812B LED module (single), runs from 3.3 V | generic | buy |
 | 11 | R1 R3 R4 R24 R26 R5 R25 R27 R7 R21 R23 | Resistor 10 k 1/4 W 1 % | generic | buy |
 | 4 | R10A R11A R12A R13A | Resistor 820 R 1/4 W 1 % | generic | buy |
 | 4 | R10B R11B R12B R13B | Resistor 220 R 1/4 W 1 % | generic | buy |
 | 1 | R2 | Resistor 100 k 1/4 W 1 % | generic | buy |
 | 2 | R20 R22 | Resistor 180 k 1/4 W 1 % | generic | buy |
-| 2 | R30 R32 | Resistor 2.2 k 1/4 W | generic | buy |
-| 2 | R31 R33 | Resistor 470 R 1/4 W | generic | buy |
+| 3 | R30 R32 R51 | Resistor 2.2 k 1/4 W | generic | buy |
+| 3 | R31 R33 R52 | Resistor 470 R 1/4 W | generic | buy |
 | 10 | R46 R47 R48 R49 R40 R41 R42 R43 R44 R45 | Resistor 47 R 1/4 W | generic | buy |
+| 2 | R50 R53 | Resistor 10 k 1/4 W | generic | buy |
 | 1 | R6 | Resistor 10 k 1/2 W | generic | buy |
 | 2 | R8 R9 | Resistor 10 R 1/2 W flameproof (fusible) | generic metal film, fusible | buy |
+| 4 | RB1 RB2 RB3 RB4 | Resistor 10 M 1/4 W (open signal wire -> input saturates -> fault) | generic | buy |
 | 2 | RN1 RN2 | Resistor network 8 x 10 k bussed, SIP-9 | Bourns 4609X-101-103LF | buy |
 | 1 | S0 | Battery isolator switch, >= 60 A continuous at 32 V DC (switches everything off) | generic battery isolator, removable key | buy |
 | 1 | S1 | Emergency-stop mushroom button, latching, 1 NC contact rated DC-13 >= 3 A at 24 V DC (it switches the contactor coil and both brake coils: inductive DC) | 22 mm e-stop with a DC-13 3 A contact block, e.g. Schneider XB4 + ZBE-102 | buy |
+| 1 | SW10 | Microswitch with lever, normally open, in the grip (enable / dead-man) | generic V-4 / KW11 microswitch | buy |
 | 1 | U1 | Octal buffer / line driver, TTL inputs, 5 V, DIP-20 (+ DIP-20 socket) | TI SN74AHCT541N | buy |
 | 1 | U2 | Optocoupler PC817 (CTR >= 50 %), DIP-4 | Sharp PC817X / LTV-817 | buy |
 | 1 | U3 | Dual retriggerable monostable, TTL inputs, 5 V, DIP-16 (+ DIP-16 socket) | TI CD74HCT123E | buy |
@@ -62,12 +70,15 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 1 | ETH | AI-64 gigabit Ethernet port (have) |  | have |
 | 1 | FAN1 | 60 mm case fan (ordered; voltage variant to confirm) |  | have |
 | 1 | GPS1 | u-blox GPS module (have) |  | have |
+| 2 | HX1 HX2 | HX711 load-cell ADC board, RATE set to 80 SPS (lift pin 15 / jumper); buy a second one if only one is on hand |  | have |
 | 1 | IMU1 | GY-521 MPU-6050 breakout (have) |  | have |
 | 1 | IMU2 | Purple I160/60S3 breakout = LSM6DS3, used in SPI mode (have) |  | have |
 | 2 | IMU3 IMU4 | Purple I160/60S3 breakout = LSM6DS3, SPI mode, powered on 3V3 (have) |  | have |
+| 2 | LC1 LC2 | 2 kg bar load cell, 4-wire (have) |  | have |
 | 2 | M1 M2 | BTS7960 43 A H-bridge module (have) |  | have |
 | 1 | MAG1 | Adafruit 9-DoF LSM6DSOX + LIS3MDL breakout (have) |  | have |
 | 2 | MOT_L MOT_R | Gear motor with electromagnetic brake (have) |  | have |
+| 1 | PHONE1 | Phone (have) |  | have |
 | 1 | PS1 | DC-DC converter 5 V 10 A, Daygreen B10-1224-05 (have; non-isolated, common negative) |  | have |
 | 1 | PS2 | DC-DC converter 12 V 3 A, QIF-0840-12-36W (have; non-isolated, common negative) |  | have |
 | 2 | Q1 Q2 | P-MOSFET IRF9540N TO-220 (have: read the marking; IRF9530 / IRF9630 also fit, IRF9610 does not) |  | have |
@@ -75,12 +86,16 @@ Quantities are for one build. 'have' = already owned by the user. Add 20 % spare
 | 4 | RJ1 RJ2 RJ3 RJ4 | Gravitech RJ45-TERM breakout (have, 4 pcs): DRIVER LINK, NOT ETHERNET: carries 5 V and PWM, never patch it into the switch, a camera or the AI-64. Label both jacks. |  | have |
 | 1 | RX1 | ExpressLRS receiver (have) |  | have |
 | 1 | SW1 | HORACO LG720S-4T1GT 5-port gigabit industrial switch (have) |  | have |
+| 1 | SW11 | Push button, momentary (have) |  | have |
+| 1 | U10 | ESP32-C3 board (have) |  | have |
+| 1 | USBA | AI-64 USB-A port (have) |  | have |
 | 1 |  | Red + black wire 6 mm2 (AWG 10), 2 m each: battery, main fuse, contactor |  | buy |
 | 1 |  | Orange + black wire 4 mm2 (AWG 12), 3 m each: motor branches and motor leads |  | buy |
 | 1 |  | Ring terminals M6 / M8 for 4-6 mm2, 20 pcs; ferrules 0.75 mm2, 50 pcs |  | buy |
 | 1 |  | Wire 0.75 mm2 (AWG 18) red/black/yellow/pink/brown, 5 m each |  | buy |
 | 1 |  | Hook-up wire 0.25 mm2 (AWG 24) solid core, 6 colours (cape links) |  | buy |
 | 3 |  | DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4 |  | buy |
+| 1 |  | Joystick end stops: mechanical stops on both axes, both directions, gap about 1.2 x the cells' full-scale deflection (MANDATORY: a person can push 100 N on a 2 kg cell) |  | build |
 | 1 |  | Heat-shrink assortment; cable ties; DIN rail 35 mm (switch, terminal blocks) |  | buy |
 | 5 |  | Ethernet patch cable Cat5e, lengths to suit (4 cameras + AI-64) |  | buy |
 | 2 |  | Cat5e patch cable for the two DRIVER LINKS (RJ1-RJ2, RJ3-RJ4), different colour from the Ethernet cables, labelled NOT ETHERNET at both plugs |  | buy |

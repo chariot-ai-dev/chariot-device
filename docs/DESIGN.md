@@ -296,3 +296,37 @@ towards low frequencies.
 * One ADC step is 0.88 mV at the header (1.8 V / 4096 at the ball, x 2 for the board's divider).
   Both effects are below 1 % of one step: negligible. The larger ripple is the IS signal itself
   (it is a pulse train at the PWM frequency), which the same filter reduces by about 34 dB.
+
+## 10. Force joystick (manual control)
+
+Built by the user: two 2 kg bar load cells (4-wire bridges) mounted 30 degrees apart on one
+vertical bolt (the stick), read by two HX711 boards and an ESP32-C3 in the stick housing;
+one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12; frame spec
+`docs/JOYSTICK-FRAME.md`; firmware `fw/joystick/`.
+
+* Cell geometry (as built, 30 deg): along the bisector the force noise is 0.73 x one cell's,
+  across it 2.73 x, and that direction uses only 26 % of the cells' range; with the HX711's
+  ~0.6 mN noise this is harmless, but drift and calibration errors also grow 2.7 x. (90 deg
+  between the cells would make both directions equal; recommended if the mount is ever
+  rebuilt.) Calibration: hang known weights in at least 4 directions (e.g. 0, 90, 180, 270 deg,
+  better 8), fit the 2 x 2 matrix by least squares, store it in the ESP32's NVS.
+* HX711: one per cell, shared SCK, 80 SPS (RATE pin to VCC: lift pin 15 or set the jumper on
+  the user's boards), run at 3.3 V so DOUT is 3.3 V logic. 10 M burn-out resistors S+ to E+ and
+  S- to E- on each board's terminals: a broken signal wire drives the input to the rail.
+* Safety: every fault gives NEUTRAL and HOLD (saturation, abnormal noise, no conversion,
+  stale or corrupt frames, ESP32 watchdog, unplugged cable). The grip enable switch takes 3.3 V
+  from the cape and reaches the R5F directly on P8_26 (10 k pull-down on the cape: open cable
+  = released) and the ESP32 through 10 k; drive needs BOTH "enabled". Auto-zero only while the
+  grip is released.
+* MECHANICAL END STOPS are mandatory: a 2 kg cell survives about 3 kg; a person can push 100 N.
+  Gap about 1.2 x the cell's full-scale deflection (typically 0.2-0.5 mm) in all directions.
+* Path: ESP32-C3 UART1 (GPIO7 TX, GPIO6 RX) -> main_uart1 of the R5F (P8_17 RX through 2.2 k,
+  P8_18 TX through 470 R), 115200 8N1, 100 Hz frames. Linux is not in the path.
+* Power: the stick runs ONLY from the cape 5 V over the joystick cable; its USB link carries
+  no VBUS (data-only cable or a VBUS-blocking adapter).
+* USB: one powered USB 2.0 hub on an AI-64 USB-A port, fed from PS1 through F8 3 A (not from
+  the AI-64); the ESP32-C3 (service console + monitor copy of the frames) and the phone
+  (tethering, voice, telemetry) plug in there. PS1 budget: AI-64 <= 4 A + hub/phone <= 2 A of
+  10 A. USB 2.0 because USB 3 traffic disturbs the GPS.
+* Priority: hardware e-stop > grip-enabled joystick > ELRS > autonomy, decided in the R5F;
+  grip released = HOLD, no automatic resume; the phone only sends high-level requests.

@@ -22,7 +22,7 @@ def pin_table():
            "| Signal | Header | Ball | Function (mode) | Pad | Second ball (pad), keep off | "
            "Owner | Dir | Level | Status | Notes |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for p in sorted(PINS, key=lambda p: ("motor brake safety adc imu gps radio".split().index(p.group), p.signal)):
+    for p in sorted(PINS, key=lambda p: ("motor brake safety adc imu joystick gps radio".split().index(p.group), p.signal)):
         off = f"{p.ball_off} (0x{p.pad_off:X})" if p.ball_off else ""
         dom = "WKUP " if p.domain == "WKUP" else ""
         out.append(f"| {p.signal} | **{p.header}** | {p.ball} | {p.func} ({p.mode}) | "
@@ -98,6 +98,7 @@ def bom():
         (1, "", "Wire 0.75 mm2 (AWG 18) red/black/yellow/pink/brown, 5 m each", "", "buy"),
         (1, "", "Hook-up wire 0.25 mm2 (AWG 24) solid core, 6 colours (cape links)", "", "buy"),
         (3, "", "DIP sockets: 1 x DIP-20, 1 x DIP-16, 1 x DIP-4", "", "buy"),
+        (1, "", "Joystick end stops: mechanical stops on both axes, both directions, gap about 1.2 x the cells' full-scale deflection (MANDATORY: a person can push 100 N on a 2 kg cell)", "", "build"),
         (1, "", "Heat-shrink assortment; cable ties; DIN rail 35 mm (switch, terminal blocks)", "", "buy"),
         (5, "", "Ethernet patch cable Cat5e, lengths to suit (4 cameras + AI-64)", "", "buy"),
         (2, "", "Cat5e patch cable for the two DRIVER LINKS (RJ1-RJ2, RJ3-RJ4), different colour from the Ethernet cables, labelled NOT ETHERNET at both plugs", "", "buy"),

@@ -36,6 +36,9 @@ Pad address = padconfig base + offset (MAIN 0x0011C000, WKUP 0x4301C000). 'Secon
 | SPI6_MISO | **P9_18** | AH22 | SPI6_D1 (4) | 0xA4 | Y2 (0x1E4) | Zephyr R5F | in | 3.3 V | reserved |  |
 | SPI6_MOSI | **P9_21** | AJ22 | SPI6_D0 (4) | 0xA0 | U28 (0x16C) | Zephyr R5F | out | 3.3 V | reserved |  |
 | SPI6_SCK | **P9_22** | AC22 | SPI6_CLK (4) | 0x9C | U29 (0x170) | Zephyr R5F | out | 3.3 V | reserved | shared by the 3 SPI6 IMUs (cape J9 + both camera harnesses). Ball AC22 is also BOOTMODE1 (10 k pull-up on the AI-64): only a pull-UP may sit on this net, never a pull-down or a driver at reset |
+| JOY_ENABLE | **P8_26** | AC27 | GPIO0_51 (7) | 0xD0 |  | Zephyr R5F | in | 3.3 V | reserved | grip enable switch, hard-wired: high = hand on the grip; 10 k pull-down on the cape (open cable = released); drive only if this pin AND the frame say enabled |
+| JOY_RX | **P8_17** | AF22 | UART1_RXD (14) | 0xC |  | Zephyr R5F | in | 3.3 V | reserved | frames from the joystick ESP32-C3 (GPIO7), 115200 8N1, 2.2 k series on the cape; Linux keeps main_uart1 disabled |
+| JOY_TX | **P8_18** | AJ23 | UART1_TXD (14) | 0x10 |  | Zephyr R5F | out | 3.3 V | reserved | acks / config to the ESP32-C3 (GPIO6), 470 R series |
 | GPS_RX | **P9_14** | U27 | UART6_RXD (3) | 0x178 |  | Zephyr R5F | in | 3.3 V | fixed | AI-64 receives: wire to the GPS module's TX |
 | GPS_TX | **P9_16** | U24 | UART6_TXD (3) | 0x17C |  | Zephyr R5F | out | 3.3 V | fixed | AI-64 transmits: wire to the GPS module's RX |
 | ELRS_RX | **P8_28** | Y24 | UART8_RXD (14) | 0x124 |  | Zephyr R5F | in | 3.3 V | agreed | AI-64 receives: wire to the receiver's TX (MAVLink, 460800 baud) |

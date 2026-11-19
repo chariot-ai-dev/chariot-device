@@ -60,6 +60,8 @@ pack is 29.2 V. So, for every stage with motors:
 | 2.6 | I2C scan | 0x68, 0x1C, 0x6A; SDA / SCL idle 3.0 to 3.3 V |
 | 2.6b | IMU 2 in J9 and both camera IMU harnesses (J11, J12) plugged: P9_22 to GND with the AI-64 off, then boot | not pulled low (> 4 k to GND); boots normally (BOOTMODE1) |
 | 2.6c | Zephyr self-test (opus): WHO_AM_I of the three SPI6 IMUs (CS0, CS1, CS3), INT1 edges on P8_16, P9_11, P9_13 | 0x69 (or 0x6A, TR-C variant) at reg 0x0F from each LSM6DS3; INT1 toggles at the set ODR; stamped samples arrive on Linux over RPMsg |
+| 2.6d | Joystick on J14, ESP32-C3 USB on the hub (data-only cable): measure 5 V at JS1.1, no voltage between the USB cable's VBUS and the stick | 5 V from the cape only |
+| 2.6e | Joystick self-test: frames at 100 Hz on the R5F (opus), grip released -> neutral; unplug the joystick cable -> neutral within 100 ms; disconnect one cell signal wire -> FAULT | as stated |
 | 2.7 | GPS and ELRS connected | NMEA / UBX on uart6, MAVLink at 460800 on uart8 |
 | 2.8 | ADC: read all five channels with the inputs open, then 1.0 V on each header pin | 0, then about 0.5 V at the ball (the board halves it) |
 

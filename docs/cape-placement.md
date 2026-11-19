@@ -30,6 +30,7 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R11B | 220 R | 1: (17,13) = IS_L_REV, 2: (14,13) = GND |
 | C11 | 2.2 uF | 1: (13,13) = IS_L_REV, 2: (10,13) = GND |
 | D11 | 2 x 1N4148 | A: (9,13) = IS_L_REV, K: (6,13) = GND |
+| R51 | 2.2 k | 1: (5,13) = JOY_RXL, 2: (2,13) = JOY_RX |
 | R33 | 470 R | 1: (28,12) = ELRS_TX, 2: (25,12) = ELRS_RXD |
 | R12A | 820 R | 1: (21,12) = IS_R_FWD_RAW, 2: (18,12) = IS_R_FWD |
 | R12B | 220 R | 1: (17,12) = IS_R_FWD, 2: (14,12) = GND |
@@ -41,15 +42,18 @@ Grid: column 1-30 (left to right), row 1-15 (row 1 next to the P8 header). See `
 | R13B | 220 R | 1: (17,11) = IS_R_REV, 2: (14,11) = GND |
 | C13 | 2.2 uF | 1: (13,11) = IS_R_REV, 2: (10,11) = GND |
 | D13 | 2 x 1N4148 | A: (9,11) = IS_R_REV, K: (6,11) = GND |
+| R52 | 470 R | 1: (5,11) = JOY_TX, 2: (2,11) = JOY_TXL |
 | R9 | 10 R | 1: (28,10) = GND, 2: (25,10) = R_DRV_GND |
 | R20 | 180 k | 1: (21,10) = VLOGIC, 2: (18,10) = VBAT_SENSE |
 | R21 | 10 k | 1: (17,10) = VBAT_SENSE, 2: (14,10) = GND |
 | C20 | 100 nF | 1: (13,10) = VBAT_SENSE, 2: (10,10) = GND |
 | C4 | 100 nF | 1: (7,10) = ESTOP_SENSE, 2: (4,10) = GND |
+| R53 | 10 k | 1: (3,10) = JOY_ENABLE, 2: (3,7) = GND |
 | J2 | Cape header to the LEFT driver link, 1 x 8 | 1: (28,9) = L_RPWM, 2: (27,9) = L_LPWM, 3: (26,9) = EN_LEFT, 4: (25,9) = EN_LEFT, 5: (24,9) = IS_L_FWD_RAW, 6: (23,9) = IS_L_REV_RAW, 7: (22,9) = +5V, 8: (21,9) = L_DRV_GND |
 | R30 | 2.2 k | 1: (18,9) = GPS_TXD, 2: (15,9) = GPS_RX |
 | R22 | 180 k | 1: (14,9) = VMOT_SNS, 2: (11,9) = VMOT_SENSE |
 | R7 | 10 k | 1: (7,9) = ESTOP_SENSE, 2: (4,9) = +3V3 |
+| J14 | Cape connector, joystick, JST-XH 6 | 1: (2,9) = +5V, 2: (2,8) = GND, 3: (2,7) = JOY_RXL, 4: (2,6) = JOY_TXL, 5: (2,5) = JOY_ENABLE, 6: (2,4) = +3V3 |
 | J3 | Cape header to the RIGHT driver link, 1 x 8 | 1: (28,8) = R_RPWM, 2: (27,8) = R_LPWM, 3: (26,8) = EN_RIGHT, 4: (25,8) = EN_RIGHT, 5: (24,8) = IS_R_FWD_RAW, 6: (23,8) = IS_R_REV_RAW, 7: (22,8) = +5V, 8: (21,8) = R_DRV_GND |
 | R31 | 470 R | 1: (18,8) = GPS_TX, 2: (15,8) = GPS_RXD |
 | R23 | 10 k | 1: (14,8) = VMOT_SENSE, 2: (11,8) = GND |

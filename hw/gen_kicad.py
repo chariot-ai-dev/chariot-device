@@ -57,8 +57,11 @@ SHEETS = [
     ("camera-imu", "Front camera IMUs on SPI6: J11 / J12, harness, carriers",
      ["R40", "R41", "R42", "J11", "R43", "R44", "R45", "J12", "CJ1", "R46", "R47", "C30", "C31",
       "IMU3", "CJ2", "R48", "R49", "C32", "C33", "IMU4"]),
-    ("vision", "Vision and network: cameras, Ethernet switch, fan",
-     ["CAM1", "CAM2", "CAM3", "CAM4", "SW1", "FAN1"]),
+    ("joystick", "Force joystick: cells, HX711, ESP32-C3, cable, cape J14",
+     ["J14", "R51", "R52", "R53", "JS1", "U10", "SW10", "R50", "SW11", "LED10", "HX1", "HX2",
+      "LC1", "RB1", "RB2", "LC2", "RB3", "RB4"]),
+    ("vision", "Vision, network, USB: cameras, switch, fan, hub, phone",
+     ["CAM1", "CAM2", "CAM3", "CAM4", "SW1", "FAN1", "USBA", "F8", "HUB1", "PHONE1"]),
 ]
 SKIP = {"BB"}        # the supply rails are the nets +5V / +3V3 / GND themselves
 
@@ -267,15 +270,15 @@ def main():
     for i, (name, title, parts) in enumerate(SHEETS):
         text, su = sheet_text(name, title, parts, syms, nets_of, root_uuid, i + 2)
         (KDIR / f"{name}.kicad_sch").write_text(text)
-        x, y = 20 + (i % 2) * 135, 30 + (i // 2) * 27
+        x, y = 20 + (i % 2) * 135, 30 + (i // 2) * 23
         root.append(
-            f'  (sheet (at {x} {y}) (size 120 18) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
+            f'  (sheet (at {x} {y}) (size 120 15) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)'
             f' (stroke (width 0.1524) (type solid)) (fill (color 255 255 225 1.0)) (uuid {q(su)})\n'
             f'    (property "Sheetname" {q(f"{i+2}-{name}")} (at {x} {f(y - 0.8)} 0)'
             f' (effects (font (size 1.4 1.4)) (justify left bottom)))\n'
-            f'    (property "Sheetfile" {q(name + ".kicad_sch")} (at {x} {f(y + 18.8)} 0)'
+            f'    (property "Sheetfile" {q(name + ".kicad_sch")} (at {x} {f(y + 15.8)} 0)'
             f' (effects (font (size 1.27 1.27)) (justify left top)))\n'
-            f'    (property "Description" {q(title)} (at {x + 3} {y + 10} 0)'
+            f'    (property "Description" {q(title)} (at {x + 3} {y + 8.5} 0)'
             f' (effects (font (size 1.5 1.5)) (justify left)))\n'
             f'    (instances (project {q(PROJECT)} (path {q("/" + root_uuid)} (page {q(i + 2)})))))')
     root.append('  (sheet_instances (path "/" (page "1")))')

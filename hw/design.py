@@ -20,6 +20,9 @@ AUX = "0.75 mm2"    # AWG 18: fused auxiliary branches (<= 3 A)
 LEAD = "0.25 mm2"   # AWG 24: signal leads to modules
 ETHC = "ethernet"   # camera pigtail / Cat5e patch cable, 100BASE-TX
 CATH = "cat5e harness"  # Cat5e cable, 0.7 m, JST-XH at both ends: camera IMU SPI, NOT Ethernet
+USB = "usb"         # USB 2.0 cable
+USBD = "usb-data"   # USB cable WITHOUT VBUS (data-only or VBUS-blocking adapter)
+JOYC = "joystick cable"  # 6-core 0.25 mm2, 1-2 m, JST-XH 6 at both ends
 PLUG = "plug-in"    # module plugged straight into its socket
 RIB = "ribbon"      # (no longer used)
 CAT = "cat5e"       # Cat5e patch cable between two RJ45-TERM boards: driver link, NOT Ethernet
@@ -351,6 +354,62 @@ for r, what in (("R40", "LEFT SCLK"), ("R41", "LEFT MOSI"), ("R42", "LEFT CS"),
     two(r, f"Camera IMU {what} series, at the star split", "47 R", kind="r",
         where="cape", desc="Resistor 47 R 1/4 W", mpn="generic")
 
+# ---- force joystick (stick side) and USB --------------------------------------------
+for lc, ab in (("LC1", "A"), ("LC2", "B")):
+    part(lc, f"Load cell {ab}, 2 kg bar, 4-wire (30 deg to the other)",
+         [("E+", "E+ red"), ("E-", "E- black"), ("S+", "S+ green"), ("S-", "S- white")],
+         kind="conn", where="vehicle", buy=False, desc="2 kg bar load cell, 4-wire (have)")
+_hx = [("VCC", "VCC"), ("GND", "GND"), ("DT", "DT (DOUT)"), ("SCK", "SCK"), ("E+", "E+"),
+       ("E-", "E-"), ("A+", "A+"), ("A-", "A-")]
+for hx, ab in (("HX1", "A"), ("HX2", "B")):
+    part(hx, f"HX711 board, cell {ab} (RATE pin to VCC = 80 SPS)", _hx, kind="conn",
+         where="vehicle", buy=False,
+         desc="HX711 load-cell ADC board, RATE set to 80 SPS (lift pin 15 / jumper); buy a second one "
+              "if only one is on hand")
+for rb, what in (("RB1", "cell A S+ to E+"), ("RB2", "cell A S- to E-"),
+                 ("RB3", "cell B S+ to E+"), ("RB4", "cell B S- to E-")):
+    two(rb, f"Burn-out resistor, {what}", "10 M", kind="r", where="vehicle",
+        desc="Resistor 10 M 1/4 W (open signal wire -> input saturates -> fault)", mpn="generic")
+part("U10", "ESP32-C3 board (SuperMini class), joystick controller",
+     [("5V", "5V"), ("GND", "GND"), ("3V3", "3V3 out"), ("G0", "GPIO0 LED"), ("G1", "GPIO1 button"),
+      ("G3", "GPIO3 grip sense"), ("G4", "GPIO4 HX SCK"), ("G5", "GPIO5 HX A DT"),
+      ("G10", "GPIO10 HX B DT"), ("G6", "GPIO6 UART1 RX"), ("G7", "GPIO7 UART1 TX"),
+      ("USB", "USB-C (GPIO18/19)")], kind="conn", where="vehicle", buy=False,
+     desc="ESP32-C3 board (have)")
+part("SW10", "Grip enable switch (hand on the grip = closed)", [(1, "COM"), (2, "NO")], kind="conn",
+     where="vehicle", desc="Microswitch with lever, normally open, in the grip (enable / dead-man)",
+     mpn="generic V-4 / KW11 microswitch")
+part("SW11", "Mode button (FORWARD / BACK / PIVOT)", [(1, "1"), (2, "2")], kind="conn",
+     where="vehicle", buy=False, desc="Push button, momentary (have)")
+part("LED10", "Mode LED, WS2812 module at 3.3 V", [("VDD", "VDD"), ("GND", "GND"), ("DIN", "DIN")],
+     kind="conn", where="vehicle", desc="WS2812B LED module (single), runs from 3.3 V", mpn="generic")
+two("R50", "Grip sense series (protects an unpowered ESP32)", "10 k", kind="r",
+    where="vehicle", desc="Resistor 10 k 1/4 W", mpn="generic")
+_jc = [(1, "5V"), (2, "GND"), (3, "TX (to AI-64)"), (4, "RX (from AI-64)"), (5, "ENABLE"),
+       (6, "3V3 for the grip switch")]
+part("JS1", "Joystick connector at the stick, JST-XH 6", _jc, kind="conn", where="vehicle",
+     desc="JST-XH 6-pin header + housing + crimps (stick end)", mpn="JST B6B-XH-A")
+part("J14", "Cape connector, joystick, JST-XH 6", _jc, kind="conn", where="cape",
+     desc="JST-XH 6-pin header + housing + crimps (cape end)", mpn="JST B6B-XH-A")
+two("R51", "Joystick UART into the AI-64, series", "2.2 k", kind="r", where="cape",
+    desc="Resistor 2.2 k 1/4 W", mpn="generic")
+two("R52", "Joystick UART out of the AI-64, series", "470 R", kind="r", where="cape",
+    desc="Resistor 470 R 1/4 W", mpn="generic")
+two("R53", "JOY_ENABLE pull-down (open cable = released)", "10 k", kind="r", where="cape",
+    desc="Resistor 10 k 1/4 W", mpn="generic")
+# USB: powered hub on an AI-64 USB-A port
+part("USBA", "AI-64 USB-A port (USB 3 host on the TUSB8041)", [("A", "USB-A")], kind="conn1",
+     buy=False, where="board", desc="AI-64 USB-A port (have)")
+part("HUB1", "Powered USB 2.0 hub, 4 ports, external 5 V input",
+     [("UP", "upstream"), ("P1", "port 1"), ("P2", "port 2"), ("DC+", "5 V in"), ("DC-", "0 V")],
+     kind="conn", where="vehicle",
+     desc="USB 2.0 hub, 4 ports, external 5 V DC input (screw or barrel), charging-capable ports "
+          "(USB 2.0 preferred: USB 3 traffic disturbs the GPS)", mpn="generic powered USB 2.0 hub")
+two("F8", "USB hub fuse", "3 A", kind="fuse", where="power",
+    desc="Inline blade fuse holder + 3 A fuse (USB hub and phone charging, from PS1)", mpn="generic ATO")
+part("PHONE1", "Phone (USB tethering: RNDIS / CDC-NCM), voice + telemetry", [("USB", "USB-C")],
+     kind="conn1", where="vehicle", buy=False, desc="Phone (have)")
+
 # ----------------------------------------------------------------------------
 # wires
 
@@ -661,6 +720,66 @@ W(D, "GPS_RXD", "J6.3", "GPS1.RX", "YE", LEAD, to="8-radio")
 W(D, "GPS_TXD", "J6.4", "GPS1.TX", "GN", LEAD, to="8-radio")
 
 # ---- 6 radio -----------------------------------------------------------------
+# ---- joystick ----------------------------------------------------------------------
+D = "b-joystick"
+W(D, "JOY_RX", ai("JOY_RX"), "R51.2", "GN")
+W(D, "JOY_RXL", "R51.1", "J14.3", "GN", JOIN)
+W(D, "JOY_TX", ai("JOY_TX"), "R52.1", "YE")
+W(D, "JOY_TXL", "R52.2", "J14.4", "YE", JOIN)
+W(D, "JOY_ENABLE", ai("JOY_ENABLE"), "J14.5", "VT")
+W(D, "JOY_ENABLE", "J14.5", "R53.1", "VT", JOIN)
+W(D, "GND", "R53.2", "BB.GND", "BK")
+W(D, "+5V", "BB.5V", "J14.1", "RD")
+W(D, "GND", "BB.GND", "J14.2", "BK")
+W(D, "+3V3", "BB.3V3", "J14.6", "OG")
+K = "11b-joystick-cable"
+for k, col, net in ((1, "RD", "+5V"), (2, "BK", "GND"), (3, "GN", "JOY_RXL"), (4, "YE", "JOY_TXL"),
+                    (5, "VT", "JOY_ENABLE"), (6, "OG", "+3V3")):
+    W(K, net, f"J14.{k}", f"JS1.{k}", col, JOYC, "1-2 m, 6 x 0.25 mm2, JST-XH 6 both ends" if k == 1 else "")
+J = "11c-joystick-controller"
+W(J, "+5V", "JS1.1", "U10.5V", "RD", LEAD, "the stick's ONLY supply (USB brings no VBUS)")
+W(J, "GND", "JS1.2", "U10.GND", "BK", LEAD)
+W(J, "JOY_RXL", "JS1.3", "U10.G7", "GN", LEAD, "ESP32 TX")
+W(J, "JOY_TXL", "JS1.4", "U10.G6", "YE", LEAD, "ESP32 RX")
+W("11d-joystick-grip", "+3V3", "JS1.6", "SW10.1", "OG", LEAD, "3V3 from the CAPE: enable works with the ESP32 dead")
+W("11d-joystick-grip", "JOY_ENABLE", "SW10.2", "JS1.5", "VT", LEAD)
+W("11d-joystick-grip", "JOY_ENABLE", "SW10.2", "R50.1", "VT", JOIN)
+W("11d-joystick-grip", "JOY_EN_ESP", "R50.2", "U10.G3", "VT", LEAD)
+W(J, "JOY_BTN", "U10.G1", "SW11.1", "WH", LEAD, "internal pull-up, button to GND")
+W(J, "GND", "SW11.2", "U10.GND", "BK", LEAD)
+W(J, "JOY_LED", "U10.G0", "LED10.DIN", "GY", LEAD)
+W(J, "ESP_3V3", "U10.3V3", "LED10.VDD", "OG", LEAD)
+W(J, "GND", "LED10.GND", "U10.GND", "BK", LEAD)
+W(J, "HX_SCK", "U10.G4", "HX1.SCK", "YE", LEAD, "one SCK for both HX711")
+W(J, "HX_SCK", "U10.G4", "HX2.SCK", "YE", LEAD)
+W(J, "HX_A_DT", "HX1.DT", "U10.G5", "GN", LEAD)
+W(J, "HX_B_DT", "HX2.DT", "U10.G10", "BU", LEAD)
+W(J, "ESP_3V3", "U10.3V3", "HX1.VCC", "OG", LEAD, "HX711 at 3.3 V: DOUT is 3.3 V logic")
+W(J, "ESP_3V3", "U10.3V3", "HX2.VCC", "OG", LEAD)
+W(J, "GND", "HX1.GND", "U10.GND", "BK", LEAD)
+W(J, "GND", "HX2.GND", "U10.GND", "BK", LEAD)
+for lc, hx, ra, rb in (("LC1", "HX1", "RB1", "RB2"), ("LC2", "HX2", "RB3", "RB4")):
+    n = lc[-1]
+    L = "11a-joystick-cells"
+    W(L, f"LC{n}_EP", f"{lc}.E+", f"{hx}.E+", "RD", LEAD,
+      "cell wires straight to the HX711 board; 10 M burn-out resistors soldered on its terminals")
+    W(L, f"LC{n}_EM", f"{lc}.E-", f"{hx}.E-", "BK", LEAD)
+    W(L, f"LC{n}_SP", f"{lc}.S+", f"{hx}.A+", "GN", LEAD)
+    W(L, f"LC{n}_SM", f"{lc}.S-", f"{hx}.A-", "WH", LEAD)
+    B = "b-joystick-stick"
+    W(B, f"LC{n}_SP", f"{hx}.A+", f"{ra}.1", "GN", JOIN, "10 M across A+ / E+ on the HX711 terminals")
+    W(B, f"LC{n}_EP", f"{ra}.2", f"{hx}.E+", "RD", JOIN)
+    W(B, f"LC{n}_SM", f"{hx}.A-", f"{rb}.1", "WH", JOIN, "10 M across A- / E- on the HX711 terminals")
+    W(B, f"LC{n}_EM", f"{rb}.2", f"{hx}.E-", "BK", JOIN)
+# ---- USB ---------------------------------------------------------------------------
+U = "12-usb"
+W(U, "USB_UP", "USBA.A", "HUB1.UP", "GY", USB)
+W(U, "USB_ESP", "HUB1.P1", "U10.USB", "GY", USBD, "data-only: NO VBUS into the stick")
+W(U, "USB_PHONE", "HUB1.P2", "PHONE1.USB", "GY", USB, "phone charges here and tethers to the AI-64")
+W(U, "+5V_IN", "PS1.OUT+", "F8.1", "RD", AUX)
+W(U, "+5V_HUB", "F8.2", "HUB1.DC+", "RD", AUX, "own pair from PS1, not via the AI-64")
+W(U, "0V_IN", "PS1.OUT-", "HUB1.DC-", "BK", AUX)
+
 D = "b-radio"
 W(D, "+5V", "BB.5V", "J7.1", "RD")
 W(D, "GND", "BB.GND", "J7.2", "BK")
@@ -686,6 +805,11 @@ DIAGRAMS = {
     "7-sensors": "7  Sensors: IMU sockets J8 / J9 + J13, compass connector J10",
     "8-radio": "8  GPS on J6 and ExpressLRS receiver on J7",
     "9-vision-network": "9  Vision and network: 12 V distribution, 4 cameras, Ethernet switch",
+    "11a-joystick-cells": "11a  Joystick: 2 load cells (30 deg apart) to 2 x HX711 (80 SPS); 10 M burn-out resistors on the HX711 terminals",
+    "11c-joystick-controller": "11c  Joystick controller: HX711 boards, ESP32-C3, grip enable, mode button, LED, stick connector JS1",
+    "11b-joystick-cable": "11b  Joystick cable: stick JS1 to cape J14 (6 cores)",
+    "11d-joystick-grip": "11d  Joystick grip enable: switch fed with 3V3 from the cape, sensed by the R5F (JS1.5) and the ESP32 (via 10 k)",
+    "12-usb": "12  USB: powered USB 2.0 hub on an AI-64 USB-A port (fed from PS1 via F8), ESP32-C3 data-only, phone tethering",
     "10-camera-imu": "10  Front camera IMU harnesses: cape J11 / J12 to the IMU carriers CJ1 / CJ2, 0.7 m Cat5e, star from the cape (NOT Ethernet; no pull-down on SCLK = P9_22)",
 }
 # on-board function groups (schematic sheets, cape placement, link tables)
@@ -695,6 +819,8 @@ BOARD_GROUPS = {
     "b-sense": "Current and battery voltage sense",
     "b-sensors": "IMU sockets and GPS connector",
     "b-radio": "ExpressLRS connector",
+    "b-joystick": "Joystick connector J14 and its resistors",
+    "b-joystick-stick": "Joystick: burn-out resistors on the HX711 boards (stick side)",
     "b-camera-imu-carrier": "Camera IMU carriers (one small proto board per front camera)",
 }
 

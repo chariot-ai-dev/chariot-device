@@ -16,6 +16,8 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 | M8 | Each brake coil: resistance | gives the brake current (24 V / R), sizes F4 | |
 | M9 | Proto cape: holes between the headers (columns x rows) | the placement sketch assumes 30 x 15 | |
 | M9b | Marking on the P-MOSFETs from the "IRF9540N" bag | IRF9540N / 9530 / 9630 are fine, IRF9610 is not | |
+| M11 | HX711 boards: how many on hand, and is the RATE pin (pin 15) tied to GND or to a jumper | need 2, at 80 SPS | |
+| M12 | Load cells: rated output (mV/V) on the label, and the deflection gap available for end stops | sets the scale and the stops | |
 | M10 | Pin-1 marks of P8 and P9 on the AI-64 against `out/cape/cape-placement.png` | orientation check before soldering | |
 
 ## Stage A: breadboard, logic only (no 24 V anywhere)

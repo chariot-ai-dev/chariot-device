@@ -40,13 +40,19 @@ RANK_DIA = {
     "7-sensors": {"J8": 0, "J9": 0, "J13": 0, "J10": 0},
     "8-radio": {"J7": 0, "J6": 0},
     "10-camera-imu": {"J11": 0, "J12": 0, "CJ1": 1, "CJ2": 1},
+    "11a-joystick-cells": {"LC1": 0, "LC2": 0, "HX1": 1, "HX2": 1},
+    "11c-joystick-controller": {"HX1": 0, "HX2": 0, "U10": 1, "LED10": 2, "SW11": 2, "JS1": 2},
+    "11d-joystick-grip": {"JS1": 0, "SW10": 1, "R50": 2, "U10": 3},
+    "11b-joystick-cable": {"J14": 0, "JS1": 1},
+    "12-usb": {"PS1": 0, "USBA": 0, "F8": 1, "HUB1": 2, "U10": 3, "PHONE1": 3},
 }
 
 GAUGE_NOTE = {
     d.TRUNK: ("6 mm2", "AWG 10"), d.PWR: ("4 mm2", "AWG 12"), d.AUX: ("0.75 mm2", "AWG 18"),
     d.LEAD: ("0.25 mm2", "AWG 24"),
 }
-KIND_LABEL = {d.CATH: "Cat5e cable 0.7 m, JST-XH both ends: camera IMU SPI, NOT ETHERNET",
+KIND_LABEL = {d.USB: "USB 2.0 cable", d.USBD: "USB cable WITHOUT VBUS (data-only)", d.JOYC: "joystick cable, 6 x 0.25 mm2",
+              d.CATH: "Cat5e cable 0.7 m, JST-XH both ends: camera IMU SPI, NOT ETHERNET",
               d.PLUG: "plugged into the socket",
               d.ETHC: "Ethernet 100BASE-TX", d.RIB: "8-way ribbon cable, IDC", d.CAT: "Cat5e patch cable, straight: DRIVER LINK, NOT ETHERNET", d.BRD: "on the logic board: wire link / jumper",
               d.JOIN: "joined directly (no wire)"}

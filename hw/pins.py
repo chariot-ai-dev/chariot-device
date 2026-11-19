@@ -125,6 +125,16 @@ PINS = [
         status="reserved"),
     Pin("CAMIMU_R_INT", "P9_13", "AG22", "GPIO0_2", 7, 0x08, Z, "in", "3.3 V", "imu",
         "INT1 of the RIGHT camera IMU", status="reserved"),
+    # ---- force joystick (ESP32-C3 at the stick), main_uart1 owned by the R5F ----------
+    Pin("JOY_RX", "P8_17", "AF22", "UART1_RXD", 14, 0x0C, Z, "in", "3.3 V", "joystick",
+        "frames from the joystick ESP32-C3 (GPIO7), 115200 8N1, 2.2 k series on the cape; "
+        "Linux keeps main_uart1 disabled", status="reserved"),
+    Pin("JOY_TX", "P8_18", "AJ23", "UART1_TXD", 14, 0x10, Z, "out", "3.3 V", "joystick",
+        "acks / config to the ESP32-C3 (GPIO6), 470 R series", status="reserved"),
+    Pin("JOY_ENABLE", "P8_26", "AC27", "GPIO0_51", 7, 0xD0, Z, "in", "3.3 V", "joystick",
+        "grip enable switch, hard-wired: high = hand on the grip; 10 k pull-down on the cape "
+        "(open cable = released); drive only if this pin AND the frame say enabled",
+        status="reserved"),
     # ---- GPS: main_uart6 (fixed) ------------------------------------------------
     Pin("GPS_RX", "P9_14", "U27", "UART6_RXD", 3, 0x178, Z, "in", "3.3 V", "gps",
         "AI-64 receives: wire to the GPS module's TX", status="fixed"),
