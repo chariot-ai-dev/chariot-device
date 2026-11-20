@@ -6,6 +6,12 @@
 | graphviz, librsvg2-bin, poppler-utils | Ubuntu 24.04 | `sudo apt install graphviz librsvg2-bin poppler-utils` |
 | WireViz | 0.4.1 | `python3 -m venv .venv && .venv/bin/pip install wireviz pyyaml pillow` |
 
+KiCad 3D models (`kicad-packages3d`) for the PCB renders; arduino-cli with the `arduino:avr` and
+`esp32:esp32` cores for `make experiments`.
+
+`make pcb` builds the developer-board PCB (`hw/gen_pcb.py`, runs with /usr/bin/python3 for pcbnew):
+`kicad/cape-dev/`, `out/pcb/`, `docs/cape-dev-board.md`; it fails on any DRC error except unrouted nets.
+
 `make all` regenerates everything and fails if ERC reports anything or if KiCad's own netlist
 differs from `hw/design.py`.
 
