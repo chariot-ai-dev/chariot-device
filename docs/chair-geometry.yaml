@@ -1,0 +1,43 @@
+# Chair geometry v3 (user, 2026-11-20). The machine-readable copy of docs/CHAIR-GEOMETRY.md.
+# Frame base_link: origin = midpoint of the rear (drive) axle; x forward, y left, z up (ROS REP-103);
+# yaw + = left, pitch + = up. Metres, degrees. status: maker = manufacturer's page, estimate = from
+# photos (to be measured on the chair), decision = the user's choice.
+chair:
+  model: MobilityPlus+ Ultra-Light Instant Folding electric wheelchair
+  length_m: 1.000          # maker
+  width_m: 0.640           # maker
+  height_m: 0.960          # maker
+  seat_height_m: 0.510     # maker
+  seat_width_m: 0.460      # maker
+  seat_depth_m: 0.460      # maker
+  armrest_width_m: 0.500   # maker
+drive:
+  rear_wheel_radius_m: 0.15875     # maker: 12.5 in tyre, nominal
+  caster_radius_m: 0.1016          # maker: 8 in, nominal
+  track_m: 0.540                   # estimate: rear wheel centre to centre
+  wheelbase_m: 0.540               # estimate: rear axle to caster centres
+  caster_spacing_m: 0.480          # estimate
+base_link:
+  height_above_ground_m: 0.15875   # = rear wheel radius
+  axle_from_rear_extremity_m: 0.200    # estimate (0.17 from the plan drawing)
+  front_extremity_x_m: 0.800       # = length - axle_from_rear
+  rear_extremity_x_m: -0.200
+  half_width_m: 0.320
+points:                            # [x, y, z] in base_link, estimates
+  rear_wheel_left: [0.000, 0.270, 0.000]
+  rear_wheel_right: [0.000, -0.270, 0.000]
+  caster_left: [0.540, 0.240, -0.057]
+  caster_right: [0.540, -0.240, -0.057]
+  seat_centre: [0.260, 0.000, 0.351]
+  backrest_top: [0.050, 0.000, 0.801]
+  footrest_centre: [0.730, 0.000, -0.059]
+cameras:
+  lens: {model: MCL12D2_AF fisheye, hfov_deg: 135.0, vfov_deg: 100.7}
+  pitch_deg: -15.0                 # decision (allowed -20 .. -15)
+  roll_deg: 0.0
+  fl: {xyz: [0.360, 0.280, 0.591], yaw_deg: 25.0, height_above_ground_m: 0.750, mount: outer armrest loop, front end}
+  fr: {xyz: [0.360, -0.280, 0.591], yaw_deg: -25.0, height_above_ground_m: 0.750, mount: outer armrest loop, front end}
+  rl: {xyz: [0.050, 0.240, 0.791], yaw_deg: 140.0, height_above_ground_m: 0.950, mount: outside upper backrest post}
+  rr: {xyz: [0.050, -0.240, 0.791], yaw_deg: -140.0, height_above_ground_m: 0.950, mount: outside upper backrest post}
+  status: {yaw: decision, pitch: decision, xyz: estimate}
+  front_x_range_m: [0.36, 0.54]    # open: see CHAIR-GEOMETRY.md section 5
