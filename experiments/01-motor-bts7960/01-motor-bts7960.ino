@@ -9,7 +9,7 @@
 #include <Arduino.h>
 
 const uint8_t PIN_RPWM = 9, PIN_LPWM = 10, PIN_EN = 7, PIN_ARM = 3;
-const uint16_t TOP = 400;                 // 16 MHz / (2 * 400) = 20 kHz, phase correct
+uint16_t TOP = 400;                       // 16 MHz / (2 * 400) = 20 kHz, phase correct ('hz' changes it)
 
 float capPct = 70.0f;                     // duty limit: 70 % for the 5 V test motor on 9 V (BENCH firmware uses 25)
 float rampPctPerS = 100.0f;               // 0 -> 100 % in 1 s
@@ -23,10 +23,22 @@ bool enabled = false, printOn = true;
 uint32_t lastCmd = 0, gapUntil = 0, idleSince = 0;
 
 void setPwm(float d) {
-  uint16_t v = (uint16_t)(fabs(d) * TOP / 100.0f + 0.5f);
+  uint16_t v = (uint16_t)(fabs(d) * (float)TOP / 100.0f + 0.5f);
   if (d > 0) { OCR1B = 0; OCR1A = v; }
   else if (d < 0) { OCR1A = 0; OCR1B = v; }
   else { OCR1A = 0; OCR1B = 0; }
+}
+
+// PWM frequency: 20000 normally; 'hz 1' makes the pulses visible on a multimeter or an LED
+void setHz(float f) {
+  static const uint16_t div[] = {1, 8, 64, 256, 1024};
+  f = constrain(f, 0.2f, 20000.0f);
+  uint8_t k = 0; uint32_t top;
+  while ((top = (uint32_t)(8000000.0f / (div[k] * f) + 0.5f)) > 65535 && k < 4) k++;
+  OCR1A = 0; OCR1B = 0;
+  TCCR1B = _BV(WGM13) | (k + 1);          // CS12:0 = 1..5 -> /1 /8 /64 /256 /1024
+  TOP = (uint16_t)min(top, (uint32_t)65535); ICR1 = TOP; TCNT1 = 0;
+  Serial.print(F("PWM ")); Serial.print(8000000.0f / ((float)div[k] * TOP), 2); Serial.println(F(" Hz"));
 }
 
 void enable(bool on) {
@@ -69,6 +81,7 @@ void help() {
                    "cap <pct>      duty limit (default 70)\n"
                    "ramp <pct/s>   ramp rate (default 100)\n"
                    "run <ms>       run timeout per command (default 5000)\n"
+                   "hz <f>         PWM frequency, 0.2..20000 (default 20000; 'hz 1' = visible pulses)\n"
                    "rmod <ohm>     IBT-2 IS resistor, 1000 or 10000 (M1)\n"
                    "sweep          0 -> +cap -> 0 -> -cap -> 0 in 5 % steps, prints the current\n"
                    "p              status print on/off"));
@@ -119,6 +132,7 @@ void command(char *line) {
   else if (!strcmp(cmd, "ramp") && arg) rampPctPerS = constrain(v, 1, 1000);
   else if (!strcmp(cmd, "run") && arg) runMs = (uint32_t)v;
   else if (!strcmp(cmd, "rmod") && arg) rModule = v;
+  else if (!strcmp(cmd, "hz") && arg) { target = duty = 0; setPwm(0); setHz(v); }
   else if (!strcmp(cmd, "sweep")) sweep();
   else if (!strcmp(cmd, "p")) printOn = !printOn;
   else help();

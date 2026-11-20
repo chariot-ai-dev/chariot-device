@@ -81,6 +81,26 @@ meaningless until A0 / A1 are wired.
    (forward: R_IS, reverse: L_IS).
 7. Stall test, only with the 1 A limit: hold the shaft at `d 15` for one second. Note the IS value.
 
+## No motion: find it with a multimeter (no oscilloscope needed)
+
+`hz 1` makes the PWM one pulse per second (back with `hz 20000`); an LED with 1 k from a pin to GND
+blinks, a multimeter on DC volts swings. Then `d 50` and measure, black probe on the Nano GND:
+
+| # | Point | Expect | If not |
+|---|---|---|---|
+| 1 | serial monitor | `duty=50.0 ... en=1` lines | the command did not arrive: line ending, wrong port |
+| 2 | Nano D7 | 5 V steady | sketch / pin |
+| 3 | Nano D9 | 0 / 5 V once per second (at 20 kHz: 2.5 V DC average) | sketch / pin |
+| 4 | IBT-2 pins 3 AND 4 (R_EN, L_EN) | 5 V on both | one EN open: its half bridge stays off, no current path |
+| 5 | IBT-2 pin 1 (RPWM) | as D9 | jumper / breadboard row |
+| 6 | IBT-2 pin 7 (VCC) to pin 8 (GND) | 5 V (a little less: R8) | module logic unpowered |
+| 7 | IBT-2 B+ to B- | the supply voltage, and it must STAY above 6 V when the motor is driven | below about 5.5 V the BTS7960 switches off: weak supply (a 9 V block battery sags), current limit too low |
+| 8 | IBT-2 M+ to M- | 0 / supply once per second | 1-7 good and nothing here: that half bridge is dead: try `d -50` (the other side), then the second module |
+| 9 | motor alone on the supply | turns | motor / its wiring |
+
+Each BTS7960 chip is one half bridge: forward needs chip A's high side and chip B's low side, so the
+motor only gets power when BOTH EN pins are high and both chips work.
+
 ## Pass
 
 * No motion at power-up, after reset, or with the Nano unplugged (module pull-downs: M2).
