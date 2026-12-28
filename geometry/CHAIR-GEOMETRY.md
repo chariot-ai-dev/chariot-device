@@ -1,7 +1,7 @@
 # Chair geometry: frame, chassis, camera positions (v3, 2026-11-20)
 
 The reference geometry of the prototype chair for the software (simulation, perception rig, surround view,
-controller, odometry). Machine-readable copy: `docs/chair-geometry.yaml`. Values are the manufacturer's
+controller, odometry). Machine-readable copy: `geometry/chair-geometry.yaml`. Values are the manufacturer's
 where marked **maker**; everything else is a **photo estimate** by the user and must be measured on the
 chair (section 6).
 

@@ -1,4 +1,4 @@
-# Chair geometry v3 (user, 2026-11-20). The machine-readable copy of docs/CHAIR-GEOMETRY.md.
+# Chair geometry v3 (user, 2026-11-20). The machine-readable copy of geometry/CHAIR-GEOMETRY.md.
 # Frame base_link: origin = midpoint of the rear (drive) axle; x forward, y left, z up (ROS REP-103);
 # yaw + = left, pitch + = up. Metres, degrees. status: maker = manufacturer's page, estimate = from
 # photos (to be measured on the chair), decision = the user's choice.

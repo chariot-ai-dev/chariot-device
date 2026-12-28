@@ -50,4 +50,4 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 ## Still to buy or decide
 
 E-stop button with a DC-13 3 A contact, contactor (EV200 class), battery disconnect switch,
-fuses and holders, proto cape, the small parts of the BOM. Open design items: `README.md`.
+fuses and holders, proto cape, the small parts of the BOM. Open design items: `docs/wc-hardware-README.md`.
