@@ -8,3 +8,12 @@ bazel-*
 *.pem
 __pycache__/
 .venv/
+
+# from wc-hardware
+*.bak
+*-backups/
+*.lck
+fp-info-cache
+tools/mcp/kicad-mcp-server/
+tools/mcp/seeed-kicad-mcp/
+out/kicad/netlist.xml

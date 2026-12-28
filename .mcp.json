@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["tools/mcp/kicad-mcp-server/dist/index.js"],
+      "env": {"KICAD_BACKEND": "swig", "KICAD_AUTO_LAUNCH": "false", "KICAD_MCP_LOG_LEVEL": "warn",
+              "PARTS_REGISTRY_API_BASE": "http://127.0.0.1:9"}
+    },
+    "kicad-inspect": {
+      "type": "stdio",
+      "command": "tools/mcp/seeed-kicad-mcp/.venv/bin/kicad-mcp-server",
+      "args": [],
+      "env": {"KICAD_CLI": "/usr/bin/kicad-cli", "PARTS_REGISTRY_URL": "http://127.0.0.1:9"}
+    }
+  }
+}
