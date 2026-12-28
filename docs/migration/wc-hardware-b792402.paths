@@ -1,0 +1,12 @@
+.gitignore
+.mcp.json
+FACTS.md
+Makefile
+README.md
+bom/
+docs/
+experiments/
+hw/
+kicad/
+tools/mcp/
+wiring/

@@ -1,0 +1,5 @@
+# git filter-repo --replace-text (the home path is written generically here; the run used /home/[a-z]+/)
+<the private claude.ai artifact link>==>(private artifact link removed at migration)
+regex:file:///home/<user>/repo/perotheia-packages/wc-hardware/==>file:./
+# --replace-message
+regex:\nClaude-Session: https://claude\.ai/code/session_[A-Za-z0-9]+==>
