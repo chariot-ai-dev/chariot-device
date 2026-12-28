@@ -4,7 +4,7 @@
 |---|---|---|
 | KiCad + kicad-cli | 9.0.9 | `sudo add-apt-repository ppa:kicad/kicad-9.0-releases && sudo apt install kicad kicad-symbols` |
 | graphviz, librsvg2-bin, poppler-utils | Ubuntu 24.04 | `sudo apt install graphviz librsvg2-bin poppler-utils` |
-| WireViz | 0.4.1 | `python3 -m venv .venv && .venv/bin/pip install wireviz pyyaml pillow` |
+| WireViz | 0.4.1 | `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (WireViz, PyYAML, pillow and their dependencies, pinned) |
 
 KiCad 3D models (`kicad-packages3d`) for the PCB renders; arduino-cli with the `arduino:avr` and
 `esp32:esp32` cores for `make experiments`.
@@ -12,8 +12,9 @@ KiCad 3D models (`kicad-packages3d`) for the PCB renders; arduino-cli with the `
 `make pcb` builds the developer-board PCB (`hw/gen_pcb.py`, runs with /usr/bin/python3 for pcbnew):
 `kicad/cape-dev/`, `out/pcb/`, `docs/cape-dev-board.md`; it fails on any DRC error except unrouted nets.
 
-`make all` regenerates everything and fails if ERC reports anything or if KiCad's own netlist
-differs from `hw/design.py`.
+`make all` (docs, wiring, kicad, cape, cards) regenerates the main design and fails if ERC reports anything or
+if KiCad's own netlist differs from `hw/design.py`. Not in `make all`: the M.2 microphone card
+(`.venv/bin/python hw/gen_mic.py`) and the developer-board PCB (`make pcb`).
 
 ## How the diagrams are produced
 

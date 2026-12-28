@@ -30,7 +30,7 @@ Software branches: perotheia/zephyr ai64, perotheia/ardupilot ai64 (hwdef/beagle
 - TIP42C PNP TO-220 x 10 (not used). Electrolytic 1000 uF 16 V x 8 (5 V / 12 V rails only): C5.
 - One small DC gear motor: first bench load. Breadboards: one 830-point, at least one small.
 - 4 x Gravitech RJ45-TERM breakout (RJ45 jack to 8 screw terminals + small proto area): 3 with the screw terminal fitted, 1 jack only. Evaluated in docs/DESIGN.md section 9.
-- Camera 1 (model MCL12D2_AF, 12 V) is on the bench LAN at 10.0.0.201.
+- Camera 1 (model MCL12D2_AF, 12 V) is on the bench LAN (its address is bench state, not tracked).
 - The purple 'I160 / 60S3' IMU breakouts are LSM6DS3 (seller listing): used on SPI6 for the cape IMU (J9) and both front camera IMUs.
 - Manual control parts (user, 2026-11-19): 2 kg load cell(s) (count to be confirmed), HX711 load-cell ADC board(s), ESP32-C3, one push button: for a fixed (isometric, force-sensing) joystick.
 - USB-C splitter GYH3916B (bus-powered, 1 x C male up, 3 x C female): bench tests only; the chair uses a powered USB 2.0 hub (to buy, fed from PS1 via F8).

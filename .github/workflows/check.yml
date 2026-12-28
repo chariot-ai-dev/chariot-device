@@ -12,7 +12,7 @@ jobs:
           sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
           sudo apt-get update -q
           sudo apt-get install -y -q --no-install-recommends kicad graphviz librsvg2-bin poppler-utils
-          python3 -m venv .venv && .venv/bin/pip -q install 'wireviz==0.4.1' pyyaml pillow
+          python3 -m venv .venv && .venv/bin/pip -q install -r requirements.txt
       - name: generate
         run: make docs wiring kicad cape cards
       - name: no tracked file changed
