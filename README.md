@@ -8,7 +8,7 @@ Physical device: pin table, CAD, wiring, BOM data, geometry master, rig-v2 mecha
 | Governing docs | [CH-DES-005-hardware-integration](https://github.com/chariot-ai-dev/chariot-docs/blob/main/design/CH-DES-005-hardware-integration.md), [CH-HW-001-camera-rig-v2](https://github.com/chariot-ai-dev/chariot-docs/blob/main/hardware/CH-HW-001-camera-rig-v2.md), [BOM](https://github.com/chariot-ai-dev/chariot-docs/blob/main/hardware/BOM.md) |
 | Layout decision | [ADR-005](https://github.com/chariot-ai-dev/chariot-docs/blob/main/adr/ADR-005-repository-layout-and-locks.md), [CH-ARC-002](https://github.com/chariot-ai-dev/chariot-docs/blob/main/architecture/CH-ARC-002-platform-and-repositories.md) |
 | Prototype provenance | wc-hardware |
-| Status | Skeleton. No code migrated yet; each move is its own PR with a [migration record](https://github.com/chariot-ai-dev/chariot-docs/blob/main/migration/README.md). |
+| Status | The wc-hardware design is migrated (2026-12-29, [MIGRATION.md](MIGRATION.md)): pin table and generators, KiCad sheets, harness, BOM, geometry, joystick frame spec, breadboard experiments. The joystick firmware goes to chariot-firmware. |
 
 ## Layout
 
@@ -21,9 +21,14 @@ Physical device: pin table, CAD, wiring, BOM data, geometry master, rig-v2 mecha
 | `rig-v2/` | V2 hand-carried camera frame: printable mounts, power |
 | `joystick/` | force-stick mechanical, electrical and protocol specification |
 | `l0/` | L0 physical protection design and qualification evidence (open) |
+| `bom/`, `docs/`, `experiments/` | BOM data; design notes and generated tables (`make docs`); breadboard sketches (`make experiments`) |
 
 ## Rules
 
 - Depends only on `chariot-contracts`, the pinned platform (Theia/Artheia), and libraries approved in `chariot/manifests/dependencies.yaml`. No production dependency on chariot-workbench, chariot-testing or chariot-learning.
 - System compositions live in the `chariot` master, not here.
 - No binaries, model weights, datasets or key material in Git: artefacts are referenced by id and hash.
+
+## Build
+
+`make docs wiring kicad cape cards` regenerates the tracked derivatives (KiCad 9.0, WireViz 0.4.1: `docs/TOOLING.md`); CI fails if any tracked file changes, on ERC errors, or if KiCad's netlist differs from `hw/design.py`.
