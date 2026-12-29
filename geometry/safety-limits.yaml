@@ -1,0 +1,19 @@
+# Safety limits of the prototype chair: the owner's decision of 2026-12-29. NOT measured: the measured outline is in
+# chair-geometry.yaml. Meaning, margins and what the limits leave out: CHAIR-GEOMETRY.md, section 4.
+# Frame base_link, as in chair-geometry.yaml: origin = midpoint of the rear (drive) axle; x forward, y left. Metres.
+# The first word of a value's comment is its status, as in chair-geometry.yaml.
+decided: {by: owner, date: "2026-12-29"}
+driving:                    # a box fixed to the chair. The consumer sweeps it along the whole motion.
+  front_m: 0.95             # decision: ahead of the axle
+  rear_m: 0.25              # decision: behind the axle
+  side_m: 0.40              # decision: to each side of the middle
+turn_on_the_spot:
+  clear_radius_m: 1.03      # decision: a full turn; the box's front corner, sqrt(0.95^2 + 0.40^2) = 1.031, to the centimetre
+opening:
+  min_width_m: 0.80         # decision: narrower ones are refused until there is a doorway mode; = 2 x side_m
+not_included:
+  - the passenger's arms and feet beyond the outline
+  - bags and anything else attached to the chair
+  - the error of the map and of the chair's position in it
+  - the stopping distance
+  - a caster standing across after a turn on the spot or a reversal; it reaches past side_m

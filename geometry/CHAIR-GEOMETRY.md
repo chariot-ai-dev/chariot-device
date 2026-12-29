@@ -84,12 +84,14 @@ made from the photos, which is simplified, so it is an indication, not a measure
 - Footrest centre: does not fit. With the tip at +0.848 the plate's centre is near x +0.79. The drawing also shows
   the plate about 0.16 above the ground, not 0.10.
 
-## 4. Outline and safety envelope
+## 4. Outline and safety limits
+
+### Outline (measured)
 
 The outline is x -0.159 to +0.848, y ±0.320, height 0.960: 1.007 m long, 7 mm more than the maker's 1.000, which is
 inside the stated accuracy. Ground clearance: not verified.
 
-**The outline is not a safety envelope.** It has no margin, and these parts stick out of it or were not looked at:
+**The outline is not a safety limit.** It has no margin, and these parts stick out of it or were not looked at:
 
 - the casters: 0.060 trail plus 0.1016 wheel radius reach 0.162 from the swivel axis, up to y ±0.442 when a wheel
   stands across. That happens while the chair turns on the spot. Forward they reach +0.792, inside the outline;
@@ -114,11 +116,41 @@ moves the footprint along the axle's path and tests everything it passes over. T
 the positions they take during the motion, including after a reversal.
 
 These radii belong to the nominal outline. They hold no margin, and they leave out the measurement uncertainty, the
-passenger and everything in the list above except the casters. They are not limits: the owner has not decided on limits.
+passenger and everything in the list above except the casters. They are not limits; the limits follow.
 
-Up to v3 the rear end was at -0.200, an estimate. A consumer that takes over -0.159 as its collision limit gives up
-0.041 m behind the chair. The safety envelope is an open decision of the owner; it should not be smaller than the
-outline plus its uncertainty.
+### Safety limits (the owner's decision, 2026-12-29)
+
+These are decided, not measured. The source is [`safety-limits.yaml`](safety-limits.yaml), a file of its own, apart from the
+measured values. All are measured from the middle of the rear axle.
+
+| Limit | Value | Outline | Margin over the outline | Margin left after the uncertainty |
+|---|---:|---:|---:|---:|
+| Driving, front | 0.95 | 0.848 | 0.102 | 0.082 |
+| Driving, rear | 0.25 | 0.159 | 0.091 | 0.071 |
+| Driving, each side | 0.40 | 0.320 | 0.080 | 0.070 |
+| Turning fully on the spot, radius of the clear circle | 1.03 | 0.906 | 0.124 | 0.101 |
+
+The uncertainty is ±0.02 in x and ±0.01 in y, for the circle at the front corner (0.929 m). The width is the maker's
+figure; it is given the same ±0.01.
+
+**Openings under 0.80 m are refused** until there is a doorway mode. 0.80 is twice the side limit.
+
+**How they combine.** The driving limits are a box fixed to the chair. The consumer sweeps the box along the whole
+motion, as described above for the outline. For a full turn on the spot the box and the circle are the same limit: the
+box's front corner is at √(0.95² + 0.40²) = 1.031 m, and the circle is that value to the centimetre. A consumer that
+sweeps the box is 1 mm stricter than one that tests the circle; both are accepted.
+
+**What they do not include.** Each of these is added by the consumer or handled separately:
+
+- the passenger's arms and feet beyond the outline;
+- bags and anything else attached to the chair;
+- the error of the map and of the chair's position in it;
+- the stopping distance;
+- a caster standing across: it reaches 0.442 m to the side, 0.042 m outside the side limit, when the chair drives off
+  after a turn on the spot or a reversal. During the turn itself it stays well inside the circle.
+
+The joystick, drawn at about 0.365 m, has 0.035 m left inside the side limit. Anti-tippers and the full width with a
+passenger are not measured (section 6). If they stick out further than the outline, the limits have to be decided again.
 
 ## 5. Cameras
 
@@ -165,3 +197,5 @@ Roll 0. Pitch may go to -20. Between the mount points: front baseline 0.580 m, r
 8. Mass and centre of mass, with and without a rider. The simulated plant (kinematic so far) and the slope limits will
    need them.
 9. Left and right separately at least once: symmetry is assumed. Ground clearance.
+10. The width and the reach of the occupied chair: elbows, hands and feet, with the usual bags. The safety limits
+    (section 4) do not include them.
