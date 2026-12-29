@@ -2,8 +2,8 @@
 
 Link: ESP32-C3 UART1 (GPIO7 TX, GPIO6 RX) <-> AI-64 main_uart1 owned by the R5F
 (P8_17 RX, P8_18 TX). 115200 baud, 8N1, no flow control. All multi-byte fields little-endian.
-Implementations: `fw/joystick/` (ESP32-C3, codec in `fw/joystick/logic/joy_frame.c`) and the
-R5F motor layer (opus). A change to anything here bumps the version byte in the frame type.
+Implementations: chariot-firmware [`joystick/`](https://github.com/chariot-ai-dev/chariot-firmware/tree/main/joystick) (ESP32-C3, codec in
+`joystick/logic/joy_frame.c`) and the R5F motor layer (opus). A change to anything here bumps the version byte in the frame type.
 
 ## Framing (both directions)
 

@@ -1,7 +1,7 @@
 # 07: load cells on two HX711 (joystick, stick side)
 
 Proves: both 2 kg cells through two HX711 boards with a shared SCK at 80 SPS, before the ESP-IDF
-joystick firmware (`fw/joystick`) takes over with its 8-direction calibration. Answers
+joystick firmware (chariot-firmware `joystick/`) takes over with its 8-direction calibration. Answers
 BUILD-ORDER M12 (HX711 count, RATE pin) and M13 (cell output).
 
 ## Wiring (sheets `out/wiring/11a-joystick-cells`, `11c-joystick-controller`)

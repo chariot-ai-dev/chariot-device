@@ -8,7 +8,7 @@ Physical device: pin table, CAD, wiring, BOM data, geometry master, rig-v2 mecha
 | Governing docs | [CH-DES-005-hardware-integration](https://github.com/chariot-ai-dev/chariot-docs/blob/main/design/CH-DES-005-hardware-integration.md), [CH-HW-001-camera-rig-v2](https://github.com/chariot-ai-dev/chariot-docs/blob/main/hardware/CH-HW-001-camera-rig-v2.md), [BOM](https://github.com/chariot-ai-dev/chariot-docs/blob/main/hardware/BOM.md) |
 | Layout decision | [ADR-005](https://github.com/chariot-ai-dev/chariot-docs/blob/main/adr/ADR-005-repository-layout-and-locks.md), [CH-ARC-002](https://github.com/chariot-ai-dev/chariot-docs/blob/main/architecture/CH-ARC-002-platform-and-repositories.md) |
 | Prototype provenance | wc-hardware |
-| Status | The wc-hardware design is migrated (2026-12-29, [MIGRATION.md](MIGRATION.md)): pin table and generators, KiCad sheets, harness, BOM, geometry, joystick frame spec, breadboard experiments. The joystick firmware goes to chariot-firmware. |
+| Status | The wc-hardware design is migrated (2026-12-29, [MIGRATION.md](MIGRATION.md)): pin table and generators, KiCad sheets, harness, BOM, geometry, joystick frame spec, breadboard experiments. The joystick firmware is in chariot-firmware, [`joystick/`](https://github.com/chariot-ai-dev/chariot-firmware/tree/main/joystick). |
 
 ## Layout
 

@@ -302,7 +302,7 @@ towards low frequencies.
 Built by the user: two 2 kg bar load cells (4-wire bridges) mounted 30 degrees apart on one
 vertical bolt (the stick), read by two HX711 boards and an ESP32-C3 in the stick housing;
 one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12; frame spec
-`joystick/JOYSTICK-FRAME.md`; firmware `fw/joystick/` (wc-hardware; moves to chariot-firmware).
+`joystick/JOYSTICK-FRAME.md`; firmware: chariot-firmware [`joystick/`](https://github.com/chariot-ai-dev/chariot-firmware/tree/main/joystick).
 
 * Cell geometry (as built, 30 deg): along the bisector the force noise is 0.73 x one cell's,
   across it 2.73 x, and that direction uses only 26 % of the cells' range; with the HX711's

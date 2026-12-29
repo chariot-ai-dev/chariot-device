@@ -1,10 +1,10 @@
-// 07-loadcell-hx711: two HX711 boards on one shared SCK, as in the joystick (fw/joystick uses
+// 07-loadcell-hx711: two HX711 boards on one shared SCK, as in the joystick (chariot-firmware joystick/ uses
 // the same pins on the ESP32-C3).  Raw counts, sample rate (80 SPS with RATE high, 10 SPS with
 // RATE low), noise, tare and a one-weight scale per cell.  Board: ESP32-C3 or Uno / Nano.
 #include <Arduino.h>
 
 #if defined(ARDUINO_ARCH_ESP32)
-const int SCK_ = 4, DT_A = 5, DT_B = 10;      // = fw/joystick/main/board.h
+const int SCK_ = 4, DT_A = 5, DT_B = 10;      // = chariot-firmware joystick/main/board.h
 #else
 const int SCK_ = 4, DT_A = 5, DT_B = 6;
 #endif
