@@ -32,3 +32,8 @@ Physical device: pin table, CAD, wiring, BOM data, geometry master, rig-v2 mecha
 ## Build
 
 `make docs wiring kicad cape cards` regenerates the tracked derivatives (KiCad 9.0, WireViz 0.4.1: `docs/TOOLING.md`); CI fails if any tracked file changes, on ERC errors, or if KiCad's netlist differs from `hw/design.py`.
+
+## Licence
+
+Apache-2.0 ([LICENSE](LICENSE)). The board in `kicad/cape-dev/` embeds footprints from the KiCad libraries, which are
+CC-BY-SA 4.0 with KiCad's exception for designs that use them.
