@@ -18,7 +18,7 @@ The 27 V rule and every test step are in `BRINGUP.md`; this page only says what 
 | M10 | Pin-1 marks of P8 and P9 on the AI-64 against `out/cape/cape-placement.png` | orientation check before soldering | |
 | M11 | Marking on the P-MOSFETs from the "IRF9540N" bag | IRF9540N / 9530 / 9630 are fine, IRF9610 is not | |
 | M12 | HX711 boards: how many on hand, and is the RATE pin (pin 15) tied to GND or to a jumper | need 2, at 80 SPS | |
-| M13 | Load cells: rated output (mV/V) on the label, and the deflection gap available for end stops | sets the scale and the stops | |
+| M13 | Load cells: rated output (mV/V) on the label, and the deflection gap available for end stops | sets the scale and the stops | rated output 1.0 mV/V (label, 2026-12-29); gap open |
 | M14 | AI-64 M.2 slot: free? which standoff position (2230 / 2242)? | decides the microphone card size | |
 
 ## Stage A: breadboard, logic only (no 24 V anywhere)

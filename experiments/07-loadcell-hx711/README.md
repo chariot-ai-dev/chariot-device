@@ -40,4 +40,4 @@ E+, S- to E-) go on the HX711 terminals; leave them off for step 1, add them in 
 | Rate (SPS) | |
 | Counts per gram, cell A / B | |
 | Noise (g, sd) unloaded | |
-| M13: rated output (mV/V) on the label | |
+| M13: rated output (mV/V) on the label | 1.0 (owner, 2026-12-29) |

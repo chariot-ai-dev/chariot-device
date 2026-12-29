@@ -299,7 +299,7 @@ towards low frequencies.
 
 ## 10. Force joystick (manual control)
 
-Built by the user: two 2 kg bar load cells (4-wire bridges) mounted 60 degrees apart on one
+Built by the user: two 2 kg bar load cells (4-wire bridges, rated output 1.0 mV/V: label, read by the owner 2026-12-29) mounted 60 degrees apart on one
 vertical bolt (the stick), read by two HX711 boards and an ESP32-C3 in the stick housing;
 one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12; frame spec
 `joystick/JOYSTICK-FRAME.md`; firmware: chariot-firmware [`joystick/`](https://github.com/chariot-ai-dev/chariot-firmware/tree/main/joystick).
@@ -314,7 +314,7 @@ one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12
   S- to E- on each board's terminals: a broken signal wire drives the input to the rail.
 * PROPOSAL, not built, for the owner's decision: make a lost cell supply visible too. The burn-out resistors catch an open
   signal wire only. With E+ or E- open the difference S+ - S- stays what it is without load (calculated from the resistors: +0.06 mV
-  for a 350 ohm bridge, +0.17 mV for 1 k, as 0.3 and 1 N of a cell with 1 mV/V), so the HX711 shows a plausible, wrong force;
+  for a 350 ohm bridge, +0.17 mV for 1 k, as 0.3 and 1 N of these cells), so the HX711 shows a plausible, wrong force;
   what moves is the common mode, from 1.65 V to 0 V (E+ open) or 3.3 V (E- open). Per cell: a window comparator with CMOS
   inputs on S+ (about 1.1 V and 2.2 V) that closes a dual analog switch, S+ to E+ and S- to E- through 10 k each. That
   gives 57 mV (350 ohm) or 157 mV (1 k), far beyond the 12.9 mV of full scale: SATURATION fault, no change in the firmware. Not covered: a wrong gain, a
