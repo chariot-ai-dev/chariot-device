@@ -21,7 +21,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      # `if`, not `! grep`: bash -e does not stop at a failing `!` line unless it is the last one.
       - name: no binaries, keys, home paths or private links
         run: |
-          ! git ls-files | grep -E '\.(onnx|pt|pth|bin|key|pem|png|pdf)$'
-          ! git grep -nE '/home/[a-z]|claude\.ai/(artifact|code)' -- . ':!.github'
+          if git ls-files | grep -E '\.(onnx|pt|pth|bin|key|pem|png|pdf)$'; then exit 1; fi
+          if git grep -nE '/home/[a-z]|claude\.ai/(artifact|code)' -- . ':!.github'; then exit 1; fi
