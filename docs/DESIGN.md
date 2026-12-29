@@ -299,17 +299,16 @@ towards low frequencies.
 
 ## 10. Force joystick (manual control)
 
-Built by the user: two 2 kg bar load cells (4-wire bridges) mounted 30 degrees apart on one
+Built by the user: two 2 kg bar load cells (4-wire bridges) mounted 60 degrees apart on one
 vertical bolt (the stick), read by two HX711 boards and an ESP32-C3 in the stick housing;
 one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12; frame spec
 `joystick/JOYSTICK-FRAME.md`; firmware: chariot-firmware [`joystick/`](https://github.com/chariot-ai-dev/chariot-firmware/tree/main/joystick).
 
-* Cell geometry (as built, 30 deg): along the bisector the force noise is 0.73 x one cell's,
-  across it 2.73 x, and that direction uses only 26 % of the cells' range; with the HX711's
-  ~0.6 mN noise this is harmless, but drift and calibration errors also grow 2.7 x. (90 deg
-  between the cells would make both directions equal; recommended if the mount is ever
-  rebuilt.) Calibration: hang known weights in at least 4 directions (e.g. 0, 90, 180, 270 deg,
-  better 8), fit the 2 x 2 matrix by least squares, store it in the ESP32's NVS.
+* Cell geometry (60 deg, owner 2026-12-29, chosen to save space; earlier text said 30): along the bisector the
+  force noise is 0.82 x one cell's, across it 1.41 x, and that direction uses 50 % of the cells' range.
+  (90 deg would make both directions equal.) Each bar is one full bridge, so there is one signal per bar and
+  no redundancy: a slowly failing cell cannot be told from a change of push.
+* Calibration: hang known weights in at least 4 directions (e.g. 0, 90, 180, 270 deg, better 8), fit the 2 x 2 matrix by least squares, store it in the ESP32's NVS.
 * HX711: one per cell, shared SCK, 80 SPS (RATE pin to VCC: lift pin 15 or set the jumper on
   the user's boards), run at 3.3 V so DOUT is 3.3 V logic. 10 M burn-out resistors S+ to E+ and
   S- to E- on each board's terminals: a broken signal wire drives the input to the rail.

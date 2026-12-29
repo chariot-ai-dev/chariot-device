@@ -356,7 +356,7 @@ for r, what in (("R40", "LEFT SCLK"), ("R41", "LEFT MOSI"), ("R42", "LEFT CS"),
 
 # ---- force joystick (stick side) and USB --------------------------------------------
 for lc, ab in (("LC1", "A"), ("LC2", "B")):
-    part(lc, f"Load cell {ab}, 2 kg bar, 4-wire (30 deg to the other)",
+    part(lc, f"Load cell {ab}, 2 kg bar, 4-wire (60 deg to the other)",
          [("E+", "E+ red"), ("E-", "E- black"), ("S+", "S+ green"), ("S-", "S- white")],
          kind="conn", where="vehicle", buy=False, desc="2 kg bar load cell, 4-wire (have)")
 _hx = [("VCC", "VCC"), ("GND", "GND"), ("DT", "DT (DOUT)"), ("SCK", "SCK"), ("E+", "E+"),
@@ -805,7 +805,7 @@ DIAGRAMS = {
     "7-sensors": "7  Sensors: IMU sockets J8 / J9 + J13, compass connector J10",
     "8-radio": "8  GPS on J6 and ExpressLRS receiver on J7",
     "9-vision-network": "9  Vision and network: 12 V distribution, 4 cameras, Ethernet switch",
-    "11a-joystick-cells": "11a  Joystick: 2 load cells (30 deg apart) to 2 x HX711 (80 SPS); 10 M burn-out resistors on the HX711 terminals",
+    "11a-joystick-cells": "11a  Joystick: 2 load cells (60 deg apart) to 2 x HX711 (80 SPS); 10 M burn-out resistors on the HX711 terminals",
     "11c-joystick-controller": "11c  Joystick controller: HX711 boards, ESP32-C3, grip enable, mode button, LED, stick connector JS1",
     "11b-joystick-cable": "11b  Joystick cable: stick JS1 to cape J14 (6 cores)",
     "11d-joystick-grip": "11d  Joystick grip enable: switch fed with 3V3 from the cape, sensed by the R5F (JS1.5) and the ESP32 (via 10 k)",
