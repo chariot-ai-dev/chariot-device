@@ -312,6 +312,14 @@ one mode button; a grip enable switch (added by this design). Sheets 11a-11d, 12
 * HX711: one per cell, shared SCK, 80 SPS (RATE pin to VCC: lift pin 15 or set the jumper on
   the user's boards), run at 3.3 V so DOUT is 3.3 V logic. 10 M burn-out resistors S+ to E+ and
   S- to E- on each board's terminals: a broken signal wire drives the input to the rail.
+* PROPOSAL, not built, for the owner's decision: make a lost cell supply visible too. The burn-out resistors catch an open
+  signal wire only. With E+ or E- open the difference S+ - S- stays what it is without load (calculated from the resistors: +0.06 mV
+  for a 350 ohm bridge, +0.17 mV for 1 k, as 0.3 and 1 N of a cell with 1 mV/V), so the HX711 shows a plausible, wrong force;
+  what moves is the common mode, from 1.65 V to 0 V (E+ open) or 3.3 V (E- open). Per cell: a window comparator with CMOS
+  inputs on S+ (about 1.1 V and 2.2 V) that closes a dual analog switch, S+ to E+ and S- to E- through 10 k each. That
+  gives 57 mV (350 ohm) or 157 mV (1 k), far beyond the 12.9 mV of full scale: SATURATION fault, no change in the firmware. Not covered: a wrong gain, a
+  slow drift, both supply wires open at once. Smaller fixed resistors do not help: they shift the healthy cell as much as the
+  dead one. First measure on experiment 07 what each cell reads with the red wire pulled, the black one, both, and how long it takes to settle.
 * Safety: every fault gives NEUTRAL and HOLD (saturation, abnormal noise, no conversion,
   stale or corrupt frames, ESP32 watchdog, unplugged cable). The grip enable switch takes 3.3 V
   from the cape and reaches the R5F directly on P8_26 (10 k pull-down on the cape: open cable
