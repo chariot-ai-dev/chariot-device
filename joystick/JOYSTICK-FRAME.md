@@ -64,10 +64,15 @@ Informational only (mode LED colour, console). The ESP32 must work identically w
    or a jump greater than 5 is not fresh (the next frame re-synchronises the count).
 2. The joystick may drive only while ALL of: the latest frame is fresh, flags.GRIP = 1,
    flags.ARMED = 1, flags.FAULT = 0, and the hard-wired JOY_ENABLE pin (P8_26) reads high.
-   It may START to drive only after flags.NOT_NEUTRAL = 0 and throttle and steering have been neutral for 300 ms.
+   It may START to drive only after a neutral time of 300 ms without a break, in which all of this holds: the conditions above,
+   flags.NOT_NEUTRAL = 0, fx^2 + fy^2 < (1.5 N)^2, |throttle| and |steering| <= 50, the vehicle armed and the motor layer ready.
+   The 320 ms before the end of NOT_NEUTRAL do not count into it: that end is no proof of a neutral hand if a cell is dead or the
+   zero was taken under a load. From the grip to driving it takes at least 0.62 s.
+   While the parking brake is set it also takes a clean grip: the line open for 1 s, then closed for 1 s, both without a break. So
+   after a parking brake it takes at least 1 s from the grip to driving.
    Zero output alone is no proof of a neutral stick: pulling back in FORWARD, or pushing straight in PIVOT, gives it too.
-   A receiver that starts this time later than the grip (vehicle not armed yet, radio failsafe) should also ask for
-   fx^2 + fy^2 < (1.5 N)^2 in it: NOT_NEUTRAL does not come back when the stick is pushed again.
+   And NOT_NEUTRAL does not come back when the stick is pushed again, so a neutral time that starts later than the grip (vehicle
+   armed later, radio failsafe) has only the force to go by.
    NOT_NEUTRAL is no fault; it only says "gripped, wait".
    A grip STOPS every other source (ELRS, autonomy: HOLD) at once: flags.GRIP = 1 in a fresh frame OR the hard-wired
    JOY_ENABLE alone is enough, whatever NOT_NEUTRAL, ARMED, FAULT and the forces say. A startled hand pushes while it grips.
