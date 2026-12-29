@@ -68,7 +68,8 @@ Informational only (mode LED colour, console). The ESP32 must work identically w
    flags.NOT_NEUTRAL = 0, fx^2 + fy^2 < (1.5 N)^2, |throttle| and |steering| <= 50, the vehicle armed and the motor layer ready.
    The 320 ms before the end of NOT_NEUTRAL do not count into it: that end is no proof of a neutral hand if a cell is dead or the
    zero was taken under a load. From the grip to driving it takes at least 0.62 s.
-   While the parking brake is set it also takes a clean grip: the line open for 1 s, then closed for 1 s, both without a break. So
+   While the parking brake is set it also takes a clean grip: the line open for 1 s, then closed for 1 s, both without a break
+   (changes within 30 ms of each other are one change), and no other change on it in the last 5 s: a bad contact is no hand. So
    after a parking brake it takes at least 1 s from the grip to driving.
    Zero output alone is no proof of a neutral stick: pulling back in FORWARD, or pushing straight in PIVOT, gives it too.
    And NOT_NEUTRAL does not come back when the stick is pushed again, so a neutral time that starts later than the grip (vehicle
