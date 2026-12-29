@@ -53,5 +53,16 @@ the firmware host test `test_chair_plant`, suite 12 of the SITL guide
 The plant's motion does not use the wheel radius, which is only compared with the JSON: only the track affects
 simulated turning. The generator and the drift check are on the chariot master's main (`scripts/geometry.py`,
 commits `e362043` and `b2cbe06`). The ArduPilot fork itself is not patched yet: at `1072915` it still has the
-values above. The track itself is still an estimate: the
-measurement list in `geometry/CHAIR-GEOMETRY.md` section 6 says what to measure on the chair.
+values above. At this date the track was still an estimate; geometry v4 (next section) replaces it with a measurement.
+
+## 2026-12-29: chair geometry v4, measured
+
+`geometry/chair-geometry.yaml` goes from photo estimates to values measured on the chair: track 0.565 m (was 0.540),
+caster wheel centres at x 0.570 (was 0.540), swivel axes at 0.630, outline -0.159 to +0.848 (was -0.200 to +0.800),
+camera mount points. The 0.540 m in the section above is the v3 value. So neither the fork's 0.56 m nor the plant
+file's 0.54 m is right now: both have to take the regenerated value. The wheel radius stays the maker's 0.15875 m.
+
+Changed keys: `cameras.*.xyz` is now `mount_xyz` (a point on the tube, not the lens centre) with `lens_offset_xyz`
+beside it; `cameras.status` follows. New: `uncertainty_m`, `drive.rear_tyre_width_m`, `drive.caster_swivel_x_m`,
+`drive.caster_trail_m`. Gone: `cameras.front_x_range_m`. `drive.wheelbase_m` keeps its meaning, axle to caster wheel
+centre. What is still to be measured: `geometry/CHAIR-GEOMETRY.md` section 6.

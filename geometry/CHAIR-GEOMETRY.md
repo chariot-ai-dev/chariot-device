@@ -1,9 +1,18 @@
-# Chair geometry: frame, chassis, camera positions (v3, 2026-11-20)
+# Chair geometry: frame, chassis, camera mounts (v4, 2026-12-29)
 
 The reference geometry of the prototype chair for the software (simulation, perception rig, surround view,
-controller, odometry). Machine-readable copy: `geometry/chair-geometry.yaml`. Values are the manufacturer's
-where marked **maker**; everything else is a **photo estimate** by the user and must be measured on the
-chair (section 6).
+controller, odometry). Machine-readable copy: `geometry/chair-geometry.yaml`.
+
+How a value is known:
+
+- **maker**: the manufacturer's page, nominal.
+- **measured**: on the chair with tape and calipers, from photos of 2026-11-22. Accuracy as stated by the source:
+  x ±0.02 m, y and z ±0.01 m. No photo measures x directly: every x comes from a solve over several photos.
+  Left/right symmetry is assumed.
+- **estimate**: judged from pictures, not measured.
+- **decision**: the owner's choice.
+
+This is not a calibration.
 
 ## 1. The chair
 
@@ -11,69 +20,133 @@ MobilityPlus+ Ultra-Light Instant Folding electric wheelchair (maker's page, sel
 
 | Parameter | Value | Source |
 |---|---:|---|
-| Overall length / width / height | 1000 / 640 / 960 mm | maker |
+| Overall length / width / height | 1000 / 640 / 960 mm | maker; the height is the top of the push bar |
 | Seat height / width / depth | 510 / 460 / 460 mm | maker |
 | Armrest width | 500 mm | maker |
 | Rear (drive) wheel | 12.5 in: diameter 317.5 mm, radius 158.75 mm | maker, nominal tyre size |
+| Rear tyre width | 60 mm | measured |
 | Front caster | 8 in: diameter 203.2 mm, radius 101.6 mm | maker, nominal |
+
+**Related model, identity not confirmed: XFGW25-203.** It may be the same chair under another name. These are published
+values for comparison; none of them is used here.
+
+| | [FDA 510(k) K212854](https://www.accessdata.fda.gov/cdrh_docs/pdf21/K212854.pdf) | [Seller's page](https://www.sinovehicles.net/XFGW25-203-Aluminium-Alloy-Travel-Folding-Electric-Wheelchair-For-Elderly-pd781233098.html) |
+|---|---|---|
+| Length x width x height | 1100 x 630 x 960 mm | 1070 x 645 x 970 mm |
+| Rear wheel | 12.5 in, pneumatic | 12 in (320 x 60 mm), pneumatic |
+| Front wheel | 8 in | 8 in (200 x 50 mm) |
+| Weight | 32.5 kg with battery | 26 kg without battery, battery 2.2 kg (12 Ah) |
+| Maximum load | 100 kg | 120 kg |
+| Minimum turning radius | 1200 mm | 910 mm |
+| Anti-tippers | two, at the rear | wheels 52 x 15 mm |
+| Speed; slope; obstacle | 6 km/h; 12 deg; 40 mm | |
+| Static stability forward / rearward / sideways | 30 / 17 / 14 deg | |
+| Braking | about 2 s, at most 1.5 m | |
+
+The published lengths (1000, 1070 and 1100 mm) differ, so the measured outline of 1.007 m (section 4) stands. The FDA
+document supports the 12.5 in rear wheel.
 
 ## 2. Frame `base_link`
 
-- Origin: the **midpoint of the rear (drive) axle**: the differential drive's turning point. This is the
-  automotive convention (vehicle reference at the rear axle; "about 2/3 back" was its approximation) and
-  the usual ROS choice for `base_link`.
+- Origin: the **midpoint of the rear (drive) axle**: the differential drive's turning point, the usual ROS choice
+  for `base_link`.
 - x forward, y left, z up (REP-103). Yaw positive to the left, pitch positive up.
-- Height above the ground: 0.15875 m (the rear wheel radius; level ground, nominal tyre). The ground is
-  the plane z = -0.15875; `base_footprint` is the point below the origin on it.
+- Height above the ground: 0.15875 m (the nominal rear wheel radius; level ground). The ground is the plane
+  z = -0.15875; `base_footprint` is the point below the origin on it.
 
-## 3. Chassis (photo estimates, in `base_link`, metres)
+## 3. Chassis (in `base_link`, metres)
 
-| Point | x | y | z | Note |
+| Point | x | y | z | Status |
 |---|---:|---:|---:|---|
 | Rear axle midpoint | 0.000 | 0.000 | 0.000 | `base_link` |
-| Rear wheel centres | 0.000 | ±0.270 | 0.000 | track 0.540 |
-| Front caster centres | +0.540 | ±0.240 | -0.057 | wheelbase 0.540, straight ahead |
-| Seat centre | +0.260 | 0.000 | +0.351 | cushion |
-| Backrest top | +0.050 | 0.000 | +0.801 | |
-| Footrest centre | +0.730 | 0.000 | -0.059 | about 100 mm above ground |
-| Front extremity | +0.800 | | | envelope |
-| Rear extremity | -0.200 | | | envelope: axle 0.200 from the rear |
+| Rear wheel centres | 0.000 | ±0.2825 | 0.000 | measured: track 0.565 |
+| Caster swivel axes | +0.630 | ±0.280 | | measured |
+| Caster wheel centres, driving forward | +0.570 | ±0.280 | -0.057 | measured: swivel minus 0.060 trail |
+| Front end | +0.848 | | | measured: footrest tip |
+| Rear end | -0.159 | | | measured: rear tyre |
+| Seat centre | +0.260 | 0.000 | +0.351 | estimate |
+| Backrest top | +0.050 | 0.000 | +0.801 | estimate, does not fit |
+| Footrest centre | +0.730 | 0.000 | -0.059 | estimate, does not fit |
 
-Differential drive: wheel radius r = 0.15875 m, track b = 0.540 m (estimate). Collision envelope
-1.00 x 0.64 x 0.96 m. Ground clearance: not verified.
+**Two distances to the casters.** `wheelbase_m` (0.570) is the axle to the caster **wheel centres**, where the
+casters touch the ground driving forward. `caster_swivel_x_m` (0.630) is the axle to the swivel axes, which are fixed
+to the frame. Driving backward the wheels turn round and touch the ground at +0.690.
 
-## 4. Cameras
+Differential drive: wheel radius r = 0.15875 m (nominal), track b = 0.565 m.
 
-Four fisheye cameras (MCL12D2_AF, 135 x 100.7 deg). Angles are decisions (2026-11-19); positions are
-photo estimates.
+**The estimates against the measured values.** They are kept as they were. The comparison uses the outline drawing
+made from the photos, which is simplified, so it is an indication, not a measurement:
+
+- Seat centre: the height fits. With the maker's depth of 0.460 the seat would start at x 0.03, while the back tube is
+  near x 0.08 at that height: the centre may be 0.03 to 0.05 too far back.
+- Backrest top: does not fit. The back tube is at x -0.005 at z 0.700 and leans backward, so at z 0.801 it is near
+  x -0.03, not +0.05.
+- Footrest centre: does not fit. With the tip at +0.848 the plate's centre is near x +0.79. The drawing also shows
+  the plate about 0.16 above the ground, not 0.10.
+
+## 4. Outline and safety envelope
+
+The outline is x -0.159 to +0.848, y ±0.320, height 0.960: 1.007 m long, 7 mm more than the maker's 1.000, which is
+inside the stated accuracy. Ground clearance: not verified.
+
+**The outline is not a safety envelope.** It has no margin, and these parts stick out of it or were not looked at:
+
+- the casters: 0.060 trail plus 0.1016 wheel radius reach 0.162 from the swivel axis, up to y ±0.442 when a wheel
+  stands across. That happens while the chair turns on the spot. Forward they reach +0.792, inside the outline;
+- the joystick box on its armrest: the drawing has it about 0.045 outside the 0.640 width (drawn, not measured);
+- the cameras and their holders, which sit outside tubes at y ±0.290;
+- the passenger's feet beyond the footrest tip, elbows and hands;
+- **anti-tippers, possibly**: the drawing shows none, but the related model has two at the rear (section 1). Whether
+  this chair has them, how far back and how low, is not known;
+- a battery or a bag behind the axle. The push bar itself is drawn at about x -0.03 to -0.05, ahead of the tyre's rear
+  edge (drawn, not measured).
+
+Up to v3 the rear end was at -0.200, an estimate. A consumer that takes over -0.159 as its collision limit gives up
+0.041 m behind the chair. The safety envelope is an open decision of the owner; it should not be smaller than the
+outline plus its uncertainty.
+
+## 5. Cameras
+
+Four fisheye cameras (MCL12D2_AF, 135 x 100.7 deg). The angles are decisions (2026-11-19).
+
+**The positions are mount points on the tubes' centrelines, not lens centres.** The holders are being designed, so
+the offset from tube to lens is unknown. It counts as zero until it is known (`lens_offset_xyz: null`): every camera
+pose derived from the YAML is the mount point's, off by the size of the holder.
 
 | Camera | x | y | z | Above ground | Yaw | Pitch | Mount |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Front left (fl, cam 0) | +0.360 | +0.280 | +0.591 | 0.750 | +25 | -15 | outer armrest loop, front end |
-| Front right (fr, cam 1) | +0.360 | -0.280 | +0.591 | 0.750 | -25 | -15 | outer armrest loop, front end |
-| Rear left (rl, cam 2) | +0.050 | +0.240 | +0.791 | 0.950 | +140 | -15 | outside upper backrest post |
-| Rear right (rr, cam 3) | +0.050 | -0.240 | +0.791 | 0.950 | -140 | -15 | outside upper backrest post |
+| Front left (fl, cam 0) | +0.425 | +0.290 | +0.500 | 0.659 | +25 | -15 | front of the armrest loop |
+| Front right (fr, cam 1) | +0.425 | -0.290 | +0.500 | 0.659 | -25 | -15 | front of the armrest loop |
+| Rear left (rl, cam 2) | -0.005 | +0.210 | +0.700 | 0.859 | +140 | -15 | back tube, just below the handle foam |
+| Rear right (rr, cam 3) | -0.005 | -0.210 | +0.700 | 0.859 | -140 | -15 | back tube, just below the handle foam |
 
-Roll 0. Pitch may go to -20. Front baseline 0.560 m, rear baseline 0.480 m, front pair 0.310 m ahead of
-the rear pair and 0.200 m lower. An LSM6DS3 IMU sits rigid with each front camera.
+Roll 0. Pitch may go to -20. Between the mount points: front baseline 0.580 m, rear baseline 0.420 m, front pair
+0.430 m ahead of the rear pair and 0.200 m lower. An LSM6DS3 IMU sits rigid with each front camera.
 
-## 5. Crosscheck (pascal, 2026-11-20)
+**Closed: the front cameras' x.** v3 kept a range of 0.36 to 0.54 from three estimates. The mount point is at
++0.425 ±0.02. What is left open is the lens offset.
 
-Consistent: length (0.800 + 0.200), width (track 0.540 + tyres = 0.64), the z values (seat, caster,
-backrest top), the rear cameras on the backrest posts (y just outside the 460 mm seat, x at the backrest
-top), the front cameras' y just outside the 500 mm armrest width.
+**Crosscheck.**
 
-Open: **the front cameras' x.** Three estimates exist: +0.36 (this table), about +0.52 (the plan
-drawing of the mounting study, pixel measurement), about +0.54 (the first table moved to the axle). The
-seat's front edge is near +0.49 and the armrests end near it, so +0.36 may be 10-15 cm too far back.
-Range kept in the YAML (`front_x_range_m`). Also: 0.750 m is at or above the armrest pad (the study's
-picture shows the cameras below the pad); the legs and the footrest (to +0.80) hide the near floor
-straight ahead from both front cameras.
+- Width: track 0.565 plus one tyre 0.060 is 0.625, inside the maker's 0.640.
+- **Track, one assumption.** In its photo the tape's zero end is out of frame; it was taken to lie on the outer
+  face of the right tyre. If it did not, the error can exceed the stated ±0.01. The maker's width only
+  bounds it from above: a track over 0.580 would not fit in 0.640.
+- The rear mounts are 0.420 apart, inside the 0.460 seat width; v3 had assumed tubes outside the seat.
+- The front mounts are 0.580 apart; the maker's armrest width is 0.500. The page does not say what that width spans.
 
 ## 6. To measure on the chair
 
-1. Rear axle centre to the rear extremity (now 0.200).
-2. Rear wheel centre to centre: the track (now 0.540).
-3. Rear axle to the caster centres: the wheelbase (now 0.540).
-4. Each camera's lens centre: forward of the rear axle, sideways from the centreline, above the ground.
-5. Loaded rear wheel radius (the rolling radius for the odometry).
+1. Tube to lens centre for each camera (three components), when the holders exist. Then fill in `lens_offset_xyz`.
+2. The loaded (rolling) rear wheel radius, with the passenger's weight: push the chair ten wheel turns along a
+   tape. Odometry needs it.
+3. The track, directly, with **both ends of the tape in the picture**: outer face to outer face of the rear tyres,
+   minus one tyre width.
+4. Rear axle to the caster swivel axes and to the footrest tip, with a tape along x: no x was measured directly.
+5. What stands furthest back and at which height (tyre, push bar, battery), measured from the axle; and
+   what stands furthest out sideways (joystick, cameras, casters turned across).
+6. Seat, backrest top and footrest plate (section 3: two of the three estimates do not fit).
+7. Anti-tippers: present or not; if so, how far behind the axle and how low.
+8. Mass and centre of mass, with and without a rider. The simulated plant (kinematic so far) and the slope limits will
+   need them.
+9. Left and right separately at least once: symmetry is assumed. Ground clearance.

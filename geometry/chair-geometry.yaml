@@ -1,43 +1,53 @@
-# Chair geometry v3 (user, 2026-11-20). The machine-readable copy of geometry/CHAIR-GEOMETRY.md.
+# Chair geometry v4 (2026-12-29). The machine-readable copy of geometry/CHAIR-GEOMETRY.md.
 # Frame base_link: origin = midpoint of the rear (drive) axle; x forward, y left, z up (ROS REP-103);
-# yaw + = left, pitch + = up. Metres, degrees. status: maker = manufacturer's page, estimate = from
-# photos (to be measured on the chair), decision = the user's choice.
+# yaw + = left, pitch + = up. Metres, degrees. The first word of a value's comment is its status:
+#   maker = manufacturer's page, nominal; measured = on the chair, tape and calipers, photos of 2026-11-22
+#   (accuracy: uncertainty_m); estimate = judged from pictures, not measured; decision = the owner's choice.
+# No photo measures x directly: every measured x comes from a solve over several photos. Left/right symmetry
+# is assumed.
+uncertainty_m: {x: 0.02, y: 0.01, z: 0.01}   # of every value marked measured, as stated by its source
 chair:
   model: MobilityPlus+ Ultra-Light Instant Folding electric wheelchair
-  length_m: 1.000          # maker
+  length_m: 1.000          # maker; the measured outline below is 1.007 long
   width_m: 0.640           # maker
-  height_m: 0.960          # maker
+  height_m: 0.960          # maker; the top of the push bar
   seat_height_m: 0.510     # maker
   seat_width_m: 0.460      # maker
   seat_depth_m: 0.460      # maker
   armrest_width_m: 0.500   # maker
 drive:
-  rear_wheel_radius_m: 0.15875     # maker: 12.5 in tyre, nominal
+  rear_wheel_radius_m: 0.15875     # maker: 12.5 in tyre, nominal; the loaded (rolling) radius is not measured
+  rear_tyre_width_m: 0.060         # measured
   caster_radius_m: 0.1016          # maker: 8 in, nominal
-  track_m: 0.540                   # estimate: rear wheel centre to centre
-  wheelbase_m: 0.540               # estimate: rear axle to caster centres
-  caster_spacing_m: 0.480          # estimate
+  track_m: 0.565                   # measured: rear wheel centre to centre (one assumption: section 5)
+  caster_swivel_x_m: 0.630         # measured: rear axle to the casters' swivel axes
+  caster_trail_m: 0.060            # measured: swivel axis to wheel centre
+  wheelbase_m: 0.570               # measured: rear axle to the caster WHEEL CENTRES driving forward (= swivel x - trail)
+  caster_spacing_m: 0.560          # measured: swivel axis to swivel axis
+# The outline of the chair's hard parts, NOT a safety envelope: no margin, and parts stick out of it (section 4).
 base_link:
   height_above_ground_m: 0.15875   # = rear wheel radius
-  axle_from_rear_extremity_m: 0.200    # estimate (0.17 from the plan drawing)
-  front_extremity_x_m: 0.800       # = length - axle_from_rear
-  rear_extremity_x_m: -0.200
-  half_width_m: 0.320
-points:                            # [x, y, z] in base_link, estimates
-  rear_wheel_left: [0.000, 0.270, 0.000]
-  rear_wheel_right: [0.000, -0.270, 0.000]
-  caster_left: [0.540, 0.240, -0.057]
-  caster_right: [0.540, -0.240, -0.057]
-  seat_centre: [0.260, 0.000, 0.351]
-  backrest_top: [0.050, 0.000, 0.801]
-  footrest_centre: [0.730, 0.000, -0.059]
+  axle_from_rear_extremity_m: 0.159    # measured: the rear end is the tyre
+  front_extremity_x_m: 0.848           # measured: the footrest tip
+  rear_extremity_x_m: -0.159
+  half_width_m: 0.320              # = width / 2
+points:                            # [x, y, z] in base_link
+  rear_wheel_left: [0.000, 0.2825, 0.000]      # = track / 2
+  rear_wheel_right: [0.000, -0.2825, 0.000]
+  caster_left: [0.570, 0.280, -0.057]          # wheel centre, driving forward
+  caster_right: [0.570, -0.280, -0.057]
+  seat_centre: [0.260, 0.000, 0.351]           # estimate; z fits v4, x may be 0.03 to 0.05 too far back
+  backrest_top: [0.050, 0.000, 0.801]          # estimate; does NOT fit v4: the back tube leans to x < 0 up there
+  footrest_centre: [0.730, 0.000, -0.059]      # estimate; does NOT fit v4: too far back for a tip at 0.848
 cameras:
   lens: {model: MCL12D2_AF fisheye, hfov_deg: 135.0, vfov_deg: 100.7}
   pitch_deg: -15.0                 # decision (allowed -20 .. -15)
-  roll_deg: 0.0
-  fl: {xyz: [0.360, 0.280, 0.591], yaw_deg: 25.0, height_above_ground_m: 0.750, mount: outer armrest loop, front end}
-  fr: {xyz: [0.360, -0.280, 0.591], yaw_deg: -25.0, height_above_ground_m: 0.750, mount: outer armrest loop, front end}
-  rl: {xyz: [0.050, 0.240, 0.791], yaw_deg: 140.0, height_above_ground_m: 0.950, mount: outside upper backrest post}
-  rr: {xyz: [0.050, -0.240, 0.791], yaw_deg: -140.0, height_above_ground_m: 0.950, mount: outside upper backrest post}
-  status: {yaw: decision, pitch: decision, xyz: estimate}
-  front_x_range_m: [0.36, 0.54]    # open: see CHAIR-GEOMETRY.md section 5
+  roll_deg: 0.0                    # decision
+  # mount_xyz is the MOUNT POINT on the tube's centreline, NOT the lens centre. lens_offset_xyz is the vector from it to
+  # the lens centre, in base_link axes. null = unknown: the holders are being designed. Until it is filled in, the
+  # offset counts as zero and every camera pose derived from this file is the mount point's.
+  fl: {mount_xyz: [0.425, 0.290, 0.500], lens_offset_xyz: null, yaw_deg: 25.0, height_above_ground_m: 0.659, mount: front of the armrest loop}
+  fr: {mount_xyz: [0.425, -0.290, 0.500], lens_offset_xyz: null, yaw_deg: -25.0, height_above_ground_m: 0.659, mount: front of the armrest loop}
+  rl: {mount_xyz: [-0.005, 0.210, 0.700], lens_offset_xyz: null, yaw_deg: 140.0, height_above_ground_m: 0.859, mount: back tube just below the handle foam}
+  rr: {mount_xyz: [-0.005, -0.210, 0.700], lens_offset_xyz: null, yaw_deg: -140.0, height_above_ground_m: 0.859, mount: back tube just below the handle foam}
+  status: {yaw: decision, pitch: decision, mount_xyz: measured, lens_offset: unknown}
