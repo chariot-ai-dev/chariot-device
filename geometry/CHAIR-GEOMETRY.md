@@ -120,36 +120,49 @@ passenger and everything in the list above except the casters. They are not limi
 
 ### Safety limits (the owner's decision, 2026-12-29)
 
-These are decided, not measured. The source is [`safety-limits.yaml`](safety-limits.yaml), a file of its own, apart from the
-measured values. All are measured from the middle of the rear axle.
+These are not measured. The owner decided the driving box; the circle and the opening follow from it. The source is
+[`safety-limits.yaml`](safety-limits.yaml), a file of its own, apart from the measured values. All are measured from the
+middle of the rear axle.
 
 | Limit | Value | Outline | Margin over the outline | Margin left after the uncertainty |
 |---|---:|---:|---:|---:|
-| Driving, front | 0.95 | 0.848 | 0.102 | 0.082 |
-| Driving, rear | 0.25 | 0.159 | 0.091 | 0.071 |
-| Driving, each side | 0.40 | 0.320 | 0.080 | 0.070 |
-| Turning fully on the spot, radius of the clear circle | 1.03 | 0.906 | 0.124 | 0.101 |
+| Driving, front (decided) | 0.95 | 0.848 | 0.102 | 0.082 |
+| Driving, rear (decided) | 0.25 | 0.159 | 0.091 | 0.071 |
+| Driving, each side (decided) | 0.45 | 0.320 | 0.130 | 0.120 |
+| Turning fully on the spot, radius of the clear circle (follows) | 1.06 | 0.906 | 0.154 | 0.131 |
 
 The uncertainty is ±0.02 in x and ±0.01 in y, for the circle at the front corner (0.929 m). The width is the maker's
 figure; it is given the same ±0.01.
 
-**Openings under 0.80 m are refused** until there is a doorway mode. 0.80 is twice the side limit.
+**The casters are why the side limit is 0.45.** The table gives how far they reach at any swivel angle, calculated from the
+swivel axes, the trail and the wheel radius:
+
+| Direction | Casters reach | Limit | Margin | Margin left after the uncertainty |
+|---|---:|---:|---:|---:|
+| Front (wheel turned forward) | 0.792 | 0.95 | 0.158 | 0.138 |
+| Rear | never behind x +0.468 | 0.25 | 0.718 | 0.698 |
+| Side (wheel standing across) | 0.442 | 0.45 | 0.008 | **-0.002** |
+| Turning on the spot | 0.851 | 1.06 | 0.209 | 0.187 |
+
+So no caster position leaves the box or the circle, by the nominal values. **To the side it is close:** 8 mm are left, less
+than the stated ±0.01. The width of the caster wheel is not measured and not counted; 50 mm, the related model's figure
+(section 1), would take another 2 mm. Measuring the casters' reach on the chair settles it (section 6).
+
+**Openings under 0.90 m are refused** until there is a doorway mode, because the box is that wide. **Consequence: many
+doors are narrower than 0.90 m. The self-driving chair refuses them until there is a doorway mode with its own limits.**
 
 **How they combine.** The driving limits are a box fixed to the chair. The consumer sweeps the box along the whole
-motion, as described above for the outline. For a full turn on the spot the box and the circle are the same limit: the
-box's front corner is at √(0.95² + 0.40²) = 1.031 m, and the circle is that value to the centimetre. A consumer that
-sweeps the box is 1 mm stricter than one that tests the circle; both are accepted.
+motion, as described above for the outline. The circle is for a full turn on the spot: the box's front corner is at
+√(0.95² + 0.45²) = 1.0512 m, rounded up to 1.06 to be safe. So the circle always holds the swept box, with 9 mm to spare.
 
 **What they do not include.** Each of these is added by the consumer or handled separately:
 
 - the passenger's arms and feet beyond the outline;
 - bags and anything else attached to the chair;
 - the error of the map and of the chair's position in it;
-- the stopping distance;
-- a caster standing across: it reaches 0.442 m to the side, 0.042 m outside the side limit, when the chair drives off
-  after a turn on the spot or a reversal. During the turn itself it stays well inside the circle.
+- the stopping distance.
 
-The joystick, drawn at about 0.365 m, has 0.035 m left inside the side limit. Anti-tippers and the full width with a
+The joystick, drawn at about 0.365 m, has 0.085 m left inside the side limit. Anti-tippers and the full width with a
 passenger are not measured (section 6). If they stick out further than the outline, the limits have to be decided again.
 
 ## 5. Cameras
@@ -199,3 +212,5 @@ Roll 0. Pitch may go to -20. Between the mount points: front baseline 0.580 m, r
 9. Left and right separately at least once: symmetry is assumed. Ground clearance.
 10. The width and the reach of the occupied chair: elbows, hands and feet, with the usual bags. The safety limits
     (section 4) do not include them.
+11. The casters' reach to the side with a wheel standing across, from the middle of the chair to the outermost point of tyre
+    or fork, left and right. By calculation 8 mm are left to the side limit (section 4).
