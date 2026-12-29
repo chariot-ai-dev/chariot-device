@@ -101,6 +101,21 @@ inside the stated accuracy. Ground clearance: not verified.
 - a battery or a bag behind the axle. The push bar itself is drawn at about x -0.03 to -0.05, ahead of the tyre's rear
   edge (drawn, not measured).
 
+**Turning on the spot, the outline sweeps a radius of 0.906 m about the middle of the axle.** That is the distance to the
+front corners, √(0.848² + 0.320²); the circle is 1.813 m across. The casters do not govern it: at any swivel angle they
+stay within 0.851 m, √(0.630² + 0.280²) + 0.060 + 0.1016. The rear corners stay within 0.357 m.
+
+A check of a fixed box at the first heading misses this. After a turn of 15° a front corner is 0.529 m to the side of the
+axle instead of 0.320 m. After about 69° it is directly beside the axle, at 0.906 m. After a half turn the front end is
+0.848 m behind the axle, where the outline at the first heading ends at 0.159 m.
+
+**A consumer must sweep the whole footprint along the motion**, not only test it at the start or at the end. In an arc it
+moves the footprint along the axle's path and tests everything it passes over. The casters belong to the footprint, in
+the positions they take during the motion, including after a reversal.
+
+These radii belong to the nominal outline. They hold no margin, and they leave out the measurement uncertainty, the
+passenger and everything in the list above except the casters. They are not limits: the owner has not decided on limits.
+
 Up to v3 the rear end was at -0.200, an estimate. A consumer that takes over -0.159 as its collision limit gives up
 0.041 m behind the chair. The safety envelope is an open decision of the owner; it should not be smaller than the
 outline plus its uncertainty.
