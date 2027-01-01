@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: Apache-2.0
+// DRAFT, never loaded on a board. SPI7 of the BeagleBone AI-64 for the four camera nodes, owned by Linux (../LINUX.md).
+//
+//   P9_31 clock, P9_30 D0 out, P9_29 D1 in. P9_30 and P9_29 are also BOOTMODE4 and BOOTMODE5: no pulls here, and none outside.
+//   Chip selects are plain GPIO lines, set by the process, not by the SPI driver:
+//   front left P9_28 = gpio1 11, front right P9_23 = gpio0 10, rear left P8_21 = gpio0 30, rear right P8_22 = gpio0 5.
+//
+// NOT together with an R5F image that reads camera IMUs itself: it uses P9_23 and P8_21 too.
+// Build: dtc -@ -I dts -O dtb -o camera-nodes.dtbo k3-j721e-ai64-camera-nodes.dtso
+/dts-v1/;
+/plugin/;
+
+&main_pmx0 {
+	camera_nodes_pins: camera-nodes-pins {
+		pinctrl-single,pins = <
+			/* offset value: 0x50000 input on, no pull; +0x4000 Schmitt trigger; 0x10000 input off, no pull */
+			0x234 0x54006	/* P9_31 U3 SPI7_CLK (the controller reads its own clock back) */
+			0x238 0x10006	/* P9_30 V6 SPI7_D0, out */
+			0x23c 0x54006	/* P9_29 V5 SPI7_D1, in */
+			0x230 0x64007	/* P9_28 U2 GPIO1_11, pull-up */
+			0x028 0x64007	/* P9_23 AG20 GPIO0_10, pull-up */
+			0x07c 0x64007	/* P8_21 AF21 GPIO0_30, pull-up */
+			0x014 0x64007	/* P8_22 AH23 GPIO0_5, pull-up */
+			/* the second balls of P9_31, P9_28, P9_30, P9_29: GPIO, input off */
+			0x0d4 0x10007
+			0x0b0 0x10007
+			0x0b4 0x10007
+			0x0d8 0x10007
+		>;
+	};
+};
+
+/* The bench overlay for the R5F keeps 1, 2, 10, 30 and 51 from Linux. Only 51 (joystick grip) stays. */
+&main_gpio0 {
+	gpio-reserved-ranges = <51 1>;
+};
+
+&main_spi7 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&camera_nodes_pins>;
+	ti,spi-num-cs = <1>;
+	ti,pindir-d0-out-d1-in;
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	/* Step 2, when everything works without: DMA, used from 160 bytes up.
+	dmas = <&main_udmap 0xc628>, <&main_udmap 0x4628>;
+	dma-names = "tx0", "rx0";
+	*/
+
+	/* One device for all four nodes: channel 0, whose own chip select is connected to nothing.
+	   spidev takes no node called "spidev"; this name is borrowed from its list. */
+	camera-nodes@0 {
+		compatible = "rohm,dh2228fv";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+		spi-cpol;
+		spi-cpha;
+	};
+};
