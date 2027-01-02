@@ -4,6 +4,7 @@ chair-geometry: the single geometry and camera-mount source; derivatives are gen
 
 - [`chair-geometry.yaml`](chair-geometry.yaml): the values.
 - [`safety-limits.yaml`](safety-limits.yaml): the safety limits: the owner's decision and what follows from it, not measured.
+- [`chair-numbers.yaml`](chair-numbers.yaml): the numbers that more than one program needs, each with its status. `tools/numbers.py` writes them as C++ into chariot-contracts.
 - [`CHAIR-GEOMETRY.md`](CHAIR-GEOMETRY.md): the frame, where each value comes from, and what is still to be measured.
 
 ## When a camera pose changes

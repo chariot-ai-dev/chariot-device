@@ -1,0 +1,50 @@
+# The chair's numbers that more than one program needs. ONE place: no program keeps its own value of any of these.
+# C++ reads them as chair/numbers.hh in chariot-contracts, which tools/numbers.py writes from this file.
+# status: owner = the owner's decision; measured; assumed = until it is measured on the chair; proposal = ours, to be tried.
+# Lengths in m, speeds in m/s, angles in rad, times in s. Positive turns are LEFT, except a stick's, which are right.
+version: 1
+numbers:
+  speed_max:        {value: 1.5,   status: owner,    what: "no faster in any mode"}
+  speed_start:      {value: 0.8,   status: owner,    what: "self-driving begins with it"}
+  speed_slow:       {value: 0.5,   status: proposal, what: "near something: slow"}
+  speed_creep:      {value: 0.2,   status: proposal, what: "nearer: creep"}
+  speed_back:       {value: 0.5,   status: proposal, what: "backwards, by itself"}
+  turn_max:         {value: 1.0,   status: proposal, what: "rad/s"}
+  accel_max:        {value: 0.6,   status: proposal, what: "m/s2, for comfort"}
+  decel_comfort:    {value: 0.7,   status: proposal, what: "m/s2, a stop that is planned"}
+  decel_sure:       {value: 1.0,   status: assumed,  what: "m/s2, what every stopping way is computed with"}
+  brake_delay:      {value: 0.1,   status: assumed,  what: "from a command to the first change of speed"}
+  turn_accel_max:   {value: 1.5,   status: assumed,  what: "rad/s2"}
+  turn_radius_min:  {value: 0.8,   status: proposal, what: "self-driven manoeuvres are a car's: no turning on the spot"}
+  box_front:        {value: 0.95,  status: owner,    what: "driving box, ahead of the rear axle"}
+  box_rear:         {value: 0.25,  status: owner,    what: "behind it"}
+  box_side:         {value: 0.45,  status: owner,    what: "to each side"}
+  hull_front:       {value: 0.848, status: measured, what: "outline, ahead of the rear axle"}
+  hull_rear:        {value: 0.159, status: measured, what: "behind it"}
+  hull_side:        {value: 0.320, status: measured, what: "to each side"}
+  wheelbase:        {value: 0.570, status: measured, what: "rear axle to the casters' wheels, driving ahead"}
+  track:            {value: 0.565, status: measured, what: "rear wheel to rear wheel"}
+  person_slow:      {value: 0.30,  status: owner,    what: "nearer to a person than this: slow"}
+  person_creep:     {value: 0.20,  status: owner,    what: "creep"}
+  person_stop:      {value: 0.10,  status: owner,    what: "stop"}
+  road_slow:        {value: 0.30,  status: owner,    what: "the normal distance to a road and to unknown ground; less: slow"}
+  road_creep:       {value: 0.20,  status: proposal, what: "creep"}
+  road_stop:        {value: 0.10,  status: proposal, what: "stop and hand over"}
+  thing_slow:       {value: 0.20,  status: proposal, what: "nearer to a thing than this: slow"}
+  thing_creep:      {value: 0.10,  status: proposal, what: "creep"}
+  thing_stop:       {value: 0.0,   status: proposal, what: "stop: it would touch"}
+  better_hold:      {value: 0.03,  status: proposal, what: "a word about room gets better only with so much more"}
+  step_self:        {value: 0.020, status: owner,    what: "highest step the chair takes by itself"}
+  step_rider:       {value: 0.040, status: owner,    what: "with the rider in control, slow and straight"}
+  head_height:      {value: 1.40,  status: owner,    what: "seated head"}
+  head_room:        {value: 0.20,  status: proposal, what: "over it"}
+  stand_to_brake:   {value: 5.0,   status: owner,    what: "standing so long in self-driving closes the parking brake"}
+  hold_to_self:     {value: 2.0,   status: owner,    what: "button and push held so long, then both let go: self-driving"}
+  command_age_max:  {value: 0.30,  status: proposal, what: "an older command does not drive, on Linux and on the controller"}
+  permit_age_max:   {value: 0.50,  status: proposal, what: "an older permission of the rules is none"}
+  plan_age_max:     {value: 0.50,  status: proposal, what: "an older plan: its way to stop is taken"}
+  solve_time_max:   {value: 0.10,  status: proposal, what: "a later answer of the solver is not used"}
+  pose_age_max:     {value: 0.20,  status: proposal, what: "an older pose: stop"}
+  view_age_front:   {value: 0.20,  status: proposal, what: "longest age of what is ahead, from the capture; older: slow"}
+  view_age_other:   {value: 0.30,  status: proposal, what: "of the sides and behind"}
+  view_age_stop:    {value: 0.60,  status: proposal, what: "older than this in the direction of travel: stop"}
