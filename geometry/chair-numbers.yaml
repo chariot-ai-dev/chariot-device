@@ -13,7 +13,7 @@ numbers:
   accel_max:        {value: 0.6,   status: proposal, what: "m/s2, for comfort"}
   decel_comfort:    {value: 0.7,   status: proposal, what: "m/s2, a stop that is planned"}
   decel_sure:       {value: 1.0,   status: assumed,  what: "m/s2, what every stopping way is computed with"}
-  brake_delay:      {value: 0.1,   status: assumed,  what: "from a command to the first change of speed"}
+  brake_delay:      {value: 0.1,   status: assumed,  what: "from a command leaving the last check to the first change of speed; a program that decides in steps adds its own step"}
   turn_accel_max:   {value: 1.5,   status: assumed,  what: "rad/s2"}
   turn_radius_min:  {value: 0.8,   status: proposal, what: "self-driven manoeuvres are a car's: no turning on the spot"}
   box_front:        {value: 0.95,  status: owner,    what: "driving box, ahead of the rear axle"}
