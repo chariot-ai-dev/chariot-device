@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 SRC = Path(__file__).resolve().parent.parent / "geometry" / "chair-numbers.yaml"
-STATUS = ("owner", "measured", "assumed", "proposal")
+STATUS = ("owner", "measured", "derived", "assumed", "proposal")
 
 
 def text():

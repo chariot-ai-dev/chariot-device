@@ -1,6 +1,6 @@
 # The chair's numbers that more than one program needs. ONE place: no program keeps its own value of any of these.
 # C++ reads them as chair/numbers.hh in chariot-contracts, which tools/numbers.py writes from this file.
-# status: owner = the owner's decision; measured; assumed = until it is measured on the chair; proposal = ours, to be tried.
+# status: owner = the owner's decision; measured; derived = follows from measured ones; assumed = until it is measured on the chair; proposal = ours, to be tried.
 # Lengths in m, speeds in m/s, angles in rad, times in s. Positive turns are LEFT, except a stick's, which are right.
 version: 1
 numbers:
@@ -22,6 +22,11 @@ numbers:
   hull_front:       {value: 0.848, status: measured, what: "outline, ahead of the rear axle"}
   hull_rear:        {value: 0.159, status: measured, what: "behind it"}
   hull_side:        {value: 0.320, status: measured, what: "to each side"}
+  caster_x:         {value: 0.630, status: measured, what: "casters' swivels, ahead of the rear axle"}
+  caster_y:         {value: 0.280, status: measured, what: "to each side"}
+  caster_swing:     {value: 0.162, status: derived,  what: "circle round a swivel that the turning caster needs"}
+  park_room:        {value: 0.05,  status: proposal, what: "while parking at creep speed: outline and casters with so much more, instead of the driving box, never wider than it. Simulation only until the owner says so"}
+  plan_spare:       {value: 0.03,  status: proposal, what: "so much more than the last check asks for is planned with"}
   wheelbase:        {value: 0.570, status: measured, what: "rear axle to the casters' wheels, driving ahead"}
   track:            {value: 0.565, status: measured, what: "rear wheel to rear wheel"}
   person_slow:      {value: 0.30,  status: owner,    what: "nearer to a person than this: slow"}
