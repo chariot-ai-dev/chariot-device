@@ -26,6 +26,9 @@ numbers:
   caster_y:         {value: 0.280, status: measured, what: "to each side"}
   caster_swing:     {value: 0.162, status: derived,  what: "circle round a swivel that the turning caster needs"}
   park_room:        {value: 0.05,  status: proposal, what: "while parking at creep speed: outline and casters with so much more, instead of the driving box, never wider than it. Simulation only until the owner says so"}
+  goal_near:        {value: 0.30,  status: proposal, what: "base_link so near to the goal: arrived"}
+  park_near:        {value: 0.06,  status: proposal, what: "the same while parking"}
+  park_turn:        {value: 0.061, status: proposal, what: "rad, 3.5 degrees: so straight is parked"}
   plan_spare:       {value: 0.03,  status: proposal, what: "so much more than the last check asks for is planned with"}
   wheelbase:        {value: 0.570, status: measured, what: "rear axle to the casters' wheels, driving ahead"}
   track:            {value: 0.565, status: measured, what: "rear wheel to rear wheel"}
